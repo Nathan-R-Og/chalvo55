@@ -157,3 +157,4 @@ cd disassembly && make && cd ..
 ```
 And the game should be built! It's really that easy! :D
 As long as you don't see `warning: Overwrote a non-zero byte in the global checksum`, it should be a matching rom!
+a
