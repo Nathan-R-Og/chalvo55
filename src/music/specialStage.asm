@@ -1,874 +1,874 @@
 .segment1
-db $fe, $d9
-db $fd, $00
-db $f2, $11
+music_cmd_tempo $D9
+music_cmd_p1sweep $00
+music_cmd_pan $01, $01
 
-db $80, $0c, $0c
+music_cmd_wait $0C, $0C
 .segment1_loop:
 
-db $f6, $0b
-db $f3, $05
+music_cmd_p1envvol $0B, $00, $00
+music_cmd_fade $00, $05, $00
 
-db $f1, $00, $00
+music_cmd_attack $00, $00
 
-db $fc, $00
-db $fb, $00
-db $fa, $00
-db $f9, $00
+music_cmd_p1lenduty $00, $00
+music_cmd_unk $00, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $00
 
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $18, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
-db $19, $18, $15
-db $80, $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $18, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
+music_cmd_play $19, $18, $15
+music_cmd_wait $18, $15
 
-db $f6, $0a
-db $f3, $00
+music_cmd_p1envvol $0A, $00, $00
+music_cmd_fade $00, $00, $00
 
-db $f1, $01, $02
+music_cmd_attack $01, $02
 
-db $fc, $c0
-db $fb, $01
-db $fa, $00
-db $f9, $07
+music_cmd_p1lenduty $03, $00
+music_cmd_unk $01, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $07
 
-db $3b, $c0, $c0
-db $3a, $c0, $c0
-db $39, $c0, $c0
-db $38, $c0, $c0
-db $3b, $c0, $c0
-db $3a, $c0, $c0
-db $39, $c0, $c0
-db $38, $c0, $c0
-   music_jumpto .segment1_loop
-db $81
+music_cmd_play $3B, $C0, $C0
+music_cmd_play $3A, $C0, $C0
+music_cmd_play $39, $C0, $C0
+music_cmd_play $38, $C0, $C0
+music_cmd_play $3B, $C0, $C0
+music_cmd_play $3A, $C0, $C0
+music_cmd_play $39, $C0, $C0
+music_cmd_play $38, $C0, $C0
+music_cmd_jumpto .segment1_loop
+music_cmd_end
 .segment2:
-db $f8, $00
-db $f2, $22
+music_cmd_detune $00
+music_cmd_pan $02, $02
 
-db $80, $0c, $0c
+music_cmd_wait $0C, $0C
 .segment2_loop:
 
-db $f6, $0d
-db $f3, $03
-db $fc, $c0
-db $fb, $00
-db $fa, $00
-db $f9, $00
+music_cmd_p1envvol $0D, $00, $00
+music_cmd_fade $00, $03, $00
+music_cmd_p1lenduty $03, $00
+music_cmd_unk $00, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $00
 
-db $30, $0c, $0c
-db $31, $0c, $0c
-db $32, $0c, $0c
-db $33, $0c, $0c
-db $33, $30, $30
-db $33, $0c, $0c
-db $32, $0c, $0c
-db $31, $0c, $0c
-db $30, $0c, $0c
-db $30, $30, $30
-db $30, $0c, $0c
-db $31, $0c, $0c
-db $32, $0c, $0c
-db $33, $0c, $0c
-db $33, $30, $30
-db $33, $0c, $0c
-db $32, $0c, $0c
-db $31, $0c, $0c
-db $30, $0c, $0c
-db $30, $30, $30
-db $80, $c0, $c0
-db $80, $c0, $c0
-db $31, $0c, $0c
-db $32, $0c, $0c
-db $33, $0c, $0c
-db $34, $0c, $0c
-db $34, $30, $30
-db $34, $0c, $0c
-db $33, $0c, $0c
-db $32, $0c, $0c
-db $31, $0c, $0c
-db $31, $30, $30
-db $31, $0c, $0c
-db $32, $0c, $0c
-db $33, $0c, $0c
-db $34, $0c, $0c
-db $34, $30, $30
-db $34, $0c, $0c
-db $33, $0c, $0c
-db $32, $0c, $0c
-db $31, $0c, $0c
-db $31, $30, $30
-db $80, $c0, $c0
-db $80, $c0, $c0
-db $30, $0c, $0c
-db $31, $0c, $0c
-db $32, $0c, $0c
-db $33, $0c, $0c
-db $33, $30, $30
-db $33, $0c, $0c
-db $32, $0c, $0c
-db $31, $0c, $0c
-db $30, $0c, $0c
-db $30, $30, $30
-db $30, $0c, $0c
-db $31, $0c, $0c
-db $32, $0c, $0c
-db $33, $0c, $0c
-db $33, $30, $30
-db $33, $0c, $0c
-db $32, $0c, $0c
-db $31, $0c, $0c
-db $30, $0c, $0c
-db $30, $30, $30
-db $80, $c0, $c0
-db $80, $c0, $c0
-db $31, $0c, $0c
-db $32, $0c, $0c
-db $33, $0c, $0c
-db $34, $0c, $0c
-db $34, $30, $30
-db $34, $0c, $0c
-db $33, $0c, $0c
-db $32, $0c, $0c
-db $31, $0c, $0c
-db $31, $30, $30
-db $31, $0c, $0c
-db $32, $0c, $0c
-db $33, $0c, $0c
-db $34, $0c, $0c
-db $34, $30, $30
-db $34, $0c, $0c
-db $33, $0c, $0c
-db $32, $0c, $0c
-db $31, $0c, $0c
-db $31, $30, $30
-db $80, $c0, $c0
-db $80, $c0, $c0
+music_cmd_play $30, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $33, $30, $30
+music_cmd_play $33, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $30, $0C, $0C
+music_cmd_play $30, $30, $30
+music_cmd_play $30, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $33, $30, $30
+music_cmd_play $33, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $30, $0C, $0C
+music_cmd_play $30, $30, $30
+music_cmd_wait $C0, $C0
+music_cmd_wait $C0, $C0
+music_cmd_play $31, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $34, $0C, $0C
+music_cmd_play $34, $30, $30
+music_cmd_play $34, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $31, $30, $30
+music_cmd_play $31, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $34, $0C, $0C
+music_cmd_play $34, $30, $30
+music_cmd_play $34, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $31, $30, $30
+music_cmd_wait $C0, $C0
+music_cmd_wait $C0, $C0
+music_cmd_play $30, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $33, $30, $30
+music_cmd_play $33, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $30, $0C, $0C
+music_cmd_play $30, $30, $30
+music_cmd_play $30, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $33, $30, $30
+music_cmd_play $33, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $30, $0C, $0C
+music_cmd_play $30, $30, $30
+music_cmd_wait $C0, $C0
+music_cmd_wait $C0, $C0
+music_cmd_play $31, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $34, $0C, $0C
+music_cmd_play $34, $30, $30
+music_cmd_play $34, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $31, $30, $30
+music_cmd_play $31, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $34, $0C, $0C
+music_cmd_play $34, $30, $30
+music_cmd_play $34, $0C, $0C
+music_cmd_play $33, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $31, $30, $30
+music_cmd_wait $C0, $C0
+music_cmd_wait $C0, $C0
 
-db $f6, $0a
-db $f3, $00
+music_cmd_p1envvol $0A, $00, $00
+music_cmd_fade $00, $00, $00
 
-db $f1, $01, $02
+music_cmd_attack $01, $02
 
-db $fc, $c0
-db $fb, $01
-db $fa, $00
-db $f9, $07
+music_cmd_p1lenduty $03, $00
+music_cmd_unk $01, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $07
 
-db $30, $60, $60
-db $2f, $60, $60
-db $2f, $60, $60
-db $2e, $60, $60
-db $2e, $60, $60
-db $2d, $60, $60
-db $2d, $60, $60
-db $2c, $60, $60
-db $30, $60, $60
-db $2f, $60, $60
-db $2f, $60, $60
-db $2e, $60, $60
-db $2e, $60, $60
-db $2d, $60, $60
-db $2d, $60, $60
-db $2c, $60, $60
-   music_jumpto .segment2_loop
-db $81
+music_cmd_play $30, $60, $60
+music_cmd_play $2F, $60, $60
+music_cmd_play $2F, $60, $60
+music_cmd_play $2E, $60, $60
+music_cmd_play $2E, $60, $60
+music_cmd_play $2D, $60, $60
+music_cmd_play $2D, $60, $60
+music_cmd_play $2C, $60, $60
+music_cmd_play $30, $60, $60
+music_cmd_play $2F, $60, $60
+music_cmd_play $2F, $60, $60
+music_cmd_play $2E, $60, $60
+music_cmd_play $2E, $60, $60
+music_cmd_play $2D, $60, $60
+music_cmd_play $2D, $60, $60
+music_cmd_play $2C, $60, $60
+music_cmd_jumpto .segment2_loop
+music_cmd_end
 .segment3:
-db $f8, $00
-db $f2, $44
+music_cmd_detune $00
+music_cmd_pan $04, $04
 
-db $80, $0c, $0c
+music_cmd_wait $0C, $0C
 .segment3_loop:
-db $f5, $a6, $22
+music_cmd_wsetwave Wavetable_7
 
-db $f7, $20
+music_cmd_wunk $20
 
-db $f1, $00, $00
+music_cmd_attack $00, $00
 
-db $fb, $05
-db $fa, $04
-db $f9, $28
+music_cmd_unk $05, $00
+music_cmd_unk2 $04
+music_cmd_unk3 $28
 
-db $24, $c0, $c0
-db $27, $c0, $c0
-db $2a, $c0, $c0
-db $2d, $c0, $c0
-db $25, $c0, $c0
-db $28, $c0, $c0
-db $2b, $c0, $c0
-db $2e, $c0, $c0
-db $f5, $76, $22
+music_cmd_play $24, $C0, $C0
+music_cmd_play $27, $C0, $C0
+music_cmd_play $2A, $C0, $C0
+music_cmd_play $2D, $C0, $C0
+music_cmd_play $25, $C0, $C0
+music_cmd_play $28, $C0, $C0
+music_cmd_play $2B, $C0, $C0
+music_cmd_play $2E, $C0, $C0
+music_cmd_wsetwave Wavetable_4
 
-db $f7, $20
+music_cmd_wunk $20
 
-db $f1, $01, $04
+music_cmd_attack $01, $04
 
-db $fb, $01
-db $fa, $2b
-db $f9, $08
+music_cmd_unk $01, $00
+music_cmd_unk2 $2B
+music_cmd_unk3 $08
 
-db $48, $30, $2a
-db $48, $30, $2a
-db $48, $30, $2a
-db $48, $30, $2a
-db $4b, $30, $2a
-db $4b, $30, $2a
-db $4b, $30, $2a
-db $4b, $30, $2a
-db $4e, $30, $2a
-db $4e, $30, $2a
-db $4e, $30, $2a
-db $4e, $30, $2a
-db $51, $30, $2a
-db $51, $30, $2a
-db $51, $30, $2a
-db $51, $30, $2a
-db $49, $30, $2a
-db $49, $30, $2a
-db $49, $30, $2a
-db $49, $30, $2a
-db $4c, $30, $2a
-db $4c, $30, $2a
-db $4c, $30, $2a
-db $4c, $30, $2a
-db $4f, $30, $2a
-db $4f, $30, $2a
-db $4f, $30, $2a
-db $4f, $30, $2a
-db $52, $30, $2a
-db $52, $30, $2a
-db $52, $30, $2a
-db $52, $30, $2a
-db $f5, $86, $22
+music_cmd_play $48, $30, $2A
+music_cmd_play $48, $30, $2A
+music_cmd_play $48, $30, $2A
+music_cmd_play $48, $30, $2A
+music_cmd_play $4B, $30, $2A
+music_cmd_play $4B, $30, $2A
+music_cmd_play $4B, $30, $2A
+music_cmd_play $4B, $30, $2A
+music_cmd_play $4E, $30, $2A
+music_cmd_play $4E, $30, $2A
+music_cmd_play $4E, $30, $2A
+music_cmd_play $4E, $30, $2A
+music_cmd_play $51, $30, $2A
+music_cmd_play $51, $30, $2A
+music_cmd_play $51, $30, $2A
+music_cmd_play $51, $30, $2A
+music_cmd_play $49, $30, $2A
+music_cmd_play $49, $30, $2A
+music_cmd_play $49, $30, $2A
+music_cmd_play $49, $30, $2A
+music_cmd_play $4C, $30, $2A
+music_cmd_play $4C, $30, $2A
+music_cmd_play $4C, $30, $2A
+music_cmd_play $4C, $30, $2A
+music_cmd_play $4F, $30, $2A
+music_cmd_play $4F, $30, $2A
+music_cmd_play $4F, $30, $2A
+music_cmd_play $4F, $30, $2A
+music_cmd_play $52, $30, $2A
+music_cmd_play $52, $30, $2A
+music_cmd_play $52, $30, $2A
+music_cmd_play $52, $30, $2A
+music_cmd_wsetwave Wavetable_5
 
-db $f7, $40
+music_cmd_wunk $40
 
-db $f1, $01, $02
+music_cmd_attack $01, $02
 
-db $fb, $01
-db $fa, $00
-db $f9, $08
+music_cmd_unk $01, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $08
 
-db $30, $60, $60
-db $2f, $60, $60
-db $2f, $60, $60
-db $2e, $60, $60
-db $2e, $60, $60
-db $2d, $60, $60
-db $2d, $60, $60
-db $2c, $60, $60
-db $30, $60, $60
-db $2f, $60, $60
-db $2f, $60, $60
-db $2e, $60, $60
-db $2e, $60, $60
-db $2d, $60, $60
+music_cmd_play $30, $60, $60
+music_cmd_play $2F, $60, $60
+music_cmd_play $2F, $60, $60
+music_cmd_play $2E, $60, $60
+music_cmd_play $2E, $60, $60
+music_cmd_play $2D, $60, $60
+music_cmd_play $2D, $60, $60
+music_cmd_play $2C, $60, $60
+music_cmd_play $30, $60, $60
+music_cmd_play $2F, $60, $60
+music_cmd_play $2F, $60, $60
+music_cmd_play $2E, $60, $60
+music_cmd_play $2E, $60, $60
+music_cmd_play $2D, $60, $60
 
-db $f7, $20
+music_cmd_wunk $20
 
-db $f1, $01, $08
+music_cmd_attack $01, $08
 
-db $fb, $00
-db $fa, $00
-db $f9, $00
+music_cmd_unk $00, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $00
 
-db $44, $0c, $0c
-db $41, $0c, $0c
-db $3e, $0c, $0c
-db $3b, $0c, $0c
-db $38, $0c, $0c
-db $35, $0c, $0c
-db $32, $0c, $0c
-db $2f, $0c, $0c
-db $2c, $0c, $0c
-db $29, $0c, $0c
-db $26, $0c, $0c
-db $23, $0c, $0c
-db $20, $0c, $0c
-db $1d, $0c, $0c
-db $1a, $0c, $0c
-db $17, $0c, $0c
-   music_jumpto .segment3_loop
-db $81
+music_cmd_play $44, $0C, $0C
+music_cmd_play $41, $0C, $0C
+music_cmd_play $3E, $0C, $0C
+music_cmd_play $3B, $0C, $0C
+music_cmd_play $38, $0C, $0C
+music_cmd_play $35, $0C, $0C
+music_cmd_play $32, $0C, $0C
+music_cmd_play $2F, $0C, $0C
+music_cmd_play $2C, $0C, $0C
+music_cmd_play $29, $0C, $0C
+music_cmd_play $26, $0C, $0C
+music_cmd_play $23, $0C, $0C
+music_cmd_play $20, $0C, $0C
+music_cmd_play $1D, $0C, $0C
+music_cmd_play $1A, $0C, $0C
+music_cmd_play $17, $0C, $0C
+music_cmd_jumpto .segment3_loop
+music_cmd_end
 .segment4:
-db $f4, $df
-db $f3, $02
-db $fb, $00
-db $fa, $00
-db $f9, $00
-db $f8, $00
-db $f2, $88
+music_cmd_nunk $DF
+music_cmd_fade $00, $02, $00
+music_cmd_unk $00, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $00
+music_cmd_detune $00
+music_cmd_pan $08, $08
 
-db $80, $0c, $0c
+music_cmd_wait $0C, $0C
 .segment4_loop:
 
-db $f6, $0a
-
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $30, $18, $0c
-db $1f, $18, $0c
-db $39, $18, $0c
+music_cmd_p1envvol $0A, $00, $00
+
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $30, $18, $0C
+music_cmd_play $1F, $18, $0C
+music_cmd_play $39, $18, $0C
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0b
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $0e, $01
+music_cmd_play $30, $0E, $01
 
-db $f6, $07
+music_cmd_p1envvol $07, $00, $00
 
-db $30, $0a, $01
-db $30, $0e, $01
-db $30, $0a, $01
+music_cmd_play $30, $0A, $01
+music_cmd_play $30, $0E, $01
+music_cmd_play $30, $0A, $01
 
-db $f6, $0d
+music_cmd_p1envvol $0D, $00, $00
 
-db $1f, $30, $30
-   music_jumpto .segment4_loop
-db $81
+music_cmd_play $1F, $30, $30
+music_cmd_jumpto .segment4_loop
+music_cmd_end
 

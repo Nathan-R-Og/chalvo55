@@ -1,50 +1,40 @@
-SECTION "ROM Bank $005", ROMX[$4000], BANK[$5]
+SECTION "ROM Bank $005", ROMX[$4000], BANK[5]
 
 b5_root:
     ld a, [procState]
-    ld de, $402a
+    ld de, .jumptable_default
     push de
     rst $00
-    dec hl
-    ld b, b
-    ld e, b
-    ld b, b
-    db $f4
-    ld b, b
-    inc bc
-    ld b, c
-    dec c
-    ld b, e
-    ld l, $43
-    ld h, e
-    ld b, e
-    ld l, e
-    ld b, e
-    ld a, c
-    ld b, h
-    sbc d
-    ld b, h
-    ld de, $1945
-    ld b, l
-    ld [hl+], a
-    ld b, l
-    ld e, l
-    ld b, b
-    ld e, l
-    ld b, b
-    ld e, l
-    ld b, b
-    ld e, l
-    ld b, b
+
+.jumptable:
+    dw table_entry1
+    dw jr_005_4058
+    dw jr_005_40f4
+    dw jr_005_4103
+    dw Jump_005_430d
+    dw Jump_005_432e
+    dw Jump_005_4363
+    dw Jump_005_436b
+    dw Jump_005_4479
+    dw Jump_005_449a
+    dw Jump_005_4511
+    dw Jump_005_4519
+    dw Jump_005_4522
+    dw jr_005_405d
+    dw jr_005_405d
+    dw jr_005_405d
+    dw jr_005_405d
+.jumptable_default:
     ret
 
 
+table_entry1:
     xor a
     ld [playerState], a
     ld [levelDiamondsBitFlag], a
     ld [diamonds], a
     ld [chalvoPosCheckpointX], a
-    ld [$c983], a
+    ld [unk_c983], a
     ld b, $10
     ld hl, $cb13
 
@@ -55,7 +45,7 @@ jr_005_4040:
 
     call StartActorCleanup
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
     ld a, [procState]
     inc a
@@ -63,17 +53,19 @@ jr_005_4040:
     ret
 
 
+jr_005_4058:
     ld a, $14
     ld [currentStage], a
-    call Call_000_2d07
+jr_005_405d:
+    call Do_Load_Image
     ld hl, $46e6
     ld de, $9800
     ld bc, $0400
     call copy
     ld a, $58
-    ld [$c803], a
+    ld [unk_c803], a
     ld a, $00
-    ld [$c804], a
+    ld [unk_c804], a
     ld de, $c120
     ld a, $01
     ld hl, $0001
@@ -134,8 +126,8 @@ jr_005_4040:
     ld [hl], a
 
     ld a, PALFADE_LTN
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     LCDC_ON
 
@@ -145,8 +137,9 @@ jr_005_4040:
     ret
 
 
+jr_005_40f4:
     ld a, $04
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_005_4102
 
     ld a, [procState]
@@ -156,25 +149,29 @@ jr_005_4040:
 jr_005_4102:
     ret
 
+jr_005_4103:
     SWAP_AND_CALL Jump_005_46b7
 
     ret
 
 
+jr_005_410c:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $4120
+    ld de, unkjmptable5_default
     push de
     rst $00
-    ld e, l
-    ld b, b
-    ld hl, $3c41
-    ld b, c
-    adc [hl]
-    ld b, c
-    jp nc, $c941
+unkjmptable5:
+    dw jr_005_405d
+    dw unkjmptable5_1
+    dw jr_005_413c
+    dw jr_005_418e
+    dw Jump_005_41d2
+unkjmptable5_default:
+    ret
 
+unkjmptable5_1:
     ld hl, $001e
     add hl, bc
     inc [hl]
@@ -193,6 +190,7 @@ jr_005_4102:
     ret
 
 
+jr_005_413c:
     call Call_000_22e6
     call Call_005_41ea
     ld hl, $0005
@@ -217,26 +215,32 @@ Jump_005_4153:
     ld hl, $000e
     add hl, bc
     ld [hl], a
+
     ld hl, $001e
     add hl, bc
     ld a, [hl]
+
     inc a
     ld hl, $001e
     add hl, bc
     ld [hl], a
+
     ld a, $07
     ld hl, $0015
     add hl, bc
     ld [hl], a
+
     ld a, $10
     ld hl, $0017
     add hl, bc
     ld [hl], a
+
     ld de, $c140
     ld a, $05
     ld hl, $001e
     add hl, de
     ld [hl], a
+
     ld a, $08
     ld hl, $0015
     add hl, de
@@ -245,7 +249,7 @@ Jump_005_4153:
 Jump_005_418d:
     ret
 
-
+jr_005_418e:
     call Call_005_4208
     call Call_000_22e6
     call Call_005_41ea
@@ -282,7 +286,7 @@ Jump_005_41b7:
     ld a, [hl]
     inc a
     ld [hl], a
-    jr jr_005_41d1
+    jr Jump_005_41d1
 
 Jump_005_41ca:
     ld a, $f6
@@ -291,10 +295,10 @@ Jump_005_41ca:
     ld [hl], a
 
 Jump_005_41d1:
-jr_005_41d1:
     ret
 
 
+Jump_005_41d2:
     call Call_000_22e6
     call Call_005_41ea
     ld hl, $0005
@@ -382,6 +386,7 @@ Jump_005_424e:
     ret
 
 
+Jump_005_424f:
     ld hl, $0005
     add hl, bc
     ld a, [hl]
@@ -421,15 +426,16 @@ Jump_005_424e:
     ret
 
 
+Jump_005_428b:
     ld a, $0c
     ld hl, $0000
     add hl, bc
     ld [hl], a
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     xor a
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_005_42ab
 
     xor a
@@ -444,38 +450,36 @@ jr_005_42ab:
     ret
 
 
+jr_005_42ac:
     ret
 
 
+jr_005_42ad:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $42c7
+    ld de, unkjmptable4_default
     push de
     rst $00
-    ld e, l
-    ld b, b
-    ld c, a
-    ld b, d
-    adc e
-    ld b, d
-    xor h
-    ld b, d
-    ret z
-
-    ld b, d
-    bit 0, d
-    ldh a, [rSCY]
-    inc c
-    ld b, e
+unkjmptable4:
+    dw jr_005_405d
+    dw Jump_005_424f
+    dw Jump_005_428b
+    dw jr_005_42ac
+    dw jr_005_42c8
+    dw jr_005_42cb
+    dw Jump_005_42f0
+    dw Jump_005_430c
+unkjmptable4_default:
     ret
 
 
-    jr jr_005_42e7
-
+jr_005_42c8:
+    jr Jump_005_42e7
     ret
 
 
+jr_005_42cb:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
@@ -497,14 +501,14 @@ jr_005_42ab:
     ld [hl], a
 
 Jump_005_42e7:
-jr_005_42e7:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
-    ld [$c803], a
+    ld [unk_c803], a
     ret
 
 
+Jump_005_42f0:
     ld de, $c120
     ld a, $fc
     ld hl, $000e
@@ -525,9 +529,11 @@ jr_005_42e7:
     ret
 
 
+Jump_005_430c:
     ret
 
 
+Jump_005_430d:
     xor a
     ld [playerState], a
     ld [levelDiamondsBitFlag], a
@@ -535,7 +541,7 @@ jr_005_42e7:
     ld [chalvoPosCheckpointX], a
     call StartActorCleanup
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
     ld a, [procState]
     inc a
@@ -543,12 +549,13 @@ jr_005_42e7:
     ret
 
 
+Jump_005_432e:
     ld hl, unk5_tiles2
     ld de, _SCRN0
     call Draw_EntireScreenTiles
 
     ld a, $00
-    ld [$c803], a
+    ld [unk_c803], a
     ld a, [procState]
     inc a
     ld [procState], a
@@ -570,36 +577,34 @@ jr_005_42e7:
 
     ret
 
-
+Jump_005_4363:
     ld a, [procState]
     inc a
     ld [procState], a
     ret
 
-
+Jump_005_436b:
     SWAP_AND_CALL Jump_005_46b7
     ret
 
-
+Jump_005_4374:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $4388
+    ld de, unkjmptable3_default
     push de
     rst $00
-    ld e, l
-    ld b, b
-    adc c
-    ld b, e
-    or b
-    ld b, e
-    ld h, a
-    ld b, h
-    ld c, [hl]
-    ld b, h
+unkjmptable3:
+    dw jr_005_405d
+    dw Jump_005_4389
+    dw Jump_005_43b0
+    dw jr_005_4467
+    dw Jump_005_444e
+unkjmptable3_default:
     ret
 
 
+Jump_005_4389:
     ld hl, $0015
     add hl, bc
     ld a, [hl]
@@ -629,6 +634,7 @@ Jump_005_43af:
     ret
 
 
+Jump_005_43b0:
     ld hl, $0015
     add hl, bc
     ld a, [hl]
@@ -730,13 +736,13 @@ Jump_005_43d8:
 Jump_005_444d:
     ret
 
-
+Jump_005_444e:
     ld a, $04
     ld hl, $0000
     add hl, bc
     ld [hl], a
     xor a
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_005_4466
 
     xor a
@@ -751,6 +757,7 @@ jr_005_4466:
     ret
 
 
+jr_005_4467:
     ld hl, $0015
     add hl, bc
     ld a, [hl]
@@ -765,7 +772,7 @@ jr_005_4466:
 Jump_005_4478:
     ret
 
-
+Jump_005_4479:
     xor a
     ld [playerState], a
     ld [levelDiamondsBitFlag], a
@@ -773,20 +780,20 @@ Jump_005_4478:
     ld [chalvoPosCheckpointX], a
     call StartActorCleanup
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
     ld a, [procState]
     inc a
     ld [procState], a
     ret
 
-
+Jump_005_449a:
     ld hl, unk5_tiles3
     ld de, _SCRN0
     call Draw_EntireScreenTiles
 
     ld a, $00
-    ld [$c803], a
+    ld [unk_c803], a
     ld a, [procState]
     inc a
     ld [procState], a
@@ -846,16 +853,19 @@ Jump_005_4478:
     ret
 
 
+Jump_005_4511:
     ld a, [procState]
     inc a
     ld [procState], a
     ret
 
 
+Jump_005_4519:
     SWAP_AND_CALL Jump_005_46b7
     ret
 
 
+Jump_005_4522:
     call StartActorCleanup
     ld a, $06
     ld [sceneState], a
@@ -864,32 +874,27 @@ Jump_005_4478:
     ret
 
 
+Jump_005_4530:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $454a
+    ld de, unkjmptable2_default
     push de
     rst $00
-    ld e, l
-    ld b, b
-    ld c, e
-    ld b, l
-    ld d, e
-    ld b, l
-    ld e, e
-    ld b, l
-    ld a, e
-    ld b, l
-    and [hl]
-    ld b, l
-    cp a
-    ld b, l
-    ret nc
-
-    ld b, l
+unkjmptable2:
+    dw jr_005_405d
+    dw Jump_005_454b
+    dw Jump_005_4553
+    dw Jump_005_455b
+    dw Jump_005_457b
+    dw Jump_005_45a6
+    dw Jump_005_45bf
+    dw jr_005_45d0
+unkjmptable2_default:
     ret
 
 
+Jump_005_454b:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
@@ -897,7 +902,7 @@ Jump_005_4478:
     ld [hl], a
     ret
 
-
+Jump_005_4553:
     ld a, $3c
     ld hl, $0015
     add hl, bc
@@ -905,6 +910,7 @@ Jump_005_4478:
     ret
 
 
+Jump_005_455b:
     ld a, $57
     ld hl, $0002
     add hl, bc
@@ -929,7 +935,7 @@ Jump_005_4478:
 Jump_005_457a:
     ret
 
-
+Jump_005_457b:
     ld a, $58
     ld hl, $0002
     add hl, bc
@@ -960,10 +966,10 @@ Jump_005_457a:
 Jump_005_45a4:
     ret
 
-
+Jump_005_45a5:
     ret
 
-
+Jump_005_45a6:
     ld hl, $0015
     add hl, bc
     ld a, [hl]
@@ -978,16 +984,16 @@ Jump_005_45a4:
     ld [hl], a
 
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
 Jump_005_45be:
     ret
 
-
+Jump_005_45bf:
     push bc
     ld a, $10
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_005_45ce
 
     ld a, [procState]
@@ -999,34 +1005,29 @@ jr_005_45ce:
     ret
 
 
+jr_005_45d0:
     ret
 
-
+jr_005_45d1:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $45eb
+    ld de, unkjmptable_default
     push de
     rst $00
-    ld e, l
-    ld b, b
-    db $ec
-    ld b, l
-    jr nz, jr_005_4627
-
-    ld h, l
-    ld b, [hl]
-    adc h
-    ld b, [hl]
-    adc l
-    ld b, [hl]
-    adc h
-    ld b, [hl]
-    or [hl]
-    ld b, [hl]
+unkjmptable:
+    dw jr_005_405d
+    dw unkjmptable_1
+    dw unkjmptable_2
+    dw unkjmptable_3
+    dw unkjmptable_4
+    dw unkjmptable_5
+    dw unkjmptable_4
+    dw unkjmptable_6
+unkjmptable_default:
     ret
 
-
+unkjmptable_1:
     ld a, $04
     ld hl, $0002
     add hl, bc
@@ -1060,6 +1061,7 @@ jr_005_45ce:
     ret
 
 
+unkjmptable_2:
     call Call_000_22e6
     ld hl, $0005
     add hl, bc
@@ -1107,6 +1109,7 @@ Jump_005_4664:
     ret
 
 
+unkjmptable_3:
     ld hl, $0015
     add hl, bc
     ld a, [hl]
@@ -1136,13 +1139,15 @@ Jump_005_468b:
     ret
 
 
+unkjmptable_4:
     ret
 
 
+unkjmptable_5:
     ld a, $01
-    call Call_000_34c1
+    call Interpret_AnimSet
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld de, $c120
     ld hl, $0004
@@ -1166,6 +1171,7 @@ Jump_005_46b5:
     ret
 
 
+unkjmptable_6:
     ret
 
 Jump_005_46b7:
@@ -1180,23 +1186,18 @@ jr_005_46bc:
     jr z, jr_005_46d9
 
     push de
-    ld de, $46d8
+    ld de, .jmptable_default
     push de
     rst $00
-    db $e3
-    ld b, [hl]
-    inc c
-    ld b, c
-    xor l
-    ld b, d
-    ld [hl], h
-    ld b, e
-    jr nc, @+$47
-
-    pop de
-    ld b, l
-    db $e3
-    ld b, [hl]
+.jmptable:
+    dw jr_005_46e3
+    dw jr_005_410c
+    dw jr_005_42ad
+    dw Jump_005_4374
+    dw Jump_005_4530
+    dw jr_005_45d1
+    dw jr_005_46e3
+.jmptable_default:
     pop de
 
 jr_005_46d9:
@@ -1210,6 +1211,7 @@ jr_005_46d9:
     ret
 
 
+jr_005_46e3:
     ret
 
 unk5_tiles1:
@@ -1315,7 +1317,7 @@ dw unk5_tiles5
 dw unk5_tiles6
 
 jr_005_4c60:
-    ld hl, $cb2c
+    ld hl, unk_cb2c
     res 5, [hl]
     call Call_005_5233
 
@@ -1326,17 +1328,17 @@ jr_005_4c60:
     db $c7, $89, $4c, $b0, $4c, $e4, $4e, $f8, $4e, $57, $4f, $9e, $4f, $dc, $4f, $21
     db $50, $64, $50, $8a, $50, $b6, $50, $de, $50, $c9
 
-    ld hl, $cb2c
+    ld hl, unk_cb2c
     res 6, [hl]
     xor a
-    ld [$c803], a
-    ld [$c804], a
+    ld [unk_c803], a
+    ld [unk_c804], a
     call StartActorCleanup
-    call Call_000_0619
+    call Clear_tile_anims
     xor a
-    ld [$c983], a
+    ld [unk_c983], a
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
     ld a, [procState]
     inc a
@@ -1348,7 +1350,7 @@ jr_005_4c60:
     push af
     ld a, $11
     ld [currentStage], a
-    call Call_000_2d07
+    call Do_Load_Image
     pop af
     ld [currentStage], a
     cp $09
@@ -1475,8 +1477,8 @@ jr_005_4cd5:
     ld [hl], a
 
     ld a, PALFADE_LTN
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     LCDC_ON
 
@@ -1507,11 +1509,11 @@ idklol:
     db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
     ld a, $04
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_005_4ef7
 
     ld a, $12
-    call Call_000_0903
+    call Play_Mus
     ld a, [procState]
     inc a
     ld [procState], a
@@ -1527,10 +1529,10 @@ jr_005_4ef7:
     add hl, bc
     ld [hl], a
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld a, $01
-    call Call_000_34c1
+    call Interpret_AnimSet
     ld de, $c2e0
     ld a, $0c
     ld hl, $0001
@@ -1549,7 +1551,7 @@ jr_005_4ef7:
     ld [hl], a
     ld bc, $c140
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld hl, $001f
     add hl, bc
@@ -1557,7 +1559,7 @@ jr_005_4ef7:
     jr nz, jr_005_4f4e
 
     ld hl, $c2e0
-    call Call_000_26e3
+    call FreeActor
     ld a, [procState]
     inc a
     ld [procState], a
@@ -1607,10 +1609,10 @@ Jump_005_4f95:
     call Call_005_524f
     ld bc, $c120
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld a, $01
-    call Call_000_34c1
+    call Interpret_AnimSet
     call Call_005_5147
     ld bc, $c120
     ld hl, $001f
@@ -1680,11 +1682,11 @@ Jump_005_5018:
     set 5, a
     ld [hl], a
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     call Call_005_5147
     ld a, $01
-    call Call_000_34c1
+    call Interpret_AnimSet
     ld hl, $001f
     add hl, bc
     dec [hl]
@@ -1761,8 +1763,8 @@ Jump_005_5081:
 
 Jump_005_50c7:
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     ld a, [procState]
     inc a
@@ -1774,11 +1776,11 @@ jr_005_50d5:
 
 
     ld a, $08
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_005_513e
 
     call StartActorCleanup
-    ld hl, $cb2c
+    ld hl, unk_cb2c
     bit 6, [hl]
     jr z, jr_005_50f7
 
@@ -1791,7 +1793,7 @@ jr_005_50d5:
 jr_005_50f7:
     xor a
     ld [demoing], a
-    ld [$cb2c], a
+    ld [unk_cb2c], a
     jr jr_005_5125
 
 jr_005_5100:
@@ -1800,7 +1802,7 @@ jr_005_5100:
     call Call_000_263a
 
 jr_005_5107:
-    ld hl, $cb2c
+    ld hl, unk_cb2c
     set 7, [hl]
     ld hl, currentStage
     dec [hl]
@@ -1988,7 +1990,7 @@ Jump_005_5232:
 
 
 Call_005_5233:
-    ld hl, $cb2c
+    ld hl, unk_cb2c
     bit 6, [hl]
     jr nz, jr_005_524e
 
@@ -2018,7 +2020,7 @@ Call_005_524f:
     and PADF_A | PADF_START
     jp z, Jump_005_525b
 
-    ld hl, $cb2c
+    ld hl, unk_cb2c
     set 5, [hl]
 
 Jump_005_525b:
@@ -2408,600 +2410,615 @@ unk5_tilepointers3:
     dw Clear_C_Tiles
 
 ;jumptable for the intro cutscene
-jr_005_6a92:
+do_intro_cutscene:
     ld a, [procState]
     ld de, .jump_table_default
     push de
     rst $00
-
-.jump_table:
-    dw jr_005_6ac5
-    dw jr_005_6aea
-    dw jr_005_6b11
-    dw jr_005_6b54
-    dw jr_005_6b6b
-    dw Jump_005_6b9b
-    dw Jump_005_6bb8
-    dw Jump_005_6c4e
-    dw Jump_005_6ca9
-    dw jr_005_6cc7
-    dw jr_005_6ce0
+    dw intro_cutscene_0_init
+    dw intro_cutscene_1_get_ready
+    dw intro_cutscene_2_wait_for_fade
+    dw intro_cutscene_3_wait_for_timer
+    dw intro_cutscene_4_wait_for_transition1
+    dw intro_cutscene_5_get_ready2
+    dw intro_cutscene_6_timer1
+    dw intro_cutscene_7_mobwalk
+    dw intro_cutscene_8_waitforpoint
+    dw intro_cutscene_9_waitforfadeout
+    dw intro_cutscene_10_dofadeout
     dw StartCutscene_End
-    dw jr_005_6d67
-    dw jr_005_6d7b
-    dw jr_005_6da2
-    dw jr_005_6dd7
-    dw jr_005_6dfb
-    dw jr_005_6e26
-    dw Jump_005_6e58
-    dw jr_005_6e6e
-    dw jr_005_6e82
-.jump_table_default:
+    dw intro_cutscene_12_fadein
+    dw intro_cutscene_13_thumbsup
+    dw intro_cutscene_14_chalvotimer
+    dw intro_cutscene_15_startjump
+    dw intro_cutscene_16_jumptimer
+    dw intro_cutscene_17_movejump
+    dw intro_cutscene_18_endwait
+    dw intro_cutscene_19_startexit
+    dw intro_cutscene_20_finish
+    .jump_table_default:
     ret
 
 
-jr_005_6ac5:
+intro_cutscene_0_init:
+    ;clear ram values
     xor a
-    ld [$c803], a
-    ld [$c804], a
+    ld [unk_c803], a
+    ld [unk_c804], a
     ld [soundtest_i], a
 
     call StartActorCleanup
-    call Call_000_0619
+
+    call Clear_tile_anims
 
     xor a
-    ld [$c983], a
+    ld [unk_c983], a
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
     ret
 
-jr_005_6aea:
-    ld a, $12
+intro_cutscene_1_get_ready:
+    ;load image 18
+    ld a, 18
     ld [currentStage], a
+    call Do_Load_Image
 
-    call Call_000_2d07
-
+    ;draw bg
     ld de, _SCRN0
     ld hl, Cutscene_ImageTiles1
     call Draw_EntireScreenTiles
 
+    ;fade in
     ld a, PALFADE_LTN
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     LCDC_ON
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
     ret
 
-jr_005_6b11:
-    ld a, $08
-    call Call_000_2e61
-    jr z, .jr_005_6b53
+intro_cutscene_2_wait_for_fade:
+    ;wait with fadespeed 8
+    ld a, 8
+    call Fade_Proc
+    jr z, .not_done
 
+    ;setup ship actor
     ld bc, actors+(1*ACTOR_sizeof)
-    set_actor_value 0, 4
-    set_actor_value 2, $4a
-    set_actor_value 4, $a8
-    set_actor_value 5, $28
-    set_actor_value 6, 1
-    set_actor_value 7, $16
-    set_actor_value $1f, $B4
+    set_actor_value ACTOR_unk0, 4
+    set_actor_value ACTOR_framedef, 74
+    set_actor_value ACTOR_screenX, 168
+    set_actor_value ACTOR_screenY, 40
+    set_actor_value ACTOR_speed, 1
+    set_actor_value ACTOR_direction, ACTOR_dir_202_5d
+    set_actor_value ACTOR_unk1f, 180
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_6b53:
+    .not_done:
     ret
 
-jr_005_6b54:
+intro_cutscene_3_wait_for_timer:
+    ;actor 1.1f--
     ld bc, actors+(1*ACTOR_sizeof)
-
-    ;dec actor 1's $1f every frame
-    ld hl, $1f
+    ld hl, ACTOR_unk1f
     add hl, bc
     dec [hl]
-    jr nz, jr_005_6b6a
 
+    ;when actor 1.1f == 0, break
+    jr nz, .not_done
+
+    ;play music
     ld a, $1a
-    call Call_000_0903
+    call Play_Mus
+
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    jr_005_6b6a:
+    .not_done:
     ret
 
-jr_005_6b6b:
-
-    ld hl, $c81d
+intro_cutscene_4_wait_for_transition1:
+    ld hl, unk_c81d
     bit 0, [hl]
-    jr z, jr_005_6b6a
+    jr z, intro_cutscene_3_wait_for_timer.not_done
 
-    ld bc, $c120
+    ;move the ship
+    ld bc, actors+(1*ACTOR_sizeof)
+    SWAP_AND_CALL MOVE_ACTOR
 
-    SWAP_AND_CALL b1_root
+    get_actor_value ACTOR_screenX
+    cp 121
+    jp nc, .not_done
 
-    ld hl, $0004
-    add hl, bc
-    ld a, [hl]
-    cp $79
-    jp nc, .Jump_005_6b9a
-
+    ;clean up the scene
     call StartActorCleanup
+    LCDC_OFF_SAFE
 
-    LCDC_OFF
-
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .Jump_005_6b9a:
+    .not_done:
     ret
 
-Jump_005_6b9b:
-
+intro_cutscene_5_get_ready2:
+    ;draw tiles
     ld de, _SCRN0
-    ld hl, unk5_tiles9
+    ld hl, MOB_ship_cutscene_tiles
     call Draw_EntireScreenTiles
 
     LCDC_ON
 
-    ld a, $78
-    ld [$c13f], a
+    ;actor 1.unk1f = 120
+    ld a, 120
+    ld [actors+(1*ACTOR_sizeof)+ACTOR_unk1f], a
+
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
+
     ret
 
-Jump_005_6bb8:
-    ld hl, $c13f
+intro_cutscene_6_timer1:
+    ;actor 1.unk1f--
+    ld hl, actors+(1*ACTOR_sizeof)+ACTOR_unk1f
     dec [hl]
-    jp nz, .Jump_005_6c4d
+    jp nz, .not_done
 
+    ;set up actor 1
     ld bc, actors+(1*ACTOR_sizeof)
-    set_actor_value 0, $24
-    set_actor_value 4, $c0
-    set_actor_value 5, $60
-    set_actor_value 7, $18
-    set_actor_value 6, 4
-    set_actor_value $a, 0
+    set_actor_value ACTOR_unk0, $24
+    set_actor_value ACTOR_screenX, 192
+    set_actor_value ACTOR_screenY, 96
+    set_actor_value ACTOR_direction, ACTOR_dir_180d
+    set_actor_value ACTOR_speed, 4
+    set_actor_value ACTOR_unka, 0
 
+    ;set up actor 2
     ld bc, actors+(2*ACTOR_sizeof)
-    set_actor_value 0, $24
-    set_actor_value 4, $d4
-    set_actor_value 5, $60
-    set_actor_value 7, $18
-    set_actor_value 6, 4
-    set_actor_value $a, 1
+    set_actor_value ACTOR_unk0, $24
+    set_actor_value ACTOR_screenX, 212
+    set_actor_value ACTOR_screenY, 96
+    set_actor_value ACTOR_direction, ACTOR_dir_180d
+    set_actor_value ACTOR_speed, 4
+    set_actor_value ACTOR_unka, 1
 
+    ;set up actor 3
     ld bc, actors+(3*ACTOR_sizeof)
-    set_actor_value 0, $24
-    set_actor_value 4, $e8
-    set_actor_value 5, $60
-    set_actor_value 7, $18
-    set_actor_value 6, 4
-    set_actor_value $a, 2
+    set_actor_value ACTOR_unk0, $24
+    set_actor_value ACTOR_screenX, 232
+    set_actor_value ACTOR_screenY, 96
+    set_actor_value ACTOR_direction, ACTOR_dir_180d
+    set_actor_value ACTOR_speed, 4
+    set_actor_value ACTOR_unka, 2
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .Jump_005_6c4d:
+    .not_done:
     ret
 
-Jump_005_6c4e:
-
+intro_cutscene_7_mobwalk:
+    ;animate actor 1
     ld bc, actors+(1*ACTOR_sizeof)
+    SWAP_AND_CALL MOVE_ACTOR
+    ld a, 12
+    call Interpret_AnimSet
 
-    SWAP_AND_CALL b1_root
-
-    ld a, $0c
-    call Call_000_34c1
-
+    ;animate actor 2
     ld bc, actors+(2*ACTOR_sizeof)
+    SWAP_AND_CALL MOVE_ACTOR
+    ld a, 12
+    call Interpret_AnimSet
 
-    SWAP_AND_CALL b1_root
-
-    ld a, $0c
-    call Call_000_34c1
-
+    ;animate actor 3
     ld bc, actors+(3*ACTOR_sizeof)
+    SWAP_AND_CALL MOVE_ACTOR
+    ld a, 12
+    call Interpret_AnimSet
 
-    SWAP_AND_CALL b1_root
-
-    ld a, $0c
-    call Call_000_34c1
-
+    ;if actor 1.ACTOR_screenX > 109, keep looping
     ld bc, actors+(1*ACTOR_sizeof)
-    get_actor_value 4
-    cp $6d
-    jp nc, .Jump_005_6ca8
+    get_actor_value ACTOR_screenX
+    cp 109
+    jp nc, .not_done
+    ;else, go to next
 
-    set_actor_value $1f, $78
+    ;start timer
+    set_actor_value ACTOR_unk1f, 120
 
-    ld a, $4c
-    ld [actors+(1*ACTOR_sizeof)+2], a
+    ;make them stop on a dime
+    ld a, 76
+    ld [actors+(1*ACTOR_sizeof)+ACTOR_framedef], a
+    ld a, 79
+    ld [actors+(2*ACTOR_sizeof)+ACTOR_framedef], a
+    ld a, 82
+    ld [actors+(3*ACTOR_sizeof)+ACTOR_framedef], a
 
-    ld a, $4f
-    ld [actors+(2*ACTOR_sizeof)+2], a
-
-    ld a, $52
-    ld [actors+(3*ACTOR_sizeof)+2], a
-
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .Jump_005_6ca8:
+    .not_done:
     ret
 
-Jump_005_6ca9:
+intro_cutscene_8_waitforpoint:
+    ;actor 1.ACTOR_unk1f--
     ld bc, actors+(1*ACTOR_sizeof)
-    ld hl, $001f
+    ld hl, ACTOR_unk1f
     add hl, bc
     dec [hl]
-    jr nz, .jr_005_6cc6
+    ;if actor 1.ACTOR_unk1f > 0, loop
+    jr nz, .not_done
+    ;else,
 
-    ld a, $78
+    ;set timer
+    ld a, 120
     ld [hl], a
-    ld hl, $98e6
-    ld de, $719b
-    call Call_000_244a
+
+    ;draw tiles
+    ld hl, _SCRN0+(7*$20)+6
+    ld de, MOB_leader_point_tiles
+    call Draw_Tiles_At
+
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_6cc6:
+    .not_done:
     ret
 
-jr_005_6cc7:
+intro_cutscene_9_waitforfadeout:
+    ;actor 1.ACTOR_unk1f--
     ld bc, actors+(1*ACTOR_sizeof)
-    ld hl, $001f
+    ld hl, ACTOR_unk1f
     add hl, bc
     dec [hl]
-    jr nz, .jr_005_6cdf
+    ;if actor 1.ACTOR_unk1f > 0, loop
+    jr nz, .not_done
+    ;else,
 
+    ;fade out
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_6cdf:
+    .not_done:
     ret
 
-jr_005_6ce0:
-    ld a, $08
-    call Call_000_2e61
-    jr z, .jr_005_6cfa
+intro_cutscene_10_dofadeout:
+    ;fade with speed 8
+    ld a, 8
+    call Fade_Proc
+    ;if not done, loop
+    jr z, .not_done
 
     ;cleanup previous actors
     call StartActorCleanup
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_6cfa:
+    .not_done:
     ret
 
 
 StartCutscene_End:
     ;this is more like the init func but hey im working on it
     ;presumably sets the music???? very strange
-    ld a, $13
+    ;addendum: it doesnt
+    ld a, 19
     ld [currentStage], a
+    call Do_Load_Image
 
-    call Call_000_2d07
-
+    ;draw tiles
     ld de, _SCRN0
-    ld hl, unk5_tiles20
+    ld hl, intro_field_tiles
     call Draw_EntireScreenTiles
 
-    ;;;;;LOAD CHARLIE
-    ;load the actor array at index 0
+    ;load charlie
     ld bc, actors+(1*ACTOR_sizeof)
-
-    ;insert $04 at 0x0
-    set_actor_value 0, 4
-    ;insert $40 at 0x4
-    set_actor_value 4, $40
-    ;insert $90 at 0x5
-    set_actor_value 5, $90
-    ;insert $54 at 0x2
-    set_actor_value 2, $54 ; Charlie stand
-    ;insert $78 at 0x1f
+    set_actor_value ACTOR_unk0, 4
+    set_actor_value ACTOR_screenX, 64
+    set_actor_value ACTOR_screenY, 144
+    set_actor_value ACTOR_framedef, 84 ; Charlie stand
     ;sets the timer until he does a thumbs up
-    set_actor_value $1f, $78
+    set_actor_value ACTOR_unk1f, 120
 
-    ;;;;;LOAD CHALVO
-    ;load the actor array at index 1
+    ;load chalvo
     ld bc, actors+(2*ACTOR_sizeof)
-    ;insert $24 at 0x0
-    set_actor_value 0, $24
-    ;insert $70 at 0x4
-    set_actor_value 4, $70
-    ;insert $90 at 0x5
-    set_actor_value 5, $90
-    ;insert $01 at 0x2
-    set_actor_value 2, 1 ; Chalvo Stand
+    set_actor_value ACTOR_unk0, $24
+    set_actor_value ACTOR_screenX, 112
+    set_actor_value ACTOR_screenY, 144
+    set_actor_value ACTOR_framedef, 1 ; Chalvo Stand
 
+    ;fade in
     ld a, PALFADE_LTN
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     LCDC_ON
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
+
     ret
 
-jr_005_6d67:
-    ;wait for fade in to finsih
-    ld a, $08
-    call Call_000_2e61
-    jr z, .jr_005_6d7a
+intro_cutscene_12_fadein:
+    ;wait for fade in to finish with speed 8
+    ld a, 8
+    call Fade_Proc
+    jr z, .not_done
 
-    ;loop
+    ;play music
     ld a, $1c
-    call Call_000_0903
+    call Play_Mus
+
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_6d7a:
+    .not_done:
     ret
 
-jr_005_6d7b:
+intro_cutscene_13_thumbsup:
     ;do soundtest input. if input, exit immediately
     call Check_For_SoundTest
     ret nz
 
-    ;;;;;LOAD CHARLIE
-    ;load the actor array at index 0
-    ;loop until thumbs up timer is 0
+    ;load charlie
     ld bc, actors+(1*ACTOR_sizeof)
-    ld hl, $001f
+    ld hl, ACTOR_unk1f
     add hl, bc
     dec [hl]
-    jr nz, .jr_005_6da1
-    ;loop
+    ;if actor 1.ACTOR_unk1f > 0, loop
+    jr nz, .not_done
+    ;else,
 
     ;thumbs up
-    set_actor_value 2, $55
+    set_actor_value ACTOR_framedef, 85
 
-    ;;;;;LOAD CHALVO
-    ;load the actor array at index 1
-    ;set the timer until chalvo turns around
+    ;load chalvo
     ld bc, actors+(2*ACTOR_sizeof)
-    set_actor_value $1f, $5a
+    set_actor_value ACTOR_unk1f, 90
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_6da1:
+    .not_done:
     ret
 
-jr_005_6da2:
+intro_cutscene_14_chalvotimer:
     ;do soundtest input. if input, exit immediately
     call Check_For_SoundTest
     ret nz
 
-    ;pseudo
-    ;while timer > 0:
-    ;   if timer == $1e:
-    ;        charlie.anim = "thumbs down"
-    ;   timer--
-
-    ;;;;;LOAD CHALVO
-    ;load the actor array at index 1
-    ;break out when chalvo timer at 0
+    ;load chalvo
+    ;actor 2.ACTOR_unk1f--
     ld bc, actors+(2*ACTOR_sizeof)
-
-    ld hl, $001f
-    add hl, bc
-    ld a, [hl]
-
+    get_actor_value ACTOR_unk1f
     dec a
     ld [hl], a
-    jr z, .jr_005_6dc2
-    ;specifically at when the timer is $1e, put charlies thumb down
-    cp $1e
-    jr nz, .jr_005_6dd6
-    ;loop
 
-    ;;;;;LOAD CHARLIE
-    ;load the actor array at index 0
+    ;if timer == 0, finish
+    jr z, .finish
+    ;if timer != 30, loop
+    cp 30
+    jr nz, .end
+    ;else, put charlies thumb back
+
+    ;load charlie
     ;put his thumb down
     ld bc, actors+(1*ACTOR_sizeof)
-    set_actor_value 2, $54
+    set_actor_value ACTOR_framedef, 84
     ;go back to the loop
-    jr .jr_005_6dd6
+    jr .end
 
-    .jr_005_6dc2:
+    .finish:
     ;flip chalvo around
-    ld hl, $0000
+    ld hl, ACTOR_unk0
     add hl, bc
     res 5, [hl]
 
     ;set jump timer
-    set_actor_value $1f, $3c
+    set_actor_value ACTOR_unk1f, 60
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_6dd6:
+    .end:
     ret
 
-jr_005_6dd7:
+intro_cutscene_15_startjump:
     ;do soundtest input. if input, exit immediately
     call Check_For_SoundTest
     ret nz
 
-    ;;;;;LOAD CHALVO
-    ;load the actor array at index 1
-    ;loop until jumptimer == 0
+    ;load chalvo
+    ;actor 2.ACTOR_unk1f--
     ld bc, actors+(2*ACTOR_sizeof)
-    ld hl, $001f
+    ld hl, ACTOR_unk1f
     add hl, bc
     dec [hl]
-    jr nz, .jr_005_6dfa
-    ;loop
+    ;if actor 2.ACTOR_unk1f > 0, loop
+    jr nz, .not_done
+    ;else
 
-    ;set chavlo frame to jump
-    set_actor_value 2, ANIM_FRAME_Chalvo_Jump
-    ;set time before actual launch
-    set_actor_value $1f, 12
+    set_actor_value ACTOR_framedef, ANIM_FRAME_Chalvo_Jump
+    set_actor_value ACTOR_unk1f, 12
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_6dfa:
+    .not_done:
     ret
 
-jr_005_6dfb:
+intro_cutscene_16_jumptimer:
     ;do soundtest input. if input, exit immediately
     call Check_For_SoundTest
     ret nz
 
-    ;;;;;LOAD CHALVO
-    ;load the actor array at index 1
-    ;loop until launch timer == 0
+    ;load chalvo
+    ;actor 2.ACTOR_unk1f--
     ld bc, actors+(2*ACTOR_sizeof)
-    ld hl, $001f
+    ld hl, ACTOR_unk1f
     add hl, bc
     dec [hl]
-    jr nz, .jr_005_6e25
-    ;loop
+    ;if actor 2.ACTOR_unk1f > 0, loop
+    jr nz, .not_down
+    ;else,
 
     ;set chavlo frame to ballup
-    set_actor_value 2, ANIM_FRAME_Chalvo_BallUp
-    set_actor_value 7, 2
-    set_actor_value 6, 16
+    set_actor_value ACTOR_framedef, ANIM_FRAME_Chalvo_BallUp
+    set_actor_value ACTOR_direction, ACTOR_dir_67_5d
+    set_actor_value ACTOR_speed, 16
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_6e25:
+    .not_down:
     ret
 
-jr_005_6e26:
+intro_cutscene_17_movejump:
     ;do soundtest input. if input, exit immediately
     call Check_For_SoundTest
     ret nz
 
-    ;;;;;LOAD CHALVO
-    ;load the actor array at index 1
+    ;load chalvo
     ld bc, actors+(2*ACTOR_sizeof)
+    SWAP_AND_CALL MOVE_ACTOR
 
-    SWAP_AND_CALL b1_root
+    ;if actor 2.ACTOR_screenY >= 216, keep looping
+    get_actor_value ACTOR_screenY
+    cp 216
+    jp c, .not_done
+    ;else
 
-
-    ;loop until chalvo 0x5 > $d8 (when he reaches top (wrapping to the bottom))
-    ld hl, $0005
-    add hl, bc
-    ld a, [hl]
-    cp $d8
-    jp c, .Jump_005_6e57
-    ;loop
-
-    ;;;;;LOAD CHARLIE
-    ;load the actor array at index 0
+    ;load charlie
     ;make him look up
     ld bc, actors+(1*ACTOR_sizeof)
-    set_actor_value 2, $56
+    set_actor_value ACTOR_framedef, 86
     ;set a timer of (what is basically) $0100
     ;(it will decrement right before it gets checked, so)
-    set_actor_value $1f, 0
+    set_actor_value ACTOR_unk1f, 0
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .Jump_005_6e57:
+    .not_done:
     ret
 
-Jump_005_6e58:
+intro_cutscene_18_endwait:
     ;do soundtest input. if input, exit immediately
     call Check_For_SoundTest
     ret nz
 
-    ;;;;;LOAD CHARLIE
-    ;load the actor array at index 0
-    ;loop until timer runs out
+    ;load charlie
     ld bc, actors+(1*ACTOR_sizeof)
-    ld hl, $001f
+    ld hl, ACTOR_unk1f
     add hl, bc
     dec [hl]
-    jr nz, .jr_005_6e6d
-    ;loop
+    ;if actor.ACTOR_unk1f > 0, keep looping
+    jr nz, .not_done
+    ;else,
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_6e6d:
+    .not_done:
     ret
 
-jr_005_6e6e:
+intro_cutscene_19_startexit:
+    ;init fade out
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
+    ;init music fader
     ld a, $10
-    call Call_000_0a84
+    call Init_Mus_Fade
+
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
+
     ret
 
-
-jr_005_6e82:
-    ld a, $08
-    call Call_000_2e61
-    jr z, .jr_005_6ea0
+intro_cutscene_20_finish:
+    ;do fade with speed 8
+    ld a, 8
+    call Fade_Proc
+    jr z, .not_done
 
     ;clean up and get ready for the game to begin
     call StartActorCleanup
+
     ;set stage to 0
     xor a
     ld [currentStage], a
 
     ;set the sceneState to 7 (mob ship)
-    ld a, $07
+    ld a, 7
     ld [sceneState], a
 
-    ;process state???
     ;0 seems to be stage init
     xor a
     ld [procState], a
-    ;??
-    ld a, [procState]
 
-    ;1 seems to be to simply init stuff using existing data
+    ;?? why dont you just load 1 LMFAO
+    ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_6ea0:
+    .not_done:
     ret
 
 ;camera seen from space
@@ -3035,7 +3052,7 @@ db $68,$69,$6A,$6B,$6C,$6D
 db $88,$89,$8A,$8B,$8C,$8D
 db $A8,$A9,$AA,$AB,$AC,$AD
 
-unk5_tiles9:
+MOB_ship_cutscene_tiles:
 db 20, 18
 db $C5,$C5,$C5,$C5,$C5,$C5,$C5,$00,$C5,$C5,$C5,$C5,$C5,$C5,$C5,$E0,$C5,$C5,$CA,$F2
 db $C5,$C5,$C5,$C5,$C5,$C5,$C5,$C5,$C5,$C5,$C5,$C5,$00,$C5,$C5,$C5,$C5,$C5,$CA,$F2
@@ -3056,7 +3073,7 @@ db $14,$14,$14,$14,$14,$4F,$4F,$4F,$14,$14,$14,$ED,$F5,$F6,$F7,$F8,$F9,$FA,$FB,$
 db $07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07,$07
 db $14,$14,$6F,$14,$14,$14,$14,$4F,$14,$14,$14,$14,$6F,$14,$14,$14,$14,$14,$14,$14
 
-unk5_tiles10:
+MOB_leader_point_tiles:
 db 3, 3
 db $92,$93,$94
 db $95,$96,$97
@@ -3116,7 +3133,7 @@ db $3C,$3D,$3E
 db $5A,$5B,$5C
 db $7A,$7B,$7C
 
-unk5_tiles20:
+intro_field_tiles:
 db 20, 18
 db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 db $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -3170,8 +3187,8 @@ db $BC,$BD,$BE,$BF
 unk5_tilepointers2:
 dw Cutscene_ImageTiles1
 dw unk5_tiles8
-dw unk5_tiles9
-dw unk5_tiles10
+dw MOB_ship_cutscene_tiles
+dw MOB_leader_point_tiles
 dw unk5_tiles11
 dw unk5_tiles12
 dw unk5_tiles13
@@ -3181,13 +3198,14 @@ dw unk5_tiles16
 dw unk5_tiles17
 dw unk5_tiles18
 dw unk5_tiles19
-dw unk5_tiles20
+dw intro_field_tiles
 dw unk5_tiles21
 dw unk5_tiles22
 dw unk5_tiles23
 
 ;do soundtest
 Check_For_SoundTest:
+    ;d <- Sound_Test_Inputs[soundtest_i]
     ld a, [soundtest_i]
     ld hl, Sound_Test_Inputs
     add l
@@ -3196,34 +3214,49 @@ Check_For_SoundTest:
     adc 0
     ld h, a
     ld d, [hl]
+
+    ;if INPUT_PRESS matches, jump
     ldh a, [INPUT_PRESS]
     cp d
-    jp z, Jump_005_740c
+    jp z, .correct_input
+    ;else,
 
+    ;if INPUT_PRESS is nothing, ignore
     and a
-    jp z, Jump_005_7427
+    jp z, .end
+    ;else,
 
+    ;reset soundtest_i
     xor a
     ld [soundtest_i], a
-    jr Jump_005_7427
+    jr .end
 
-Jump_005_740c:
+    .correct_input:
+    ;soundtest_i++
     ld a, [soundtest_i]
     inc a
     ld [soundtest_i], a
-    cp $08
-    jp nz, Jump_005_7427
 
-    ld a, $09
+    ;if you haven't completed, jump to end
+    cp Sound_Test_Inputs_END-Sound_Test_Inputs
+    jp nz, .end
+    ;else,
+
+    ld a, 9
     ld [sceneState], a
+
     xor a
     ld [procState], a
+
+    ;do something with music
     call Call_000_0a65
-    or $01
+
+    or 1
+
     ret
 
 
-Jump_005_7427:
+    .end:
     xor a
     ret
 
@@ -3236,51 +3269,57 @@ Sound_Test_Inputs:
     db PADF_DOWN
     db PADF_LEFT
     db PADF_LEFT
+Sound_Test_Inputs_END:
 
 jr_005_7431:
     ld a, [procState]
     ld de, .jumplist_default
     push de
     rst $00
-
     .jumplist:
     dw .jumplist_entry1
     dw .jumplist_entry2
     dw .jumplist_entry3
-    dw $74CA
-    dw $74D9
-    .jumplist_default:
+    dw jr_005_74ca
+    dw jr_005_74d9
+.jumplist_default:
     ret
 
 .jumplist_entry1:
+    ;start fade
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
+
     ret
 
 .jumplist_entry2:
+    ;do fade with speed $10
     ld a, $10
-    call Call_000_2e61
-    jr z, .jr_005_7461
+    call Fade_Proc
 
+    jr z, .jump2_exit
+    ;when done,
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_7461:
+    .jump2_exit:
     ret
 
 .jumplist_entry3:
-    ld hl, $cb2c
+    ld hl, unk_cb2c
     res 1, [hl]
     bit 7, [hl]
     jr nz, jr_005_7489
 
-    ld a, [$cb26]
+    ld a, [unk_cb26]
     inc a
     cp $03
     jr nz, jr_005_7474
@@ -3288,7 +3327,7 @@ jr_005_7431:
     xor a
 
 jr_005_7474:
-    ld [$cb26], a
+    ld [unk_cb26], a
     ld d, $00
     cp $00
     jr z, jr_005_7485
@@ -3306,11 +3345,11 @@ jr_005_7485:
 jr_005_7489:
     xor a
     ld [titleDemoTimer], a
-    ld [$cb25], a
-    ld [$cb29], a
+    ld [titleDemoTimer+1], a
+    ld [unk_cb29], a
     ld a, $00
     ld [holdTimer], a
-    ld a, [$cb2c]
+    ld a, [unk_cb2c]
     bit 7, a
     jr z, jr_005_74a4
 
@@ -3319,7 +3358,7 @@ jr_005_7489:
 
 jr_005_74a4:
     ld hl, $6000
-    ld a, [$cb26]
+    ld a, [unk_cb26]
     cp $00
     jr z, jr_005_74b8
 
@@ -3331,9 +3370,9 @@ jr_005_74a4:
 
 jr_005_74b8:
     ld a, h
-    ld [$cb28], a
+    ld [unk_cb28], a
     ld a, l
-    ld [$cb27], a
+    ld [unk_cb27], a
     ld a, $08
     ld [sceneState], a
     xor a
@@ -3341,30 +3380,31 @@ jr_005_74b8:
     ret
 
 
+jr_005_74ca:
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     ld a, [procState]
     inc a
     ld [procState], a
     ret
 
-
+jr_005_74d9:
     ld a, $10
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_005_752a
 
-    ld a, [$cb2c]
+    ld a, [unk_cb2c]
     push af
     xor a
     ld [demoing], a
-    ld [$c983], a
+    ld [unk_c983], a
     ld [titleDemoTimer], a
-    ld [$cb25], a
-    ld [$cb2c], a
+    ld [titleDemoTimer+1], a
+    ld [unk_cb2c], a
     call StartActorCleanup
-    call Call_000_0619
+    call Clear_tile_anims
     pop af
     bit 7, a
     jr z, jr_005_7521
@@ -3396,12 +3436,12 @@ jr_005_752a:
     ret
 
 
-sceneState0_proc:
+sceneState0_logo_proc:
     ld a, [procState]
     ld de, .jumplist_default
     push de
+    ;do jumptable
     rst $00
-
     .jumplist:
     dw .jumpentry1
     dw .jumpentry2
@@ -3410,34 +3450,27 @@ sceneState0_proc:
     dw .jumpentry5
     dw .jumpentry6
     dw .jumpentry7
-    .jumplist_default:
+.jumplist_default:
     ret
 
-    .jumpentry1:
+.jumpentry1:
     ld a, 2
-    ld [$cb26], a
+    ld [unk_cb26], a
 
-    ;set procstate to 1
-    ;i know what they are trying to do but isnt procstate always 0
     ld a, [procState]
     inc a
     ld [procState], a
-    ;set procstate to 2
-    ;what the fuck
     ld a, [procState]
     inc a
     ld [procState], a
-    ;why????? shouldnt it be
-    ;ld [procState], a
-    ;less cycles AND less bytes. dude.
 
     ret
 
-    .jumpentry2:
+.jumpentry2:
     ret
 
-    .jumpentry3:
-    LCDC_OFF
+.jumpentry3:
+    LCDC_OFF_SAFE
 
     ;set procState to 4
     ld a, [procState]
@@ -3446,25 +3479,28 @@ sceneState0_proc:
 
     ret
 
-    .jumpentry4:
-    ld a, $15 ;img
+.jumpentry4: ;this is when it is loaded
+    ;set the stage to $15
+    ld a, $15
     ld [currentStage], a
-    ;loads the image
-    call Call_000_2d07
+    ;load the image
+    call Do_Load_Image
 
     ;draw bg
     ld de, _SCRN0
     ld hl, jss_logo_tiles
     call Draw_EntireScreenTiles
 
+    ;fade in from white
     ld a, PALFADE_LTN
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
+    ;turn lcdc back on
     LCDC_ON
 
-    ;set currentStage (timer) to $78
-    ld a, $78
+    ;set currentStage (timer) to 120
+    ld a, 120
     ld [currentStage], a
 
     ;set procState to 5
@@ -3473,44 +3509,43 @@ sceneState0_proc:
     ld [procState], a
     ret
 
-    .jumpentry5:
+.jumpentry5: ;this is when it is fading in
     ld a, $10
-    call Call_000_2e61
-    jr z, .jr_005_75a2
+    call Fade_Proc
+    jr z, .skip_jumpentry5
 
     ;set procState to 6
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_75a2:
+    .skip_jumpentry5:
     ret
 
-
-    .jumpentry6:
-    ;currentStage -= 1
+.jumpentry6: ;this is when it is waiting to fade out
+    ;currentStage--
     ld hl, currentStage
     dec [hl]
     ;skip if > 0
-    jr nz, .jr_005_75b7
+    jr nz, .jumpentry6_not_finished
 
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     ;set procState to 7
     ld a, [procState]
     inc a
     ld [procState], a
 
-    .jr_005_75b7:
+    .jumpentry6_not_finished:
     ret
 
 
-    .jumpentry7:
+.jumpentry7: ;this is when it is fading out
     ld a, $10
-    call Call_000_2e61
-    jr z, .jr_005_75c8
+    call Fade_Proc
+    jr z, .jumpentry7_not_done
 
     ;set sceneState to 2
     ld a, 2
@@ -3520,7 +3555,7 @@ sceneState0_proc:
     xor a
     ld [procState], a
 
-    .jr_005_75c8:
+    .jumpentry7_not_done:
     ret
 
 jss_logo_tiles:

@@ -1,3 +1,2 @@
 #!/bin/bash
-#$1 == filename
-rm -rf disassembly && ./mgbdis/mgbdis.py ${1:-chalvo}.gb --disable-halt-nops && python3 tools/formatGame.py
+python3 configure.py $@

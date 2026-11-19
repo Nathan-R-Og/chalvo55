@@ -1,8 +1,8 @@
-SECTION "ROM Bank $003", ROMX[$4000], BANK[$3]
+SECTION "ROM Bank $003", ROMX[$4000], BANK[3]
 
 b3_root:
     ld a, $1c
-    ld [$c82d], a
+    ld [unk_c82d], a
     ld bc, actors
     xor a
     ld [$c82f], a
@@ -37,7 +37,7 @@ jr_003_402d:
 
 jr_003_402e:
     and $f0
-    ld [$c81f], a
+    ld [fade_speed], a
     ld hl, $0002
     add hl, bc
     ld a, [hl+]
@@ -50,52 +50,52 @@ jr_003_402e:
     ld h, [hl]
     ld l, a
     ld a, [hl+]
-    ld [$c823], a
+    ld [unk_c823], a
     ld a, [hl+]
-    ld [$c821], a
+    ld [unk_c821], a
     ld a, [hl+]
     ld h, [hl]
     ld l, a
     ld a, [hl+]
-    ld [$c825], a
+    ld [unk_c825], a
     ld a, [hl+]
-    ld [$c827], a
+    ld [unk_c827], a
     push hl
     ld hl, $0004
     add hl, bc
     ld d, [hl]
-    ld a, [$c821]
+    ld a, [unk_c821]
     add d
-    ld [$c821], a
-    ld [$c829], a
+    ld [unk_c821], a
+    ld [unk_c829], a
     ld hl, $0005
     add hl, bc
     ld d, [hl]
-    ld a, [$c823]
+    ld a, [unk_c823]
     add d
-    ld [$c823], a
+    ld [unk_c823], a
+
     pop hl
     push bc
     ld b, h
     ld c, l
-    ld a, [$c802]
+    ld a, [unk_c802]
     ld h, a
     ld a, [$c82f]
     ld l, a
-    ld a, [$c81f]
+    ld a, [fade_speed]
     and $60
     jp nz, Jump_003_40cc
 
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
-    ld a, [$c81f]
+    ld a, [fade_speed]
     ld e, a
 
 Jump_003_408d:
-jr_003_408d:
-    ld a, [$c823]
+    ld a, [unk_c823]
     ld [hl+], a
-    ld a, [$c821]
+    ld a, [unk_c821]
     ld [hl+], a
     ld a, [bc]
     ld [hl+], a
@@ -109,24 +109,24 @@ jr_003_408d:
     dec d
     jr z, jr_003_40ad
 
-    ld a, [$c821]
+    ld a, [unk_c821]
     add $08
-    ld [$c821], a
-    jr jr_003_408d
+    ld [unk_c821], a
+    jr Jump_003_408d
 
 jr_003_40ad:
-    ld a, [$c827]
+    ld a, [unk_c827]
     dec a
     jp z, Jump_003_41e7
 
-    ld [$c827], a
-    ld a, [$c825]
+    ld [unk_c827], a
+    ld a, [unk_c825]
     ld d, a
-    ld a, [$c829]
-    ld [$c821], a
-    ld a, [$c823]
+    ld a, [unk_c829]
+    ld [unk_c821], a
+    ld a, [unk_c823]
     add $08
-    ld [$c823], a
+    ld [unk_c823], a
     jp Jump_003_408d
 
 
@@ -134,25 +134,25 @@ Jump_003_40cc:
     bit 6, a
     jp nz, Jump_003_4127
 
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     dec a
     add a
     add a
     add a
     ld e, a
-    ld a, [$c821]
+    ld a, [unk_c821]
     add e
-    ld [$c821], a
-    ld [$c829], a
-    ld a, [$c81f]
+    ld [unk_c821], a
+    ld [unk_c829], a
+    ld a, [fade_speed]
     ld e, a
 
 Jump_003_40e8:
 jr_003_40e8:
-    ld a, [$c823]
+    ld a, [unk_c823]
     ld [hl+], a
-    ld a, [$c821]
+    ld a, [unk_c821]
     ld [hl+], a
     ld a, [bc]
     ld [hl+], a
@@ -166,24 +166,24 @@ jr_003_40e8:
     dec d
     jr z, jr_003_4108
 
-    ld a, [$c821]
+    ld a, [unk_c821]
     sub $08
-    ld [$c821], a
+    ld [unk_c821], a
     jr jr_003_40e8
 
 jr_003_4108:
-    ld a, [$c827]
+    ld a, [unk_c827]
     dec a
     jp z, Jump_003_41e7
 
-    ld [$c827], a
-    ld a, [$c825]
+    ld [unk_c827], a
+    ld a, [unk_c825]
     ld d, a
-    ld a, [$c829]
-    ld [$c821], a
-    ld a, [$c823]
+    ld a, [unk_c829]
+    ld [unk_c821], a
+    ld a, [unk_c823]
     add $08
-    ld [$c823], a
+    ld [unk_c823], a
     jp Jump_003_40e8
 
 
@@ -191,25 +191,25 @@ Jump_003_4127:
     bit 5, a
     jp nz, Jump_003_4182
 
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
-    ld a, [$c827]
+    ld a, [unk_c827]
     dec a
     add a
     add a
     add a
     ld e, a
-    ld a, [$c823]
+    ld a, [unk_c823]
     add e
-    ld [$c823], a
-    ld a, [$c81f]
+    ld [unk_c823], a
+    ld a, [fade_speed]
     ld e, a
 
 Jump_003_4143:
 jr_003_4143:
-    ld a, [$c823]
+    ld a, [unk_c823]
     ld [hl+], a
-    ld a, [$c821]
+    ld a, [unk_c821]
     ld [hl+], a
     ld a, [bc]
     ld [hl+], a
@@ -223,56 +223,56 @@ jr_003_4143:
     dec d
     jr z, jr_003_4163
 
-    ld a, [$c821]
+    ld a, [unk_c821]
     add $08
-    ld [$c821], a
+    ld [unk_c821], a
     jr jr_003_4143
 
 jr_003_4163:
-    ld a, [$c827]
+    ld a, [unk_c827]
     dec a
     jp z, Jump_003_41e7
 
-    ld [$c827], a
-    ld a, [$c825]
+    ld [unk_c827], a
+    ld a, [unk_c825]
     ld d, a
-    ld a, [$c829]
-    ld [$c821], a
-    ld a, [$c823]
+    ld a, [unk_c829]
+    ld [unk_c821], a
+    ld a, [unk_c823]
     sub $08
-    ld [$c823], a
+    ld [unk_c823], a
     jp Jump_003_4143
 
 
 Jump_003_4182:
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     dec a
     add a
     add a
     add a
     ld e, a
-    ld a, [$c821]
+    ld a, [unk_c821]
     add e
-    ld [$c821], a
-    ld [$c829], a
-    ld a, [$c827]
+    ld [unk_c821], a
+    ld [unk_c829], a
+    ld a, [unk_c827]
     dec a
     add a
     add a
     add a
     ld e, a
-    ld a, [$c823]
+    ld a, [unk_c823]
     add e
-    ld [$c823], a
-    ld a, [$c81f]
+    ld [unk_c823], a
+    ld a, [fade_speed]
     ld e, a
 
 Jump_003_41a8:
 jr_003_41a8:
-    ld a, [$c823]
+    ld a, [unk_c823]
     ld [hl+], a
-    ld a, [$c821]
+    ld a, [unk_c821]
     ld [hl+], a
     ld a, [bc]
     ld [hl+], a
@@ -286,24 +286,24 @@ jr_003_41a8:
     dec d
     jr z, jr_003_41c8
 
-    ld a, [$c821]
+    ld a, [unk_c821]
     sub $08
-    ld [$c821], a
+    ld [unk_c821], a
     jr jr_003_41a8
 
 jr_003_41c8:
-    ld a, [$c827]
+    ld a, [unk_c827]
     dec a
     jp z, Jump_003_41e7
 
-    ld [$c827], a
-    ld a, [$c825]
+    ld [unk_c827], a
+    ld a, [unk_c825]
     ld d, a
-    ld a, [$c829]
-    ld [$c821], a
-    ld a, [$c823]
+    ld a, [unk_c829]
+    ld [unk_c821], a
+    ld a, [unk_c823]
     sub $08
-    ld [$c823], a
+    ld [unk_c823], a
     jp Jump_003_41a8
 
 
@@ -317,15 +317,15 @@ Jump_003_41ec:
     add hl, bc
     ld b, h
     ld c, l
-    ld hl, $c82d
+    ld hl, unk_c82d
     dec [hl]
     jp nz, Jump_003_400c
 
-    ld a, [$c802]
+    ld a, [unk_c802]
     ld h, a
     ld a, [$c82f]
     ld l, a
-    ld a, [$c802]
+    ld a, [unk_c802]
     cp $c0
     jr nz, jr_003_420d
 
@@ -359,30 +359,30 @@ jr_003_4223:
 
 jr_003_4224:
     ld d, a
-    ld a, [$c802]
+    ld a, [unk_c802]
     cp $c0
     jr nz, jr_003_423e
 
     ld a, d
     ld [$c800], a
-    ld a, [$c803]
-    ld [$c805], a
-    ld a, [$c804]
-    ld [$c806], a
+    ld a, [unk_c803]
+    ld [unk_c805], a
+    ld a, [unk_c804]
+    ld [unk_c806], a
     jr jr_003_424e
 
 jr_003_423e:
     ld a, d
     ld [$c801], a
-    ld a, [$c803]
-    ld [$c807], a
-    ld a, [$c804]
-    ld [$c808], a
+    ld a, [unk_c803]
+    ld [unk_c807], a
+    ld a, [unk_c804]
+    ld [unk_c808], a
 
 jr_003_424e:
-    ld a, [$c802]
+    ld a, [unk_c802]
     xor $0e
-    ld [$c802], a
+    ld [unk_c802], a
     ret
 
 
@@ -409,12 +409,12 @@ Jump_003_4257:
     ld e, [hl]
     pop hl
     push bc
-    ld a, [$c802]
+    ld a, [unk_c802]
     ld b, a
     ld a, [$c82f]
     ld c, a
     ld a, [hl+]
-    ld [$c82b], a
+    ld [unk_c82b], a
 
 jr_003_4281:
     ld a, [hl+]
@@ -435,9 +435,9 @@ jr_003_4281:
     cp $a0
     jr nc, jr_003_4223
 
-    ld a, [$c82b]
+    ld a, [unk_c82b]
     dec a
-    ld [$c82b], a
+    ld [unk_c82b], a
     jr nz, jr_003_4281
 
     ld a, c
@@ -3779,26 +3779,23 @@ unkData:
 
 whatCode:
     ld a, [currentStage]
-    ld de, $61bb
+    ld de, unkjumptable6_default
     push de
     rst $00
-
-    cp h
-    ld h, c
-    ld bc, $5962
-    ld h, d
-    cp a
-    ld h, d
-    ld e, $63
-    ld l, d
-    ld h, e
-    jp nz, Jump_000_2a63
-
-    ld h, h
-    add d
-    ld h, h
+unkjumptable6:
+    dw unkjumptable6_1
+    dw unkjumptable6_2
+    dw unkjumptable6_3
+    dw unkjumptable6_4
+    dw unkjumptable6_5
+    dw unkjumptable6_6
+    dw unkjumptable6_7
+    dw unkjumptable6_8
+    dw unkjumptable6_9
+unkjumptable6_default:
     ret
 
+unkjumptable6_1:
     ;init boss stage 1
     ;load actor at index 2
     ld de, actors+(2*ACTOR_sizeof)
@@ -3861,6 +3858,7 @@ whatCode:
 
     ret
 
+unkjumptable6_2:
     ;init boss stage 2
     ;load actor at index 2
     ld de, actors+(2*ACTOR_sizeof)
@@ -3940,13 +3938,13 @@ whatCode:
 
     ret
 
-
-    ld de, $c200
+unkjumptable6_3:
+    ld de, actors+(8*ACTOR_sizeof)
     ld a, $05
     call Call_000_26c7
-    ld a, [$c981]
+    ld a, [unk_c981]
     inc a
-    ld [$c981], a
+    ld [unk_c981], a
     ld a, $0c
     ld hl, $0000
     add hl, de
@@ -3985,7 +3983,7 @@ whatCode:
     ld hl, $0007
     add hl, de
     ld [hl], a
-    ld a, [$c981]
+    ld a, [unk_c981]
     cp $02
     jr nz, jr_003_62be
 
@@ -4001,13 +3999,13 @@ whatCode:
 jr_003_62be:
     ret
 
-
-    ld de, $c200
+unkjumptable6_4:
+    ld de, actors+(8*ACTOR_sizeof)
     ld a, $05
     call Call_000_26c7
-    ld a, [$c981]
+    ld a, [unk_c981]
     inc a
-    ld [$c981], a
+    ld [unk_c981], a
     ld a, $0c
     ld hl, $0000
     add hl, de
@@ -4046,7 +4044,7 @@ jr_003_62be:
     ld hl, $0007
     add hl, de
     ld [hl], a
-    ld a, [$c981]
+    ld a, [unk_c981]
     cp $01
     jr nz, jr_003_631d
 
@@ -4059,6 +4057,7 @@ jr_003_631d:
     ret
 
 
+unkjumptable6_5:
     ld de, $c140
     ld a, $2c
     ld hl, $0000
@@ -4105,6 +4104,7 @@ jr_003_631d:
     ret
 
 
+unkjumptable6_6:
     ld de, $c140
     ld a, $0c
     ld hl, $0000
@@ -4158,7 +4158,8 @@ jr_003_631d:
     ret
 
 
-    ld de, $c200
+unkjumptable6_7:
+    ld de, actors+(8*ACTOR_sizeof)
     ld a, $05
     call Call_000_26c7
     ld a, $08
@@ -4191,7 +4192,7 @@ jr_003_631d:
     ld hl, $0006
     add hl, de
     ld [hl], a
-    ld a, [$c981]
+    ld a, [unk_c981]
     add a
     add a
     add a
@@ -4201,7 +4202,7 @@ jr_003_631d:
     ld [hl], a
     sub $0a
     ld h, a
-    ld a, [$c981]
+    ld a, [unk_c981]
     swap a
     cpl
     inc a
@@ -4209,19 +4210,19 @@ jr_003_631d:
     ld hl, $001f
     add hl, de
     ld [hl], a
-    ld a, [$c981]
+    ld a, [unk_c981]
     inc a
-    ld [$c981], a
+    ld [unk_c981], a
     cp $04
     jr nz, jr_003_6429
 
     xor a
-    ld [$c981], a
+    ld [unk_c981], a
 
 jr_003_6429:
     ret
 
-
+unkjumptable6_8:
     ld de, $c140
     ld a, $0c
     ld hl, $0000
@@ -4274,7 +4275,7 @@ jr_003_6429:
     ld [hl], a
     ret
 
-
+unkjumptable6_9:
     ld de, $c140
     ld a, $0c
     ld hl, $0000
@@ -4328,293 +4329,336 @@ jr_003_6429:
     ret
 
 
-jr_003_64da:
+Soundtest_Menu:
     ld a, [procState]
-    ld de, $64e8
+    ld de, .default
     push de
     rst $00
-    jp hl
-
-
-    ld h, h
-    db $fd
-    ld h, h
-    dec l
-    ld h, l
+    dw .cleanup
+    dw .setup
+    dw .process
+    .default:
     ret
 
-
+.cleanup:
     call StartActorCleanup
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
+
     ret
 
-
-    ld a, $10
+.setup:
+    ld a, 16
     ld [currentStage], a
-    call Call_000_2d07
+    call Do_Load_Image
+
     xor a
     ld [currentStage], a
-    call StartActorCleanup
-    ld hl, $9800
-    ld bc, $0400
 
-jr_003_6512:
+    call StartActorCleanup
+
+    ;fil _SCRN0
+    ld hl, _SCRN0
+    ld bc, _SCRN1-_SCRN0
+    .fill:
     ld a, $ff
     ld [hl+], a
     dec bc
     ld a, b
     or c
-    jr nz, jr_003_6512
+    jr nz, .fill
 
     LCDC_ON
 
+    ;unk_c83d = 0
     xor a
-    ld [$c83d], a
+    ld [unk_c83d], a
+
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
+
     ret
 
-
+.process:
     ldh a, [INPUT_HOLD]
     and PADF_RIGHT | PADF_LEFT
-    jr nz, jr_003_6537
+    jr nz, .move
 
     xor a
-    ld [$c83d], a
+    ld [unk_c83d], a
 
-jr_003_6537:
+    .move:
+    ;if right just pressed, jump
     ldh a, [INPUT_PRESS]
     bit PADB_RIGHT, a
-    jr nz, jr_003_6553
+    jr nz, .right_press
 
+    ;if not right held, skip
     ldh a, [INPUT_HOLD]
     bit PADB_RIGHT, a
-    jr z, jr_003_6560
+    jr z, .skip_toleft
 
-    ld a, [$c83d]
+    ;unk_c83d++
+    ld a, [unk_c83d]
     inc a
-    ld [$c83d], a
-    cp $14
-    jr nz, jr_003_65b4
+    ld [unk_c83d], a
+
+    cp 20
+    jr nz, .render
 
     ld a, $0e
-    ld [$c83d], a
+    ld [unk_c83d], a
 
-jr_003_6553:
+.right_press:
+    ;currentStage = wrapi(currentStage+1, 0, 30)
     ld a, [currentStage]
-    cp $1e
-    jr z, jr_003_65b4
-
+    cp 30
+    jr z, .render
     inc a
     ld [currentStage], a
-    jr jr_003_65b4
+    jr .render
 
-jr_003_6560:
+.skip_toleft:
+    ;if left just pressed, jump
     ldh a, [INPUT_PRESS]
     bit PADB_LEFT, a
-    jr nz, jr_003_657c
+    jr nz, .left_press
 
+    ;if not left held, jump
     ldh a, [INPUT_HOLD]
     bit PADB_LEFT, a
-    jr z, jr_003_6589
+    jr z, .skip_check_a
 
-    ld a, [$c83d]
+    ;unk_c83d++
+    ld a, [unk_c83d]
     inc a
-    ld [$c83d], a
-    cp $14
-    jr nz, jr_003_65b4
+    ld [unk_c83d], a
 
-    ld a, $0e
-    ld [$c83d], a
+    cp 20
+    jr nz, .render
 
-jr_003_657c:
+    ;unk_c83d = 14
+    ld a, 14
+    ld [unk_c83d], a
+
+.left_press:
+    ;currentStage = wrapi(currentStage-1, 0, 30)
     ld a, [currentStage]
-    cp $00
-    jr z, jr_003_65b4
-
+    cp 0
+    jr z, .render
     dec a
     ld [currentStage], a
-    jr jr_003_65b4
+    jr .render
 
-jr_003_6589:
+.skip_check_a:
+    ;if not a pressed, jump
     ldh a, [INPUT_PRESS]
     bit PADB_A, a
-    jr z, jr_003_6595
+    jr z, .skip_check_b
 
+    ;play the current song
     ld a, [currentStage]
-    call Call_000_0903
+    call Play_Mus
 
-jr_003_6595:
+.skip_check_b:
+    ;if not b pressed, jump
     ldh a, [INPUT_PRESS]
     bit PADB_B, a
-    jr z, jr_003_65a0
+    jr z, .skip_check_start
 
-    ld a, $20
-    call Call_000_0a84
+    ;fade the music out
+    ld a, 32
+    call Init_Mus_Fade
 
-jr_003_65a0:
+.skip_check_start:
+    ;if not start pressed, jump
     ldh a, [INPUT_PRESS]
     bit PADB_START, a
-    jr z, jr_003_65b4
+    jr z, .render
 
+    ;go back to the title screen
     call Call_000_0a65
-    ld a, $02
+
+    ld a, 2
     ld [sceneState], a
+
     xor a
     ld [procState], a
-    jr jr_003_65e5
 
-jr_003_65b4:
+    jr .end
+
+.render:
+    ;;;first, we will render the digits
+
     ld a, [currentStage]
-    ld d, $00
+    ld d, 0
 
-    jr_003_65b9:
+    ;while a > 0, a -= 10
+    .get_tens_place:
     inc d
-    sub $0a
-    jr nc, jr_003_65b9
-
+    sub 10
+    jr nc, .get_tens_place
     dec d
-    add $0a
+    add 10
+
+    ;store
     push af
-    ld h, $00
+
+    ;hl <- d * 2
+    ld h, 0
     ld l, d
     add hl, hl
-    ld de, randomTilePointers
+
+    ;hl <- combined pointer
+    ld de, SoundTest_TilePointers
     add hl, de
+
+    ;de <- tile pointer
     ld e, [hl]
     inc hl
     ld d, [hl]
-    ld hl, $9800
-    call Call_000_244a
+
+    ;draw tens digit
+    ld hl, _SCRN0
+    call Draw_Tiles_At
+
+    ;restore
     pop af
-    ld h, $00
+
+    ;hl <- a * 2
+    ld h, 0
     ld l, a
     add hl, hl
-    ld de, randomTilePointers
+
+    ;hl <- combined pointer
+    ld de, SoundTest_TilePointers
     add hl, de
+
+    ;de <- tile pointer
     ld e, [hl]
     inc hl
     ld d, [hl]
-    ld hl, $9803
-    call Call_000_244a
 
-jr_003_65e5:
+    ;draw ones digit
+    ld hl, _SCRN0 + 3
+    call Draw_Tiles_At
+
+.end:
     ret
 
 
-randomTilePointers:
-    dw randomTilePointer1
-    dw randomTilePointer2
-    dw randomTilePointer3
-    dw randomTilePointer4
-    dw randomTilePointer5
-    dw randomTilePointer6
-    dw randomTilePointer7
-    dw randomTilePointer8
-    dw randomTilePointer9
-    dw randomTilePointerA
+SoundTest_TilePointers:
+    dw SoundTest_0Tiles
+    dw SoundTest_1Tiles
+    dw SoundTest_2Tiles
+    dw SoundTest_3Tiles
+    dw SoundTest_4Tiles
+    dw SoundTest_5Tiles
+    dw SoundTest_6Tiles
+    dw SoundTest_7Tiles
+    dw SoundTest_8Tiles
+    dw SoundTest_9Tiles
 
-randomTilePointer1:
-    db $03, $02
+SoundTest_0Tiles:
+    db 3, 2
     db $6a, $6b, $6c
     db $8a, $8b, $8c
 
-randomTilePointer2:
-    db $03, $02
+SoundTest_1Tiles:
+    db 3, 2
     db $20, $21, $22
     db $40, $41, $42
 
-randomTilePointer3:
-    db $03, $02
+SoundTest_2Tiles:
+    db 3, 2
     db $23, $24, $25
     db $43, $44, $45
 
-randomTilePointer4:
-    db $03, $02
+SoundTest_3Tiles:
+    db 3, 2
     db $26, $27, $28
     db $46, $47, $48
 
-randomTilePointer5:
-    db $03, $02
+SoundTest_4Tiles:
+    db 3, 2
     db $29, $2a, $2b
     db $49, $4a, $4b
 
-randomTilePointer6:
-    db $03, $02
+SoundTest_5Tiles:
+    db 3, 2
     db $2c, $2d, $2e
     db $4c, $4d, $4e
 
-randomTilePointer7:
-    db $03, $02
+SoundTest_6Tiles:
+    db 3, 2
     db $2f, $30, $31
     db $4f, $50, $51
 
-randomTilePointer8:
-    db $03, $02
+SoundTest_7Tiles:
+    db 3, 2
     db $32, $33, $34
     db $52, $53, $54
 
-randomTilePointer9:
-    db $03, $02
+SoundTest_8Tiles:
+    db 3, 2
     db $35, $36, $37
     db $55, $56, $57
 
-randomTilePointerA:
-    db $03, $02
+SoundTest_9Tiles:
+    db 3, 2
     db $67, $68, $69
     db $87, $88, $89
 
-whatCode2:
+Game_Jumptable:
     ld a, [procState]
     ld de, procJumpStart
     push de
     rst $00
-    sub e
-    ld h, [hl]
-
 procJumpList:
-    dw Pre_Init_Stage
-    dw Init_Stage
-    dw Normal_Process
-    dw Use_Exit
-    dw $69A1
-    dw $69FC
-    dw $405D
-    dw $6A18
-    dw $6A38
-    dw $6B0D
-    dw $6B15
-    dw $6B5B
-    dw $6BA7
-    dw $6C14
-    dw $6C5E
-    dw $405D
-    dw $405D
-    dw $405D
-    dw $6CC2
-    dw $6CF6
-    dw $6DA3
-    dw $6DCB
-    dw $6DED
-    dw $6E45
-    dw $6E61
-    dw $6E83
-    dw $6ED7
-    dw $405D
-    dw $405D
-    dw $405D
-    dw $6EF3
+    dw Cleanup_GameRam ;0
+    dw Load_PlayerPos ;1
+    dw Init_Stage ;2
+    dw Normal_Process ;3
+    dw Use_Exit ;4
+    dw jr_003_69a1 ;5
+    dw jr_003_69fc ;6
+    dw $405D ;7
+    dw jr_003_6a18 ;8
+    dw jr_003_6a38 ;9
+    dw jr_003_6b0d ;10
+    dw jr_003_6b15 ;11
+    dw jr_003_6b5b ;12
+    dw jr_003_6ba7 ;13
+    dw jr_003_6c14 ;14
+    dw jr_003_6c5e ;15
+    dw $405D ;16
+    dw $405D ;17
+    dw $405D ;18
+    dw jr_003_6cc2 ;19
+    dw jr_003_6cf6 ;20
+    dw jr_003_6da3 ;21
+    dw jr_003_6dcb ;22
+    dw jr_003_6ded ;23
+    dw jr_003_6e45 ;24
+    dw jr_003_6e61 ;25
+    dw jr_003_6e83 ;26
+    dw jr_003_6ed7 ;27
+    dw $405D ;28
+    dw $405D ;29
+    dw $405D ;30
+    dw jr_003_6ef3 ;31
 
 procJumpStart:
     ret
 
-PrePre_Init_Stage:
+Cleanup_GameRam:
     ;sets all these to 0
     xor a
     ld [playerState], a
@@ -4622,33 +4666,36 @@ PrePre_Init_Stage:
     ld [levelLivesBitFlag], a
     ld [diamonds], a
     ld [chalvoPosCheckpointX], a
-    ;
+
     ld b, $10
     ld hl, $cb13
 
-    jr_003_66a8:
-        ld [hl+], a
-        dec b
-        jr nz, jr_003_66a8
+    .zerod:
+    ld [hl+], a
+    dec b
+    jr nz, .zerod
 
     call StartActorCleanup
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
     ret
 
 
-Pre_Init_Stage:
+;loads chalvo position?
+Load_PlayerPos:
     ld a, [currentStage]
+
     ld hl, $c982
     bit 1, [hl]
     ;skips add if bit 1 isnt set
-    jr z, jr_003_66cc
-    add $09
-    jr_003_66cc:
+    jr z, .jr_003_66cc
+    add 9
+    .jr_003_66cc:
 
     ;a *= 2
     add a
@@ -4715,31 +4762,38 @@ Pre_Init_Stage:
     ;if zero, jump
     ld hl, $c982
     bit 1, [hl]
-    jr z, jr_003_6723
+    jr z, .jr_003_6723
     ;else
 
+    ;make offset
     ld a, [currentStage]
     ld d, $00
     ld e, a
-    ld hl, whatwhatwhat2
+
+    ;get value at offset
+    ld hl, stage_related
     add hl, de
     ld a, [hl]
+
+    ;whar
     ld [currentPassword], a
 
-jr_003_6723:
+    .jr_003_6723:
     call Call_000_27f6
 
+    ;fade light to normal
     ld a, PALFADE_LTN
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     LCDC_ON
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
-    ret
 
+    ret
 
 Stage_Inits:
     db $80, $f0
@@ -4761,76 +4815,80 @@ Stage_Inits:
     db $18, $f0
     db $20, $f0
 
-whatwhatwhat2:
-    add hl, bc
-    ld a, [bc]
-    add hl, bc
-    dec bc
-    dec bc
-    inc bc
-    add hl, bc
-    dec bc
-    dec e
+stage_related:
+    db $09
+    db $0A
+    db $09
+    db $0B
+    db $0B
+    db $03
+    db $09
+    db $0B
+    db $1D
 
 Init_Stage:
     ;loop until !z
     ld a, $04
-    call Call_000_2e61
-    jr z, jr_003_6784
-    ;loop
+    call Fade_Proc
+    jr z, .end
 
-    call Call_000_27cc
+    call Load_Stage_Music
 
     ;set playerState bit 0
     ld hl, playerState
     set 0, [hl]
-    ld hl, $cb2c
+
+    ld hl, unk_cb2c
     res 5, [hl]
+
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-jr_003_6784:
+    .end:
     ret
 
 Normal_Process:
     ;if not demoing, jump
     ld a, [demoing]
     and a
-    jr z, jr_003_67b3
-    ;else, act like a demo
+    jr z, .not_demoing
 
+    ;else, act like a demo
+    ;check if start or a pressed
+    ;if so, end demo
     ldh a, [INPUT_PRESS]
     and PADF_START | PADF_A
-    jp nz, Jump_003_694a
+    jp nz, .Jump_003_694a
 
-jr_003_6792:
-    ld hl, $cb2c
+    .jr_003_6792:
+    ld hl, unk_cb2c
     res 5, [hl]
-    ld a, [$cb2c]
+    ld a, [unk_cb2c]
     bit 7, a
-    jr z, jr_003_67a6
+    jr z, .jr_003_67a6
 
     ldh a, [INPUT_HOLD]
     cp PADF_B
-    jr nz, jr_003_67a6
+    jr nz, .jr_003_67a6
 
     set 5, [hl]
 
-jr_003_67a6:
+    .jr_003_67a6:
     call Call_000_25e1
-    ld a, [$cb28]
+    ld a, [unk_cb28]
     cp $e0
-    jp z, Jump_003_694a
+    jp z, .Jump_003_694a
 
-    jr jr_003_67de
+    jr .jr_003_67de
 
-jr_003_67b3:
+    .not_demoing:
     ;check if not select pressed
     ldh a, [INPUT_PRESS]
     bit PADB_SELECT, a
-    jr z, jr_003_67c6
-    ;else
+    jr z, .jr_003_67c6
+    ;else check if not select held
     ld a, PADF_SELECT
     ldh [INPUT_HOLD], a
     call Call_000_263a
@@ -4840,11 +4898,11 @@ jr_003_67b3:
     ret
 
 
-jr_003_67c6:
+    .jr_003_67c6:
     ;check if not start pressed
     ldh a, [INPUT_PRESS]
     bit PADB_START, a
-    jr z, jr_003_67d9
+    jr z, .jr_003_67d9
     ;else
     ld a, PADF_START
     ldh [INPUT_HOLD], a
@@ -4855,24 +4913,24 @@ jr_003_67c6:
     ret
 
 
-jr_003_67d9:
+    .jr_003_67d9:
     ;does some timer stuff idk
     call Call_000_263a
-    jr jr_003_67e4
+    jr .jr_003_67e4
 
-jr_003_67de:
+    .jr_003_67de:
     ldh a, [INPUT_PRESS]
     and PADF_START | PADF_SELECT
-    jr nz, jr_003_6792
+    jr nz, .jr_003_6792
 
-jr_003_67e4:
+    .jr_003_67e4:
     SWAP_AND_CALL b2_root_2
 
     ;if bit 5 of playerState, jump to ret
     ;disables camera?????
     ld hl, playerState
     bit 5, [hl]
-    jp nz, Jump_003_6985
+    jp nz, .end
     ;else
 
     call Call_003_70c6
@@ -4881,81 +4939,84 @@ jr_003_67e4:
     ;is warping
     ld a, [playerState]
     bit 2, a
-    jp nz, Jump_003_68f0
+    jp nz, .Jump_003_68f0
     ;else
 
     ;if bit 6 of playerState, jump
     ;stage clear?
     bit 6, a
-    jp nz, Jump_003_6890
+    jp nz, .Jump_003_6890
     ;else
 
     ;if bit 3 of playerState, jump
     ;respawned/died?? respawns the room and gives you i frames
     bit 3, a
-    jp nz, Jump_003_6935
+    jp nz, .Jump_003_6935
     ;else
 
     ;checks?????
     call Call_003_6f22
-    ;
-    jr nz, jr_003_685e
+
+    jr nz, .jr_003_685e
 
     SWAP_AND_CALL jr_001_68f8
 
     ;if checkpoint x != -1, jump
     ld a, [chalvoPosCheckpointX]
     cp $ff
-    jp nz, Jump_003_6985
+    jp nz, .end
     ;else
+
+    ;do player get info
 
     ;;;;;LOAD CHAVLO
     ;load the actor array at index 1
     ;get direction/effects
     ld bc, actors+(1*ACTOR_sizeof)
-    ld hl, $0000
-    add hl, bc
-    ld a, [hl]
-
+    get_actor_value 0
     res 4, a
     ld [unk_c97e], a
-    ld hl, $001c
-    add hl, bc
-    ld a, [hl]
+
+    get_actor_value $1c
     ld [unk_c97f], a
-    ld hl, $0004
-    add hl, bc
-    ld a, [hl]
+
+    get_actor_value 4
     ld [chalvoPosCheckpointX], a
-    ld hl, $0005
-    add hl, bc
-    ld a, [hl]
+
+    get_actor_value 5
     ld [screenPosCheckpointY], a
-    ld a, [$c803]
+
+    ld a, [unk_c803]
     ld [screenPosCheckpointX], a
-    ld a, [$c804]
+
+    ld a, [unk_c804]
     ld [unk_c97c], a
+
     ld a, [$c81b]
     ld [chalvoPosCheckpointY], a
+
     ld a, [$c81c]
     ld [unk_c97d], a
-    jp Jump_003_6985
+
+    jp .end
 
 
-jr_003_685e:
+    .jr_003_685e:
     push af
-    call Call_000_0619
-    ld hl, $cb2c
+    call Clear_tile_anims
+    ld hl, unk_cb2c
     res 5, [hl]
+
     pop af
+
     cp $03
-    jr z, jr_003_6890
+    jr z, .Jump_003_6890
 
     cp $02
-    jr z, jr_003_68ac
+    jr z, .jr_003_68ac
 
     cp $04
-    jr z, jr_003_68ce
+    jr z, .jr_003_68ce
 
     ld hl, playerState
     set 1, [hl]
@@ -4964,189 +5025,218 @@ jr_003_685e:
     ld [chalvoPosCheckpointX], a
 
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
-    jp Jump_003_6985
+    jp .end
 
 
-Jump_003_6890:
-jr_003_6890:
-    ld hl, $cb2c
+    .Jump_003_6890:
+    ld hl, unk_cb2c
     res 5, [hl]
-    call Call_000_0619
-    ld hl, $cb2c
+
+    call Clear_tile_anims
+
+    ld hl, unk_cb2c
     res 5, [hl]
 
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     ld a, $1f
     ld [procState], a
-    jp Jump_003_6985
+    jp .end
 
-
-jr_003_68ac:
+    .jr_003_68ac:
     ld hl, playerState
     set 1, [hl]
     res 0, [hl]
-    ld hl, $c983
+
+    ld hl, unk_c983
     set 0, [hl]
+
     xor a
     ld [chalvoPosCheckpointX], a
+
     call Call_000_0a65
 
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     ld a, $19
     ld [procState], a
-    jp Jump_003_6985
+    jp .end
 
-
-jr_003_68ce:
+    .jr_003_68ce:
     ld hl, playerState
     set 1, [hl]
     res 0, [hl]
-    ld hl, $c983
+
+    ld hl, unk_c983
     set 2, [hl]
+
     xor a
     ld [chalvoPosCheckpointX], a
+
     call Call_000_0a65
 
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     ld a, $16
     ld [procState], a
-    jp Jump_003_6985
+    jp .end
 
 
-Jump_003_68f0:
+    .Jump_003_68f0:
     call Call_000_0a65
+
     push hl
     push af
-    ld hl, $1d17
-    ld a, $01
+
+    ld hl, SFX_Unk1
+    ld a, 1
     call Play_SFX
+
     pop af
     pop hl
-    call Call_000_0619
-    ld hl, $cb2c
+
+    call Clear_tile_anims
+
+    ld hl, unk_cb2c
     res 5, [hl]
+
     ld hl, playerState
     set 1, [hl]
     res 0, [hl]
+
     xor a
     ld [chalvoPosCheckpointX], a
+
     ld hl, procState
     ld [hl], $0b
+
     ld a, $20
-    ld [$c812], a
+    ld [fade_counts], a
+
     xor a
-    ld [$c83f], a
-    ld [$c840], a
+    ld [unk_c83f], a
+    ld [unk_c840], a
+
     ld hl, $c13c
     bit 2, [hl]
-    jp z, Jump_003_692f
+    jp z, .Jump_003_692f
 
     ld a, $01
-    jr jr_003_6930
+    jr .jr_003_6930
 
-Jump_003_692f:
+    .Jump_003_692f:
     xor a
 
-jr_003_6930:
+    .jr_003_6930:
     call Call_000_2f12
-    jr jr_003_6985
+    jr .end
 
-Jump_003_6935:
-    call Call_000_0619
-    ld hl, $cb2c
+    .Jump_003_6935:
+    call Clear_tile_anims
+    ld hl, unk_cb2c
     res 5, [hl]
+
     ;if not demoing, remove a life
     ld a, [demoing]
     and a
-    jr z, Chalvo_RemoveLife
-    ;else
-    ld a, [$cb2c]
-    bit 7, a
-    jr nz, Chalvo_Respawn
+    jr z, .Chalvo_RemoveLife
 
-Jump_003_694a:
-    call Call_000_0619
-    ld hl, $cb2c
+    ;else
+    ld a, [unk_cb2c]
+    bit 7, a
+
+    jr nz, .Chalvo_Respawn
+
+    .Jump_003_694a:
+    call Clear_tile_anims
+    ld hl, unk_cb2c
     res 5, [hl]
+
     ld a, $0e
     ld [sceneState], a
+
+    ;what
     xor a
     ld [procState], a
-    ld a, $03
+    ld a, 3
     ld [procState], a
+
+    ;check if last stage
+    ;if not, skip to end
     ld a, [currentStage]
-    cp $07
-    jr nc, jr_003_6985
+    cp 7
+    jr nc, .end
 
+    ;if last stage, ????
     ld a, $10
-    call Call_000_0a84
-    jr jr_003_6985
+    call Init_Mus_Fade
 
-Chalvo_RemoveLife:
-    ;playerLives -= 1
+    jr .end
+
+    .Chalvo_RemoveLife:
+    ;playerLives--
     ld hl, playerLives
     dec [hl]
 
-Chalvo_Respawn:
+    .Chalvo_Respawn:
     ;is playerState a set of bitflags???
     ld hl, playerState
     set 1, [hl]
     res 0, [hl]
 
+    ;fade normal to light
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     ld a, $13
     ld [procState], a
 
-Jump_003_6985:
-jr_003_6985:
+    .end:
     ret
 
 Use_Exit:
     ;loop until fade out
     ld a, $04
-    call Call_000_2e61
-    jr z, jr_003_69a0
+    call Fade_Proc
+    jr z, .jr_003_69a0
     ;loop
 
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
-    call StartActorCleanup2
+    call StartActorCleanup_PreservePlayer
 
-    ;procState += 1
+    ;procState++
     ld a, [procState]
     inc a
     ld [procState], a
 
-jr_003_69a0:
+    .jr_003_69a0:
     ret
 
 
-    ld hl, $c983
+jr_003_69a1:
+    ld hl, unk_c983
     bit 2, [hl]
     jr z, jr_003_69b0
 
     res 2, [hl]
-    call Call_000_2d07
-    call Call_000_27cc
+    call Do_Load_Image
+    call Load_Stage_Music
 
 jr_003_69b0:
     ld bc, $c120
@@ -5155,7 +5245,7 @@ jr_003_69b0:
     add hl, bc
     ld [hl], a
     ld a, [$c989]
-    ld [$c804], a
+    ld [unk_c804], a
     ld a, [$c98b]
     ld [$c81c], a
     ld a, [$c986]
@@ -5163,7 +5253,7 @@ jr_003_69b0:
     add hl, bc
     ld [hl], a
     ld a, [$c988]
-    ld [$c803], a
+    ld [unk_c803], a
     ld a, [$c98a]
     ld [$c81b], a
     call Call_000_27f6
@@ -5171,8 +5261,8 @@ jr_003_69b0:
     LCDC_ON
 
     ld a, PALFADE_LTN
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     SWAP_AND_CALL b2_root_2
 
@@ -5181,10 +5271,11 @@ jr_003_69b0:
     ld [procState], a
     ret
 
+jr_003_69fc:
     SWAP_AND_CALL b2_root_2
 
     ld a, $04
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6a17
 
     ld a, $03
@@ -5196,21 +5287,21 @@ jr_003_69b0:
 jr_003_6a17:
     ret
 
-
+jr_003_6a18:
     ld hl, actors
     ld de, $c480
     ld bc, $0380
     call copy
-    ld a, [$c803]
+    ld a, [unk_c803]
     ld [$c809], a
-    ld a, [$c804]
+    ld a, [unk_c804]
     ld [$c80a], a
     ld a, [procState]
     inc a
     ld [procState], a
     ret
 
-
+jr_003_6a38:
     ldh a, [INPUT_HOLD]
     bit PADB_SELECT, a
     jp z, Jump_003_6aeb
@@ -5220,7 +5311,7 @@ jr_003_6a17:
     bit PADB_RIGHT, a
     jr z, jr_003_6a5d
 
-    ld a, [$c803]
+    ld a, [unk_c803]
     add $04
     cp $61
     jp c, Jump_003_6a5b
@@ -5240,7 +5331,7 @@ jr_003_6a5d:
     bit PADB_LEFT, a
     jr z, jr_003_6a75
 
-    ld a, [$c803]
+    ld a, [unk_c803]
     sub $04
     bit 7, a
     jr z, jr_003_6a73
@@ -5259,7 +5350,7 @@ jr_003_6a75:
     bit PADB_UP, a
     jr z, jr_003_6a8d
 
-    ld a, [$c804]
+    ld a, [unk_c804]
     sub $04
     bit 7, a
     jr z, jr_003_6a8b
@@ -5278,7 +5369,7 @@ jr_003_6a8d:
     bit PADB_DOWN, a
     jr z, jr_003_6aa8
 
-    ld a, [$c804]
+    ld a, [unk_c804]
     add $04
     cp $71
     jp c, Jump_003_6aa6
@@ -5295,7 +5386,7 @@ Jump_003_6aa6:
 
 jr_003_6aa8:
     ld a, $1c
-    ld [$c82d], a
+    ld [unk_c82d], a
     ld bc, actors
 
 jr_003_6ab0:
@@ -5327,16 +5418,16 @@ jr_003_6acf:
     add hl, bc
     ld b, h
     ld c, l
-    ld hl, $c82d
+    ld hl, unk_c82d
     dec [hl]
     jr nz, jr_003_6ab0
 
-    ld a, [$c803]
+    ld a, [unk_c803]
     add d
-    ld [$c803], a
-    ld a, [$c804]
+    ld [unk_c803], a
+    ld a, [unk_c804]
     add e
-    ld [$c804], a
+    ld [unk_c804], a
     jr jr_003_6b0c
 
 Jump_003_6aeb:
@@ -5345,9 +5436,9 @@ Jump_003_6aeb:
     ld bc, $0380
     call copy
     ld a, [$c809]
-    ld [$c803], a
+    ld [unk_c803], a
     ld a, [$c80a]
-    ld [$c804], a
+    ld [unk_c804], a
     ld a, $03
     ld [procState], a
 
@@ -5357,37 +5448,37 @@ Jump_003_6aeb:
 jr_003_6b0c:
     ret
 
-
+jr_003_6b0d:
     ld a, [procState]
     inc a
     ld [procState], a
     ret
 
-
-    ld a, [$c83f]
-    ld [$c81f], a
-    ld a, [$c840]
-    ld [$c820], a
-    ld a, [$c81f]
+jr_003_6b15:
+    ld a, [unk_c83f]
+    ld [fade_speed], a
+    ld a, [unk_c840]
+    ld [unk_c820], a
+    ld a, [fade_speed]
     add $02
-    ld [$c81f], a
-    ld a, [$c820]
+    ld [fade_speed], a
+    ld a, [unk_c820]
     adc $00
-    ld [$c820], a
-    ld de, $c83f
-    ld a, [$c81f]
-    call Call_000_240e
-    ld de, $c840
-    ld a, [$c820]
-    call Call_000_240e
-    ld a, [$c812]
+    ld [unk_c820], a
+    ld de, unk_c83f
+    ld a, [fade_speed]
+    call AddTileToQueue
+    ld de, unk_c840
+    ld a, [unk_c820]
+    call AddTileToQueue
+    ld a, [fade_counts]
     dec a
-    ld [$c812], a
+    ld [fade_counts], a
     jr z, jr_003_6b5a
 
     ld a, PALFADE_NTL
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     ld a, [procState]
     inc a
@@ -5396,32 +5487,32 @@ jr_003_6b0c:
 jr_003_6b5a:
     ret
 
-
-    ld a, [$c83f]
-    ld [$c81f], a
-    ld a, [$c840]
-    ld [$c820], a
-    ld a, [$c81f]
+jr_003_6b5b:
+    ld a, [unk_c83f]
+    ld [fade_speed], a
+    ld a, [unk_c840]
+    ld [unk_c820], a
+    ld a, [fade_speed]
     add $02
-    ld [$c81f], a
-    ld a, [$c820]
+    ld [fade_speed], a
+    ld a, [unk_c820]
     adc $00
-    ld [$c820], a
-    ld de, $c83f
-    ld a, [$c81f]
-    call Call_000_240e
-    ld de, $c840
-    ld a, [$c820]
-    call Call_000_240e
+    ld [unk_c820], a
+    ld de, unk_c83f
+    ld a, [fade_speed]
+    call AddTileToQueue
+    ld de, unk_c840
+    ld a, [unk_c820]
+    call AddTileToQueue
     ld a, $20
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6ba6
 
     call Call_000_2f39
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
-    call StartActorCleanup2
+    call StartActorCleanup_PreservePlayer
     ld a, [procState]
     inc a
     ld [procState], a
@@ -5429,13 +5520,13 @@ jr_003_6b5a:
 jr_003_6ba6:
     ret
 
-
+jr_003_6ba7:
     ld a, $00
     call ChangeRoom
     cp $01
     jr nz, jr_003_6bb7
 
-    ld hl, $c983
+    ld hl, unk_c983
     set 2, [hl]
     jr jr_003_6bc2
 
@@ -5443,12 +5534,12 @@ jr_003_6bb7:
     cp $00
     jr nz, jr_003_6bc5
 
-    ld hl, $c983
+    ld hl, unk_c983
     set 0, [hl]
     res 2, [hl]
 
 jr_003_6bc2:
-    call Call_000_2d07
+    call Do_Load_Image
 
 jr_003_6bc5:
     ld bc, $c120
@@ -5476,10 +5567,10 @@ jr_003_6bc5:
     LCDC_ON
 
     ld a, PALFADE_LTN
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
-    ld a, [$c842]
+    ld a, [unk_c842]
     call Call_000_2f12
 
     SWAP_AND_CALL b2_root_2
@@ -5489,32 +5580,32 @@ jr_003_6bc5:
     ld [procState], a
     ret
 
-
-    ld a, [$c83f]
-    ld [$c81f], a
-    ld a, [$c840]
-    ld [$c820], a
-    ld a, [$c81f]
+jr_003_6c14:
+    ld a, [unk_c83f]
+    ld [fade_speed], a
+    ld a, [unk_c840]
+    ld [unk_c820], a
+    ld a, [fade_speed]
     sub $02
-    ld [$c81f], a
-    ld a, [$c820]
+    ld [fade_speed], a
+    ld a, [unk_c820]
     sbc $00
-    ld [$c820], a
-    ld de, $c83f
-    ld a, [$c81f]
-    call Call_000_240e
-    ld de, $c840
-    ld a, [$c820]
-    call Call_000_240e
+    ld [unk_c820], a
+    ld de, unk_c83f
+    ld a, [fade_speed]
+    call AddTileToQueue
+    ld de, unk_c840
+    ld a, [unk_c820]
+    call AddTileToQueue
 
     SWAP_AND_CALL b2_root_2
 
     ld a, $20
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6c5d
 
     ld a, $20
-    ld [$c812], a
+    ld [fade_counts], a
     ld a, [procState]
     inc a
     ld [procState], a
@@ -5522,29 +5613,29 @@ jr_003_6bc5:
 jr_003_6c5d:
     ret
 
-
-    ld a, [$c83f]
-    ld [$c81f], a
-    ld a, [$c840]
-    ld [$c820], a
-    ld a, [$c81f]
+jr_003_6c5e:
+    ld a, [unk_c83f]
+    ld [fade_speed], a
+    ld a, [unk_c840]
+    ld [unk_c820], a
+    ld a, [fade_speed]
     sub $02
-    ld [$c81f], a
-    ld a, [$c820]
+    ld [fade_speed], a
+    ld a, [unk_c820]
     sbc $00
-    ld [$c820], a
-    ld de, $c83f
-    ld a, [$c81f]
-    call Call_000_240e
-    ld de, $c840
-    ld a, [$c820]
-    call Call_000_240e
+    ld [unk_c820], a
+    ld de, unk_c83f
+    ld a, [fade_speed]
+    call AddTileToQueue
+    ld de, unk_c840
+    ld a, [unk_c820]
+    call AddTileToQueue
 
     SWAP_AND_CALL b2_root_2
 
-    ld a, [$c812]
+    ld a, [fade_counts]
     dec a
-    ld [$c812], a
+    ld [fade_counts], a
     jr z, jr_003_6cc1
 
     call Call_000_2f39
@@ -5556,7 +5647,7 @@ jr_003_6c5d:
     set 0, [hl]
     ld a, $ff
     ld [chalvoPosCheckpointX], a
-    ld hl, $c983
+    ld hl, unk_c983
     bit 2, [hl]
     jr nz, jr_003_6cc1
 
@@ -5568,16 +5659,16 @@ jr_003_6c5d:
 jr_003_6cc1:
     ret
 
-
+jr_003_6cc2:
     ld a, $04
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6cf5
 
     ld a, [playerLives]
     and a
     jr nz, jr_003_6ce2
 
-    ld hl, $cb2c
+    ld hl, unk_cb2c
     res 5, [hl]
     call StartActorCleanup
     ld a, $01
@@ -5587,9 +5678,9 @@ jr_003_6cc1:
     jr jr_003_6cf5
 
 jr_003_6ce2:
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
-    call StartActorCleanup2
+    call StartActorCleanup_PreservePlayer
     ld a, [procState]
     inc a
     ld [procState], a
@@ -5597,7 +5688,7 @@ jr_003_6ce2:
 jr_003_6cf5:
     ret
 
-
+jr_003_6cf6:
     ld de, $c120
     ld a, [unk_c97e]
     ld hl, $0000
@@ -5616,9 +5707,9 @@ jr_003_6cf5:
     add hl, de
     ld [hl], a
     ld a, [screenPosCheckpointX]
-    ld [$c803], a
+    ld [unk_c803], a
     ld a, [unk_c97c]
-    ld [$c804], a
+    ld [unk_c804], a
     ld a, [chalvoPosCheckpointY]
     ld [$c81b], a
     ld a, [unk_c97d]
@@ -5679,8 +5770,8 @@ jr_003_6d6d:
     LCDC_ON
 
     ld a, PALFADE_LTN
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     SWAP_AND_CALL b2_root_2
 
@@ -5689,11 +5780,11 @@ jr_003_6d6d:
     ld [procState], a
     ret
 
-
+jr_003_6da3:
     SWAP_AND_CALL b2_root_2
 
     ld a, $04
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6dca
 
     ld a, $03
@@ -5702,27 +5793,27 @@ jr_003_6d6d:
     res 1, [hl]
     set 0, [hl]
     res 3, [hl]
-    ld hl, $c983
+    ld hl, unk_c983
     bit 0, [hl]
     jr nz, jr_003_6dca
 
-    call Call_000_27cc
+    call Load_Stage_Music
 
 jr_003_6dca:
     ret
 
-
+jr_003_6dcb:
     ld a, $04
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6dec
 
     ld a, $04
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6dec
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
-    call StartActorCleanup2
+    call StartActorCleanup_PreservePlayer
     ld a, [procState]
     inc a
     ld [procState], a
@@ -5730,22 +5821,22 @@ jr_003_6dca:
 jr_003_6dec:
     ret
 
-
-    ld hl, $c983
+jr_003_6ded:
+    ld hl, unk_c983
     bit 0, [hl]
     jr z, jr_003_6df6
 
     res 0, [hl]
 
 jr_003_6df6:
-    call Call_000_2d07
+    call Do_Load_Image
     ld bc, $c120
     ld a, [$c987]
     ld hl, $0005
     add hl, bc
     ld [hl], a
     ld a, [$c989]
-    ld [$c804], a
+    ld [unk_c804], a
     ld a, [$c98b]
     ld [$c81c], a
     ld a, [$c986]
@@ -5753,7 +5844,7 @@ jr_003_6df6:
     add hl, bc
     ld [hl], a
     ld a, [$c988]
-    ld [$c803], a
+    ld [unk_c803], a
     ld a, [$c98a]
     ld [$c81b], a
     call Call_000_27f6
@@ -5761,8 +5852,8 @@ jr_003_6df6:
     LCDC_ON
 
     ld a, PALFADE_LTN
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     SWAP_AND_CALL b2_root_2
 
@@ -5771,11 +5862,11 @@ jr_003_6df6:
     ld [procState], a
     ret
 
-
+jr_003_6e45:
     SWAP_AND_CALL b2_root_2
 
     ld a, $04
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6e60
 
     ld a, $03
@@ -5787,18 +5878,18 @@ jr_003_6df6:
 jr_003_6e60:
     ret
 
-
+jr_003_6e61:
     ld a, $04
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6e82
 
     ld a, $04
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6e82
 
-    LCDC_OFF
+    LCDC_OFF_SAFE
 
-    call StartActorCleanup2
+    call StartActorCleanup_PreservePlayer
     ld a, [procState]
     inc a
     ld [procState], a
@@ -5806,17 +5897,17 @@ jr_003_6e60:
 jr_003_6e82:
     ret
 
-
-    ld hl, $c983
+jr_003_6e83:
+    ld hl, unk_c983
     res 2, [hl]
-    call Call_000_2d07
+    call Do_Load_Image
     ld bc, $c120
     ld a, [$c987]
     ld hl, $0005
     add hl, bc
     ld [hl], a
     ld a, [$c989]
-    ld [$c804], a
+    ld [unk_c804], a
     ld a, [$c98b]
     ld [$c81c], a
     ld a, [$c986]
@@ -5824,7 +5915,7 @@ jr_003_6e82:
     add hl, bc
     ld [hl], a
     ld a, [$c988]
-    ld [$c803], a
+    ld [unk_c803], a
     ld a, [$c98a]
     ld [$c81b], a
     call Call_000_27f6
@@ -5832,8 +5923,8 @@ jr_003_6e82:
     LCDC_ON
 
     ld a, PALFADE_LTN
-    ld d, %111
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_ALL
+    call Init_Pal_Fade
 
     SWAP_AND_CALL b2_root_2
 
@@ -5842,10 +5933,11 @@ jr_003_6e82:
     ld [procState], a
     ret
 
+jr_003_6ed7:
     SWAP_AND_CALL b2_root_2
 
     ld a, $04
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6ef2
 
     ld a, $03
@@ -5857,7 +5949,7 @@ jr_003_6e82:
 jr_003_6ef2:
     ret
 
-
+jr_003_6ef3:
     ld a, [playerState]
     bit 6, a
     jp z, Jump_003_6f07
@@ -5871,7 +5963,7 @@ Jump_003_6f07:
     ld a, $04
 
 jr_003_6f09:
-    call Call_000_2e61
+    call Fade_Proc
     jr z, jr_003_6f21
 
     call StartActorCleanup
@@ -5902,7 +5994,7 @@ Call_003_6f22:
     cp $c8
     jp c, Jump_003_6f6e
 
-    ld hl, $c983
+    ld hl, unk_c983
     bit 0, [hl]
     jp nz, Jump_003_701a
 
@@ -5916,7 +6008,7 @@ Call_003_6f22:
     add hl, bc
     ld a, [hl]
     ld [$c986], a
-    ld a, [$c803]
+    ld a, [unk_c803]
     ld [$c988], a
     ld a, [$c81b]
     ld [$c98a], a
@@ -5929,7 +6021,7 @@ Jump_003_6f6e:
     cp $81
     jp c, Jump_003_6fa5
 
-    ld hl, $c983
+    ld hl, unk_c983
     bit 1, [hl]
     jp nz, Jump_003_701a
 
@@ -5943,7 +6035,7 @@ Jump_003_6f6e:
     add hl, bc
     ld a, [hl]
     ld [$c986], a
-    ld a, [$c803]
+    ld a, [unk_c803]
     ld [$c988], a
     ld a, [$c81b]
     ld [$c98a], a
@@ -5959,7 +6051,7 @@ Jump_003_6fa5:
     cp $c8
     jp c, Jump_003_6fe3
 
-    ld hl, $c983
+    ld hl, unk_c983
     bit 1, [hl]
     jp nz, Jump_003_701a
 
@@ -5973,7 +6065,7 @@ Jump_003_6fa5:
     add hl, bc
     ld a, [hl]
     ld [$c987], a
-    ld a, [$c804]
+    ld a, [unk_c804]
     ld [$c989], a
     ld a, [$c81c]
     ld [$c98b], a
@@ -5985,7 +6077,7 @@ Jump_003_6fe3:
     cp $91
     jp c, Jump_003_7036
 
-    ld hl, $c983
+    ld hl, unk_c983
     bit 1, [hl]
     jp nz, Jump_003_701a
 
@@ -5999,7 +6091,7 @@ Jump_003_6fe3:
     add hl, bc
     ld a, [hl]
     ld [$c987], a
-    ld a, [$c804]
+    ld a, [unk_c804]
     ld [$c989], a
     ld a, [$c81c]
     ld [$c98b], a
@@ -6069,12 +6161,12 @@ Call_003_7038:
     add hl, bc
     ld [hl], a
     ld a, $60
-    ld [$c803], a
+    ld [unk_c803], a
     jr jr_003_7078
 
 Jump_003_7061:
     ;store here
-    ld [$c803], a
+    ld [unk_c803], a
 
     ;set chalvo screenposX to $58
     ld a, $58
@@ -6089,7 +6181,7 @@ Jump_003_706d:
     add hl, bc
     ld [hl], a
     xor a
-    ld [$c803], a
+    ld [unk_c803], a
 
 jr_003_7078:
     ;get chalvo screenposY and check if < $54
@@ -6116,17 +6208,17 @@ jr_003_7078:
     ;??? why
     add $10
 
-    ;set to new result (shouldnt need to get teh same hl over and over)
+    ;set to new result (shouldnt need to get the same hl over and over)
     ld hl, $0005
     add hl, bc
     ld [hl], a
 
     ld a, $70
-    ld [$c804], a
+    ld [unk_c804], a
     jr jr_003_70b5
 
 Jump_003_709e:
-    ld [$c804], a
+    ld [unk_c804], a
     ld a, $64
     ld hl, $0005
     add hl, bc
@@ -6139,7 +6231,7 @@ Jump_003_70aa:
     add hl, bc
     ld [hl], a
     xor a
-    ld [$c804], a
+    ld [unk_c804], a
 
 jr_003_70b5:
     ;get screenposX
@@ -6159,12 +6251,12 @@ jr_003_70b5:
 
 
 Call_003_70c6:
-    ld a, [$c873]
+    ld a, [unk_c873]
     and a
     jr z, jr_003_70dd
 
     ld d, a
-    ld hl, $c843
+    ld hl, unk_c843
 
 jr_003_70d0:
     ld a, [hl+]
@@ -6177,7 +6269,7 @@ jr_003_70d0:
     jr nz, jr_003_70d0
 
     xor a
-    ld [$c873], a
+    ld [unk_c873], a
 
 jr_003_70dd:
     ret

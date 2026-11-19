@@ -1,167 +1,167 @@
 .segment1
-db $fe, $dc
-db $fd, $00
-db $fc, $00
-db $f3, $07
-db $f6, $0b
+music_cmd_tempo $DC
+music_cmd_p1sweep $00
+music_cmd_p1lenduty $00, $00
+music_cmd_fade $00, $07, $00
+music_cmd_p1envvol $0B, $00, $00
 
-db $80, $10, $10
+music_cmd_wait $10, $10
 
-db $fb, $00
-db $fa, $00
-db $f9, $00
-db $f8, $00
-db $f2, $11
+music_cmd_unk $00, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $00
+music_cmd_detune $00
+music_cmd_pan $01, $01
 
-db $80, $30, $2a
-db $0f, $30, $2a
-db $1b, $30, $2a
-db $11, $30, $2a
-db $1d, $30, $2a
-db $13, $30, $2a
-db $1f, $30, $2a
-db $0c, $30, $2a
-db $18, $30, $2a
-db $11, $30, $2a
-db $0f, $30, $2a
-db $0e, $30, $2a
-db $0c, $30, $2a
-db $16, $20, $1c
-db $16, $30, $0c
-db $0f, $10, $0c
-db $80, $20, $18
-db $03, $30, $24
-db $81
+music_cmd_wait $30, $2A
+music_cmd_play $0F, $30, $2A
+music_cmd_play $1B, $30, $2A
+music_cmd_play $11, $30, $2A
+music_cmd_play $1D, $30, $2A
+music_cmd_play $13, $30, $2A
+music_cmd_play $1F, $30, $2A
+music_cmd_play $0C, $30, $2A
+music_cmd_play $18, $30, $2A
+music_cmd_play $11, $30, $2A
+music_cmd_play $0F, $30, $2A
+music_cmd_play $0E, $30, $2A
+music_cmd_play $0C, $30, $2A
+music_cmd_play $16, $20, $1C
+music_cmd_play $16, $30, $0C
+music_cmd_play $0F, $10, $0C
+music_cmd_wait $20, $18
+music_cmd_play $03, $30, $24
+music_cmd_end
 .segment2:
-db $fc, $c0
-db $f3, $06
-db $f6, $0c
+music_cmd_p1lenduty $03, $00
+music_cmd_fade $00, $06, $00
+music_cmd_p1envvol $0C, $00, $00
 
-db $80, $10, $06
+music_cmd_wait $10, $06
 
-db $fb, $00
-db $fa, $00
-db $f9, $00
-db $f8, $00
-db $f2, $22
+music_cmd_unk $00, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $00
+music_cmd_detune $00
+music_cmd_pan $02, $02
 
-db $80, $30, $12
-db $80, $30, $12
-db $3a, $30, $12
-db $80, $30, $12
-db $3a, $30, $12
-db $80, $30, $12
-db $37, $30, $12
-db $80, $30, $12
-db $34, $30, $12
-db $38, $30, $12
-db $37, $30, $12
-db $38, $30, $12
-db $33, $30, $12
-db $33, $20, $0c
-db $33, $30, $0c
-db $2e, $10, $0c
-db $80, $20, $18
-db $80, $30, $24
-db $81
+music_cmd_wait $30, $12
+music_cmd_wait $30, $12
+music_cmd_play $3A, $30, $12
+music_cmd_wait $30, $12
+music_cmd_play $3A, $30, $12
+music_cmd_wait $30, $12
+music_cmd_play $37, $30, $12
+music_cmd_wait $30, $12
+music_cmd_play $34, $30, $12
+music_cmd_play $38, $30, $12
+music_cmd_play $37, $30, $12
+music_cmd_play $38, $30, $12
+music_cmd_play $33, $30, $12
+music_cmd_play $33, $20, $0C
+music_cmd_play $33, $30, $0C
+music_cmd_play $2E, $10, $0C
+music_cmd_wait $20, $18
+music_cmd_wait $30, $24
+music_cmd_end
 .segment3:
 
-db $f5, $86, $22
+music_cmd_wsetwave Wavetable_5
 
-db $f7, $20
-db $fb, $03
-db $fa, $20
-db $f9, $06
-db $f8, $00
-db $f2, $44
+music_cmd_wunk $20
+music_cmd_unk $03, $00
+music_cmd_unk2 $20
+music_cmd_unk3 $06
+music_cmd_detune $00
+music_cmd_pan $04, $04
 
-db $80, $30, $2a
-db $80, $10, $0e
-db $33, $10, $0e
-db $2e, $10, $0e
-db $2b, $10, $0e
-db $27, $10, $0e
-db $2b, $10, $0e
-db $2e, $10, $0e
-db $32, $10, $0e
-db $2e, $10, $0e
-db $2b, $10, $0e
-db $27, $10, $0e
-db $2b, $10, $0e
-db $2e, $10, $0e
-db $30, $10, $0e
-db $2b, $10, $0e
-db $27, $10, $0e
-db $2e, $10, $0e
-db $2b, $10, $0e
-db $27, $10, $0e
-db $2c, $10, $0e
-db $24, $10, $0e
-db $28, $10, $0e
-db $2b, $10, $0e
-db $24, $10, $0e
-db $28, $10, $0e
-db $29, $10, $0e
-db $20, $10, $0e
-db $24, $10, $0e
-db $2b, $10, $0e
-db $20, $10, $0e
-db $24, $10, $0e
-db $2c, $10, $0e
-db $24, $10, $0e
-db $27, $10, $0e
-db $2d, $10, $0e
-db $27, $10, $0e
-db $2a, $10, $0e
-db $2e, $20, $1c
-db $22, $30, $0c
-db $27, $10, $0c
-db $80, $20, $20
-db $1b, $30, $30
-db $81
+music_cmd_wait $30, $2A
+music_cmd_wait $10, $0E
+music_cmd_play $33, $10, $0E
+music_cmd_play $2E, $10, $0E
+music_cmd_play $2B, $10, $0E
+music_cmd_play $27, $10, $0E
+music_cmd_play $2B, $10, $0E
+music_cmd_play $2E, $10, $0E
+music_cmd_play $32, $10, $0E
+music_cmd_play $2E, $10, $0E
+music_cmd_play $2B, $10, $0E
+music_cmd_play $27, $10, $0E
+music_cmd_play $2B, $10, $0E
+music_cmd_play $2E, $10, $0E
+music_cmd_play $30, $10, $0E
+music_cmd_play $2B, $10, $0E
+music_cmd_play $27, $10, $0E
+music_cmd_play $2E, $10, $0E
+music_cmd_play $2B, $10, $0E
+music_cmd_play $27, $10, $0E
+music_cmd_play $2C, $10, $0E
+music_cmd_play $24, $10, $0E
+music_cmd_play $28, $10, $0E
+music_cmd_play $2B, $10, $0E
+music_cmd_play $24, $10, $0E
+music_cmd_play $28, $10, $0E
+music_cmd_play $29, $10, $0E
+music_cmd_play $20, $10, $0E
+music_cmd_play $24, $10, $0E
+music_cmd_play $2B, $10, $0E
+music_cmd_play $20, $10, $0E
+music_cmd_play $24, $10, $0E
+music_cmd_play $2C, $10, $0E
+music_cmd_play $24, $10, $0E
+music_cmd_play $27, $10, $0E
+music_cmd_play $2D, $10, $0E
+music_cmd_play $27, $10, $0E
+music_cmd_play $2A, $10, $0E
+music_cmd_play $2E, $20, $1C
+music_cmd_play $22, $30, $0C
+music_cmd_play $27, $10, $0C
+music_cmd_wait $20, $20
+music_cmd_play $1B, $30, $30
+music_cmd_end
 .segment4:
-db $f6, $0b
-db $f4, $df
-db $f3, $01
-db $fb, $00
-db $fa, $00
-db $f9, $00
-db $f8, $00
-db $f2, $88
+music_cmd_p1envvol $0B, $00, $00
+music_cmd_nunk $DF
+music_cmd_fade $00, $01, $00
+music_cmd_unk $00, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $00
+music_cmd_detune $00
+music_cmd_pan $08, $08
 
-db $80, $10, $10
+music_cmd_wait $10, $10
 
-db $f3, $04
-db $f6, $0c
+music_cmd_fade $00, $04, $00
+music_cmd_p1envvol $0C, $00, $00
 
-db $1f, $30, $30
+music_cmd_play $1F, $30, $30
 
-db $f3, $01
-db $f6, $0b
+music_cmd_fade $00, $01, $00
+music_cmd_p1envvol $0B, $00, $00
 
-db $30, $30, $0c
-db $30, $30, $2a
-db $30, $20, $08
-db $30, $10, $04
-db $30, $30, $2a
-db $30, $30, $0c
-db $30, $30, $2a
-db $30, $20, $08
-db $30, $10, $04
-db $30, $30, $2a
-db $30, $30, $2a
-db $30, $30, $2a
-db $30, $20, $1c
-db $30, $10, $04
-db $30, $30, $2a
-db $30, $20, $1c
-db $30, $30, $2a
-db $30, $10, $0e
-db $80, $20, $1c
+music_cmd_play $30, $30, $0C
+music_cmd_play $30, $30, $2A
+music_cmd_play $30, $20, $08
+music_cmd_play $30, $10, $04
+music_cmd_play $30, $30, $2A
+music_cmd_play $30, $30, $0C
+music_cmd_play $30, $30, $2A
+music_cmd_play $30, $20, $08
+music_cmd_play $30, $10, $04
+music_cmd_play $30, $30, $2A
+music_cmd_play $30, $30, $2A
+music_cmd_play $30, $30, $2A
+music_cmd_play $30, $20, $1C
+music_cmd_play $30, $10, $04
+music_cmd_play $30, $30, $2A
+music_cmd_play $30, $20, $1C
+music_cmd_play $30, $30, $2A
+music_cmd_play $30, $10, $0E
+music_cmd_wait $20, $1C
 
-db $f3, $04
-db $f6, $0c
+music_cmd_fade $00, $04, $00
+music_cmd_p1envvol $0C, $00, $00
 
-db $1f, $60, $60
-db $81
+music_cmd_play $1F, $60, $60
+music_cmd_end
 

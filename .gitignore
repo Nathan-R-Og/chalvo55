@@ -7,3 +7,10 @@ tools/outputs/
 game.o
 game.map
 game.sym
+__pycache__
+split/
+gfx/
+
+#tool output
+tools/gbs/music.asm
+tools/gbs/musicplayer.asm

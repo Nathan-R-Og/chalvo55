@@ -13,10 +13,11 @@ if cat /etc/os-release | grep -E 'ID=debian|ID_LIKE=(.*)debian' &> /dev/null; th
     #specific releases, as retrieving rgbds main can cause problems if not unchecked (deprecations and whatnot)
     cd ..
     #download release zip
-    rm -rf rgbds && wget https://github.com/gbdev/rgbds/releases/download/v0.7.0/rgbds-0.7.0.tar.gz
+    rm -rf rgbds && mkdir rgbds
+    wget https://github.com/gbdev/rgbds/releases/latest/download/rgbds-linux-x86_64.tar.xz
     #clean up
-    tar -xvzf rgbds-0.7.0.tar.gz && rm -rf rgbds-0.7.0.tar.gz
+    tar xf rgbds-linux-x86_64.tar.xz -C rgbds && rm -rf rgbds-linux-x86_64.tar.xz
     cd - && cd ../rgbds
     #default to one thread if no arg
-    make -j${1:-1} && sudo make install && cd - 
+    sudo ./install.sh && cd -
 fi

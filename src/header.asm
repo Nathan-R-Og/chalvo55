@@ -1,116 +1,43 @@
 ; $0000 - $003F: RST handlers.
 ;each 0x8 in size
 RST_00:
-    jp Jump_000_0377
-    nop
-    nop
-    nop
-    nop
-    nop
+    jp do_jumptable_rst
+    nop :: nop :: nop :: nop :: nop
+;im fairly certain this rst is never used
 RST_08:
     jp $f080
-Call_000_000b:
-    nop
-    nop
-    nop
-    nop
-    nop
+    nop :: nop :: nop :: nop :: nop
 RST_10:
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
+    nop :: nop :: nop :: nop :: nop :: nop :: nop :: nop
 RST_18:
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
+    nop :: nop :: nop :: nop :: nop :: nop :: nop :: nop
 RST_20:
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
+    nop :: nop :: nop :: nop :: nop :: nop :: nop :: nop
 RST_28:
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
+    nop :: nop :: nop :: nop :: nop :: nop :: nop :: nop
 RST_30:
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
+    nop :: nop :: nop :: nop :: nop :: nop :: nop :: nop
 RST_38:
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
+    nop :: nop :: nop :: nop :: nop :: nop :: nop :: nop
 
 VBlankInterrupt:
-    jp Jump_000_0238
-    nop
-    nop
-    nop
-    nop
-    nop
+    jp vblank_i
+    nop :: nop :: nop :: nop :: nop
 LCDCInterrupt:
-    jp Jump_000_2f43
-    nop
-    nop
-    nop
-    nop
-    nop
+    jp lcdc_i
+    nop :: nop :: nop :: nop :: nop
 TimerOverflowInterrupt:
-    jp Jump_000_0c10
-    nop
-    nop
-    nop
-    nop
-    nop
+    jp timer_i
+    nop :: nop :: nop :: nop :: nop
 SerialTransferCompleteInterrupt:
     reti
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
+    nop :: nop :: nop :: nop :: nop :: nop :: nop
 JoypadTransitionInterrupt:
     reti
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
+    nop :: nop :: nop :: nop :: nop :: nop :: nop
+before_boot:
 
-ds $98
+ds $100-before_boot
 
 Boot:
     nop

@@ -26,5 +26,3 @@ db $ff, $ff, $ff, $0d
 db $ff, $ff, $ff, $00
 db $ff, $ff, $0c, $0b
 db $ff, $ff, $ff, $01
-db $00, $00, $00, $00
-db $00, $00, $00, $00

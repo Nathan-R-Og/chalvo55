@@ -1,213 +1,213 @@
 .segment1
-db $fe, $d9
-db $fd, $00
-db $fc, $80
-db $f3, $00
-db $fb, $00
-db $fa, $00
-db $f9, $00
-db $f8, $00
-db $f2, $11
+music_cmd_tempo $D9
+music_cmd_p1sweep $00
+music_cmd_p1lenduty $02, $00
+music_cmd_fade $00, $00, $00
+music_cmd_unk $00, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $00
+music_cmd_detune $00
+music_cmd_pan $01, $01
 
-db $80, $0c, $09
+music_cmd_wait $0C, $09
 
-db $f6, $0a
+music_cmd_p1envvol $0A, $00, $00
 .segment1_loop:
 
-db $18, $20, $18
-db $80, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-db $18, $20, $18
-db $80, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-db $18, $20, $18
-db $80, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-db $18, $10, $0c
-   music_jumpto .segment1_loop
-db $81
+music_cmd_play $18, $20, $18
+music_cmd_wait $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $20, $18
+music_cmd_wait $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $20, $18
+music_cmd_wait $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_play $18, $10, $0C
+music_cmd_jumpto .segment1_loop
+music_cmd_end
 .segment2:
-db $fc, $40
-db $f3, $03
-db $fb, $00
-db $fa, $00
-db $f9, $00
-db $f8, $00
-db $f2, $22
+music_cmd_p1lenduty $01, $00
+music_cmd_fade $00, $03, $00
+music_cmd_unk $00, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $00
+music_cmd_detune $00
+music_cmd_pan $02, $02
 
-db $80, $0c, $0c
+music_cmd_wait $0C, $0C
 .segment2_loop:
 
-db $f6, $08
+music_cmd_p1envvol $08, $00, $00
 
-db $2b, $10, $10
-db $30, $10, $10
-db $37, $10, $10
-db $2b, $10, $10
-db $30, $10, $10
-db $37, $10, $10
-db $2b, $10, $10
-db $30, $10, $10
-db $37, $10, $10
-db $2b, $10, $10
-db $30, $10, $10
-db $37, $10, $10
-db $2a, $10, $10
-db $30, $10, $10
-db $36, $10, $10
-db $2a, $10, $10
-db $30, $10, $10
-db $36, $10, $10
-db $2a, $10, $10
-db $30, $10, $10
-db $36, $10, $10
-db $2a, $10, $10
-db $30, $10, $10
-db $36, $10, $10
-db $29, $10, $10
-db $30, $10, $10
-db $35, $10, $10
-db $29, $10, $10
-db $30, $10, $10
-db $35, $10, $10
-db $29, $10, $10
-db $30, $10, $10
-db $35, $10, $10
-db $29, $10, $10
-db $30, $10, $10
-db $35, $10, $10
-db $27, $10, $10
-db $30, $10, $10
-db $33, $10, $10
-db $27, $10, $10
-db $30, $10, $10
-db $33, $10, $10
-db $27, $10, $10
-db $30, $10, $10
-db $33, $10, $10
-db $27, $10, $10
-db $30, $10, $10
-db $33, $10, $10
-db $2b, $10, $10
-db $30, $10, $10
-db $37, $10, $10
-db $2b, $10, $10
-db $30, $10, $10
-db $37, $10, $10
-db $2b, $10, $10
-db $30, $10, $10
-db $37, $10, $10
-db $2b, $10, $10
-db $30, $10, $10
-db $37, $10, $10
-db $2c, $10, $10
-db $30, $10, $10
-db $38, $10, $10
-db $2c, $10, $10
-db $30, $10, $10
-db $38, $10, $10
-db $2c, $10, $10
-db $30, $10, $10
-db $38, $10, $10
-db $2c, $10, $10
-db $30, $10, $10
-db $38, $10, $10
-db $2f, $10, $10
-db $30, $10, $10
-db $3b, $10, $10
-db $2f, $10, $10
-db $30, $10, $10
-db $3b, $10, $10
-db $2f, $10, $10
-db $30, $10, $10
-db $3b, $10, $10
-db $2f, $10, $10
-db $30, $10, $10
-db $3b, $10, $10
-db $30, $10, $10
-db $33, $10, $10
-db $36, $10, $10
-db $39, $10, $10
-db $3c, $10, $10
-db $3f, $10, $10
-db $42, $10, $10
-db $45, $10, $10
-db $48, $10, $10
-db $4b, $10, $10
-db $4e, $10, $10
-db $51, $10, $10
-   music_jumpto .segment2_loop
-db $81
+music_cmd_play $2B, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $37, $10, $10
+music_cmd_play $2B, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $37, $10, $10
+music_cmd_play $2B, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $37, $10, $10
+music_cmd_play $2B, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $37, $10, $10
+music_cmd_play $2A, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $36, $10, $10
+music_cmd_play $2A, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $36, $10, $10
+music_cmd_play $2A, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $36, $10, $10
+music_cmd_play $2A, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $36, $10, $10
+music_cmd_play $29, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $35, $10, $10
+music_cmd_play $29, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $35, $10, $10
+music_cmd_play $29, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $35, $10, $10
+music_cmd_play $29, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $35, $10, $10
+music_cmd_play $27, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $33, $10, $10
+music_cmd_play $27, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $33, $10, $10
+music_cmd_play $27, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $33, $10, $10
+music_cmd_play $27, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $33, $10, $10
+music_cmd_play $2B, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $37, $10, $10
+music_cmd_play $2B, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $37, $10, $10
+music_cmd_play $2B, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $37, $10, $10
+music_cmd_play $2B, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $37, $10, $10
+music_cmd_play $2C, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $38, $10, $10
+music_cmd_play $2C, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $38, $10, $10
+music_cmd_play $2C, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $38, $10, $10
+music_cmd_play $2C, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $38, $10, $10
+music_cmd_play $2F, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $3B, $10, $10
+music_cmd_play $2F, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $3B, $10, $10
+music_cmd_play $2F, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $3B, $10, $10
+music_cmd_play $2F, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $3B, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $33, $10, $10
+music_cmd_play $36, $10, $10
+music_cmd_play $39, $10, $10
+music_cmd_play $3C, $10, $10
+music_cmd_play $3F, $10, $10
+music_cmd_play $42, $10, $10
+music_cmd_play $45, $10, $10
+music_cmd_play $48, $10, $10
+music_cmd_play $4B, $10, $10
+music_cmd_play $4E, $10, $10
+music_cmd_play $51, $10, $10
+music_cmd_jumpto .segment2_loop
+music_cmd_end
 .segment3:
 
-db $f5, $76, $22
+music_cmd_wsetwave Wavetable_4
 
-db $f7, $20
+music_cmd_wunk $20
 
-db $f1, $00, $0c
+music_cmd_attack $00, $0C
 
-db $fb, $02
-db $fa, $28
-db $f9, $08
-db $f8, $00
-db $f2, $44
+music_cmd_unk $02, $00
+music_cmd_unk2 $28
+music_cmd_unk3 $08
+music_cmd_detune $00
+music_cmd_pan $04, $04
 
-db $80, $0c, $0c
+music_cmd_wait $0C, $0C
 .segment3_loop:
-db $43, $c0, $c0
-db $42, $c0, $c0
-db $41, $c0, $c0
-db $3f, $c0, $c0
-db $43, $c0, $c0
-db $44, $c0, $c0
-db $47, $c0, $c0
-db $48, $c0, $c0
-   music_jumpto .segment3_loop
-db $81
+music_cmd_play $43, $C0, $C0
+music_cmd_play $42, $C0, $C0
+music_cmd_play $41, $C0, $C0
+music_cmd_play $3F, $C0, $C0
+music_cmd_play $43, $C0, $C0
+music_cmd_play $44, $C0, $C0
+music_cmd_play $47, $C0, $C0
+music_cmd_play $48, $C0, $C0
+music_cmd_jumpto .segment3_loop
+music_cmd_end
 .segment4:
-db $f6, $0b
-db $f4, $df
-db $f3, $01
-db $fb, $00
-db $fa, $00
-db $f9, $00
-db $f8, $00
-db $f2, $88
+music_cmd_p1envvol $0B, $00, $00
+music_cmd_nunk $DF
+music_cmd_fade $00, $01, $00
+music_cmd_unk $00, $00
+music_cmd_unk2 $00
+music_cmd_unk3 $00
+music_cmd_detune $00
+music_cmd_pan $08, $08
 
-db $80, $0c, $0c
+music_cmd_wait $0C, $0C
 .segment4_loop:
-db $30, $20, $20
-db $80, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-db $30, $20, $20
-db $80, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-db $30, $20, $20
-db $80, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-db $30, $10, $10
-   music_jumpto .segment4_loop
-db $81
+music_cmd_play $30, $20, $20
+music_cmd_wait $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $20, $20
+music_cmd_wait $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $20, $20
+music_cmd_wait $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_play $30, $10, $10
+music_cmd_jumpto .segment4_loop
+music_cmd_end
 

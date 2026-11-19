@@ -1,9 +1,15 @@
-SECTION "Screens", ROMX[$4000], BANK[$4]
+;this bank manages what are essentially cutscenes.
+;moreso the tiles. some inits and stuff but thats about it
+
+;TODO: basically just name shenanigans.
+;cleanup would be nice but other than that its basically done
+
+SECTION "Screens", ROMX[$4000], BANK[4]
 
 StartCredits:
-    ;?
+    ;music
     ld a, $14
-    call Call_000_0903
+    call Play_Mus
 
     ;load the tiles
     ld hl, CreditsTilePointers
@@ -12,69 +18,75 @@ StartCredits:
 
 Jump_004_400a:
     push bc
+
     ;load first tiles into de
     ld a, [hl+]
     ld e, a
     ld a, [hl+]
     ld d, a
+
     ;stash both, return tiles
     push hl
+
+    ;de to hl
     push de
     pop hl
+
+    ;draw tiles
     ld de, _SCRN0
     call Draw_EntireScreenTiles
 
+    ;fade light to normal
     ld a, PALFADE_LTN
-    ld d, %001
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_BG
+    call Init_Pal_Fade
 
+    ;reset lcdc
     ld a, LCDCF_ON | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON
     ldh [rLCDC], a
 
-jr_004_4023:
-    SWAP_AND_CALL Call_001_6ca6
-
+    .loop:
+    SWAP_AND_CALL Do_Fadeproc_and_MenuRoll
     ;if c == 0 (z == true), loop
     ld a, c
     or a
-    jr z, jr_004_4023
+    jr z, .loop
     ;else
 
-;init timer
+    ;init timer
     ld c, $02
-resetB:
+    .resetB:
     ld b, $83
-jr_004_4033:
+    .jr_004_4033:
     push bc
-
-    SWAP_AND_CALL Call_001_6cac
+    SWAP_AND_CALL Do_MenuRoll
+    pop bc
 
     ;dec b
     ;if b > 0, loop
-    pop bc
     dec b
-    jr nz, jr_004_4033
+    jr nz, .jr_004_4033
     ;else
 
     ;dec c
     ;if c > 0, loop (greater)
     dec c
-    jr nz, resetB
+    jr nz, .resetB
     ;else
 
+    ;fade normal to light
     ld a, PALFADE_NTL
-    ld d, %001
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_BG
+    call Init_Pal_Fade
 
-;end show tile
-jr_004_404a:
+    ;end show tile
+    .jr_004_404a:
     ;wait for fade out
-    SWAP_AND_CALL Call_001_6ca6
-
+    SWAP_AND_CALL Do_Fadeproc_and_MenuRoll
     ;if c == 0 (z == true), loop
     ld a, c
     or a
-    jr z, jr_004_404a
+    jr z, .jr_004_404a
     ;else
 
     SWAP_AND_CALL Fill_SCRN0
@@ -91,8 +103,9 @@ jr_004_404a:
 
     ;(ran when finished and faded out)
     ld a, $10
-    call Call_000_0a84
+    call Init_Mus_Fade
 
+    ;reset lcdc
     ld a, LCDCF_ON | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON
     ldh [rLCDC], a
 
@@ -280,17 +293,15 @@ ShowStageScreen:
     ;check if currentStage != 8
     ld a, [currentStage]
     cp 8
-    jr nz, jr_004_4bda
-    ;else
+    jr nz, .generic
 
+    ;quit and leave if special stage
     ld a, LCDCF_ON | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON
     ldh [rLCDC], a
-
     ret
 
-
-jr_004_4bda:
-    ;get offset?
+    .generic:
+    ;get offset
     ld b, $00
     rlca
     ld c, a
@@ -298,68 +309,64 @@ jr_004_4bda:
     ;get pointer
     ld hl, StageScreenTilePointers
     add hl, bc
-
-    ;load pointer into hl
     ld a, [hl+]
     ld h, [hl]
     ld l, a
+
+    ;draw
     ld de, _SCRN0
     call Draw_EntireScreenTiles
 
+    ;fade in
     ld a, PALFADE_LTN
-    ld d, %001
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_BG
+    call Init_Pal_Fade
 
+    ;set lcdc
     ld a, LCDCF_ON | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON
     ldh [rLCDC], a
 
-jr_004_4bf6:
-
-    SWAP_AND_CALL Call_001_6ca6
-
-    ;fade in
+    .loop:
+    SWAP_AND_CALL Do_Fadeproc_and_MenuRoll
     ;if c == 0 (z == true), loop
     ld a, c
     or a
-    jr z, jr_004_4bf6
+    jr z, .loop
     ;else
 
+    ;reset timer
     ld c, $3c
-
-jr_004_4c04:
+    .timer:
     push bc
-
-    ;?
-    SWAP_AND_CALL Call_001_6cac
-
+    SWAP_AND_CALL Do_MenuRoll
     pop bc
+
     ;if INPUT_PRESS & PADF_START | PADF_A, loop
     ldh a, [INPUT_PRESS]
     and PADF_START | PADF_A
-    jr nz, jr_004_4c17
+    jr nz, .skip_timer
     ;else
 
     ;c--
     dec c
     ;if c > 0, loop
-    jr nz, jr_004_4c04
+    jr nz, .timer
     ;else
 
-jr_004_4c17:
+    .skip_timer:
     ld a, PALFADE_NTL
-    ld d, %001
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_BG
+    call Init_Pal_Fade
 
-jr_004_4c1e:
+    .loop2:
     ;fade out
-    SWAP_AND_CALL Call_001_6ca6
+    SWAP_AND_CALL Do_Fadeproc_and_MenuRoll
 
     ;if c == 0, loop
     ld a, c
     or a
-    jr z, jr_004_4c1e
+    jr z, .loop2
     ;else
-
 
     ret
 
@@ -749,96 +756,93 @@ StageScreenTilePointers:
 
 def continueTick EQU 60
 def continueTickCount EQU 10
+
 ShowContinue:
     ;load screen bg
     ld hl, ContinueBGTiles
     ld de, _SCRN0
     call Draw_EntireScreenTiles
 
+    ;fade light to normal bg
     ld a, PALFADE_LTN
-    ld d, %001
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_BG
+    call Init_Pal_Fade
 
+    ;init lcdc
     ld a, LCDCF_ON | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON
     ldh [rLCDC], a
 
-jr_004_6475:
     ;fade in
-    SWAP_AND_CALL Call_001_6ca6
-
-    ;if c == 0, loop
+    .fade_in:
+    SWAP_AND_CALL Do_Fadeproc_and_MenuRoll
     ld a, c
     or a
-    jr z, jr_004_6475
-    ;else
+    jr z, .fade_in
 
-    ;?
+    ;play music
     ld a, $19
-    call Call_000_0903
+    call Play_Mus
 
-    ;?
-    ld c, $00
-    call Call_004_650f
+    ;init?
+    ld c, 0
+    call GetContinueTilePointer
 
     ;number tick timer
     ld b, continueTick
 
-jr_004_648d:
-    push bc
-
+    .loop:
     ;?
-    SWAP_AND_CALL Call_001_6cac
-
+    push bc
+    SWAP_AND_CALL Do_MenuRoll
     pop bc
 
     ;if not bit PADB_A of INPUT_PRESS, loop
     ldh a, [INPUT_PRESS]
     bit PADB_A, a
-    jr nz, jr_004_64b6
+    jr nz, .choose_to_continue
     ;else
 
-    ;set bit 1
-    bit 1, a
-    ;if not set to 0 after, jump
-    jr nz, jr_004_64a4
+    ;if not bit PADB_B of INPUT_PRESS, loop
+    bit PADB_B, a
+    jr nz, .skip_waiting
     ;else
 
     ;dec timer
     dec b
     ;if b > 0, loop
-    jr nz, jr_004_648d
+    jr nz, .loop
     ;else
 
-jr_004_64a4:
+    .skip_waiting:
     ;c++
     inc c
 
     ;if c == 10 (timer runs out), jump
     ld a, continueTickCount
     cp c
-    jr z, jr_004_64bb
+    jr z, .run_out
     ;else
 
-    ;?
+    ;play_mus
     ld a, $19
-    call Call_000_0903
-    call Call_004_650f
+    call Play_Mus
+
+    call GetContinueTilePointer
 
     ;back to loop with new timer
     ld b, continueTick
-    jr jr_004_648d
+    jr .loop
 
-jr_004_64b6:
-    call Call_004_64f6
+    .choose_to_continue:
+    call Continue_Transition
     xor a
     ret
 
-;timer runs out
-jr_004_64bb:
+    ;timer runs out
+    .run_out:
     ;fade out
-    call Call_004_64f6
-
-    or $01
+    call Continue_Transition
+    or 1
     ret
 
 ShowGameOver:
@@ -849,65 +853,62 @@ ShowGameOver:
 
     ;?
     ld a, $16
-    call Call_000_0903
+    call Play_Mus
 
+    ;fade in
     ld a, PALFADE_LTN
-    ld d, %001
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_BG
+    call Init_Pal_Fade
 
     ld a, LCDCF_ON | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON
     ldh [rLCDC], a
 
-jr_004_64da:
-    ;fade in
-    SWAP_AND_CALL Call_001_6ca6
+    .loop:
+    SWAP_AND_CALL Do_Fadeproc_and_MenuRoll
 
     ;if a == 0, loop
     ld a, c
     or a
-    jr z, jr_004_64da
+    jr z, .loop
     ;else
 
-jr_004_64e6:
-    ;?
-    SWAP_AND_CALL Call_001_6cac
+    .loop2:
+    SWAP_AND_CALL Do_MenuRoll
 
     ;if !(PADF_A | PADF_START & INPUT_PRESS), jump
     ldh a, [INPUT_PRESS]
     and PADF_A | PADF_START
-    jr nz, jr_004_64f6
+    jr nz, Continue_Transition
     ;else
 
     ;loop
-    jr jr_004_64e6
+    jr .loop2
 
 ;finish/press a
-Call_004_64f6:
-jr_004_64f6:
+Continue_Transition:
     ;?
     ld a, $10
-    call Call_000_0a84
+    call Init_Mus_Fade
 
-    ld a, PALFADE_NTL
-    ld d, %001
-    call Pal_Fade
-
-jr_004_6502:
     ;fade out
-    SWAP_AND_CALL Call_001_6ca6
+    ld a, PALFADE_NTL
+    ld d, PALFADE_CHOOSE_BG
+    call Init_Pal_Fade
+
+    .loop:
+    SWAP_AND_CALL Do_Fadeproc_and_MenuRoll
 
     ;if !a, loop
     ld a, c
     or a
-    jr z, jr_004_6502
+    jr z, .loop
     ;else
 
     ret
 
-;GetContinueTilePointer
-;c will be how many ticks have progressed
-Call_004_650f:
-    ;clean
+;c == how many ticks have progressed
+GetContinueTilePointer:
+    ;store
     push af
     push bc
     push de
@@ -916,15 +917,14 @@ Call_004_650f:
     ;get pointer list
     ld hl, unkbank4TilePointers2
 
-    ;c ++ and rotate left (left shift)
-    ;basically a * 2??? since they are stored as shorts
+    ;c = (c + 1) * 2
     ld a, c
     inc a
     rlca
     ld c, a
 
     ;add bc to pointer list
-    ld b, $00
+    ld b, 0
     add hl, bc
 
     ;load tile pointer into hl
@@ -935,11 +935,11 @@ Call_004_650f:
     push de
     pop hl
 
-    ;?
+    ;screen addr????
     ld de, $0909
     call Call_000_078e
 
-    ;unclean
+    ;restore
     pop hl
     pop de
     pop bc
@@ -1051,35 +1051,32 @@ unkbank4TilePointers2:
 ShowWorldMap:
     ;load bg
     ld hl, WorldMapBGTiles
-    ld de, $9c00
-    call Call_000_0776
+    ld de, _SCRN1
+    call Draw_32x32 ;note: this is bugged and should be merged.
 
-    ;if currentStage == 0. jump
+    ;if currentStage == 0, jump
     ld a, [currentStage]
     cp 0
-    jr z, jr_004_676b
+    jr z, .jr_004_676b
     ;else
 
+    ;use currentStage as a decrement
     ld c, a
 
-;render areas?
-jr_004_6743:
+    .render:
     ;store
     push bc
 
-    ;load c into a and left shift twice
-    ;*4?
+    ;hl <- (c * 4) + WorldMapTilePointers-2
     ld a, c
     rlca
     rlca
-
-    ;calc pointer
-    ld h, $00
+    ld h, 0
     ld l, a
     ld de, WorldMapTilePointers-2
     add hl, de
 
-    ;load tiles pointer into hl
+    ;hl <- tiles pointer
     ld a, [hl+]
     ld e, a
     ld a, [hl]
@@ -1087,20 +1084,22 @@ jr_004_6743:
     push de
     pop hl
 
+    ;store
     push hl
 
-    ;a as c, a--, left shift a
+    ;c--
+    ;c <<= 1
     ld a, c
     dec a
     rlca
     ld c, a
+    ld b, 0
 
-    ;get thing pointer
-    ld b, $00
+    ;hl <- placement pointer
     ld hl, WorldMap_placePoints
     add hl, bc
 
-    ;load short at pointer into de
+    ;de <- x,y
     ld a, [hl+]
     ld d, a
     ld a, [hl]
@@ -1108,65 +1107,60 @@ jr_004_6743:
 
     ;get back tiles pointer
     pop hl
-    call Call_000_0822
+
+    call Draw_Thing
 
     ;get back bc
     pop bc
     ;c--
     dec c
     ;if c > 0, loop
-    jr nz, jr_004_6743
-    ;
+    jr nz, .render
 
-jr_004_676b:
-    ;left shift a as currentStage twice
+    .jr_004_676b:
+    ;WorldMapTilePointers+4 is level 1 (normal)
+    ;hl <- (a * 4) + WorldMapTilePointers+4
     ld a, [currentStage]
     rlca
     rlca
-
-    ;get pointer to hl based off stage
-    ld h, $00
+    ld h, 0
     ld l, a
     ld de, WorldMapTilePointers+4
     add hl, de
 
-    ;set $c9ae & e to pointer
+    ;unk_c9ae & de <- tile pointer
     ld a, [hl+]
     ld e, a
-    ld [$c9ae], a
-
-    ;set $c9af & d to pointer+1
+    ld [unk_c9ae], a
     ld a, [hl]
     ld d, a
-    ld [$c9af], a
+    ld [unk_c9af], a
 
-    ;set c to width
+    ;unk_c9b2 & c <- width
     ld a, [de]
     ld c, a
-
-    ;de++ and set $c9b2 to a
     inc de
-    ld [$c9b2], a
+    ld [unk_c9b2], a
 
-    ;set a to height and set $c9b2 to a
+    ;unk_c9b3 <- height
     ld a, [de]
-    ld [$c9b3], a
+    ld [unk_c9b3], a
 
-    ;load width into hl
+    ;hl <- width
     ld l, c
-    ld h, $00
+    ld h, 0
+
     ;does math for size
     call Call_000_04a5
 
     ;load result into c
     ld c, l
-    ;set hl to $c9b4
-    ld hl, $c9b4
+    ;set hl to unk_c9b4
+    ld hl, unk_c9b4
 
-jr_004_6795:
     ;loads tile for size???
-
-    ;load $fe into $c9b4
+    .clear_loop:
+    ;load $fe into unk_c9b4
     ld a, $fe
     ;inc hl
     ld [hl+], a
@@ -1174,174 +1168,172 @@ jr_004_6795:
     ;c--
     dec c
     ;if c > 0, loop
-    jr nz, jr_004_6795
+    jr nz, .clear_loop
     ;else
 
-    ; left shift c as currentStage
+    ;hl <- WorldMap_placePoints + (currentStage * 2)
     ld a, [currentStage]
     rlca
     ld c, a
-
-    ;make pointer from bc to hl
-    ld b, $00
+    ld b, 0
     ld hl, WorldMap_placePoints
     add hl, bc
 
-    ;set $c9b0 to pointer
+    ;unk_c9b0 <- pointer
     ld a, [hl+]
-    ld [$c9b0], a
-
-    ;set $c9b1 to pointer+1
+    ld [unk_c9b0], a
     ld a, [hl]
-    ld [$c9b1], a
+    ld [unk_c9b0+1], a
 
+    ;fade init
     ld a, PALFADE_LTN
-    ld d, %001
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_BG
+    call Init_Pal_Fade
 
+    ;turn on lcdc
     ld a, LCDCF_ON | LCDCF_BLK01 | LCDCF_BG9C00 | LCDCF_BGON
     ldh [rLCDC], a
 
-jr_004_67b9:
     ;fade in
-    SWAP_AND_CALL Call_001_6ca6
-
-    ;if !c, loop
+    .fade_loop:
+    SWAP_AND_CALL Do_Fadeproc_and_MenuRoll
     ld a, c
     or a
-    jr z, jr_004_67b9
-    ;else
+    jr z, .fade_loop
 
     ;if sceneState == 2, jump
     ld a, [sceneState]
-    cp $02
-    jr z, jr_004_67d1
-    ;else
-
-    ;?
-    ld a, $1e
-    call Call_000_0903
-
-jr_004_67d1:
+    cp 2
+    jr z, .skip_music
+    ;else, play music
+    ld a, 30
+    call Play_Mus
+    .skip_music:
+    ;b <- WorldMap_scrollStop[currentStage]
     ld hl, WorldMap_scrollStop
-
-    ;get pointer from currentStage to hl
     ld a, [currentStage]
     ld c, a
-    ld b, $00
+    ld b, 0
     add hl, bc
-
-    ;set pointer value b, c to $60
     ld a, [hl]
     ld b, a
+
     ;set timer
-    ld a, $60
+    ld a, 96
     ld c, a
 
-;scroll right
-jr_004_67e0:
+    ;scroll right
+    .scroll_right:
+
     push bc
-
-    ;?
-    SWAP_AND_CALL Call_001_6cac
-
+    SWAP_AND_CALL Do_MenuRoll
     pop bc
 
-    ;if bit 0 of INPUT_PRESS, jump
+    ;couldn't this be
+    ;ldh a, [INPUT_PRESS]
+    ;and PADF_A | PADF_START
+    ;jr nz, .skip_scene
+    ;???
+
+    ;if PADB_A pressed, jump
     ldh a, [INPUT_PRESS]
     bit PADB_A, a
-    jr nz, jr_004_6824
+    jr nz, .skip_scene
     ;else
 
     ;if PADB_START of INPUT_PRESS, jump
     bit PADB_START, a
-    jr nz, jr_004_6824
+    jr nz, .skip_scene
     ;else
 
-    ;$c803++
-    ld a, [$c803]
+    ;the actual scrolling
+    ;unk_c803++
+    ld a, [unk_c803]
     inc a
-    ld [$c803], a
+    ld [unk_c803], a
 
     ;c--
     dec c
     ;if c > 0, loop
-    jr nz, jr_004_67e0
+    jr nz, .scroll_right
     ;else
 
-    ;set both bc to 0
+    ;set destination to 0
     ld c, b
 
     ;if c == $60, jump
-    ld a, $60
+    ld a, 96
     cp c
-    jr z, jr_004_6824
+    jr z, .skip_scene
     ;else
 
-;scroll left
-jr_004_6804:
+    ;scroll left
+    .scroll_left:
+
     push bc
-
-    ;?
-    SWAP_AND_CALL Call_001_6cac
-
+    SWAP_AND_CALL Do_MenuRoll
     pop bc
+
+    ;couldn't this be
+    ;ldh a, [INPUT_PRESS]
+    ;and PADF_A | PADF_START
+    ;jr nz, .skip_scene
+    ;???
 
     ;if PADB_A of INPUT_PRESS, jump
     ldh a, [INPUT_PRESS]
     bit PADB_A, a
-    jr nz, jr_004_6824
+    jr nz, .skip_scene
     ;else
 
     ;if PADB_START of INPUT_PRESS, jump
     bit PADB_START, a
-    jr nz, jr_004_6824
+    jr nz, .skip_scene
     ;else
 
-    ;$c803--
-    ld a, [$c803]
+    ;the actual scrolling
+    ;unk_c803--
+    ld a, [unk_c803]
     dec a
-    ld [$c803], a
+    ld [unk_c803], a
 
     ;if a > b (0), loop
     cp b
-    jr nz, jr_004_6804
+    jr nz, .scroll_left
     ;else
 
-    jr jr_004_6828
+    jr .jr_004_6828
 
-jr_004_6824:
+    .skip_scene:
+    ;unk_c803 = destination
     ld a, b
-    ld [$c803], a
+    ld [unk_c803], a
 
-jr_004_6828:
-    ld c, $00
+    .jr_004_6828:
+    ld c, 0
     ;get vars?
     call Call_004_6873
     ld b, $0f
 
-jr_004_682f:
+    .jr_004_682f:
     push bc
-
-    ;?
-    SWAP_AND_CALL Call_001_6cac
-
+    SWAP_AND_CALL Do_MenuRoll
     pop bc
 
     ;if PADB_A of INPUT_PRESS, jump
     ldh a, [INPUT_PRESS]
     bit PADB_A, a
-    jr nz, jr_004_6853
+    jr nz, .jr_004_6853
     ;else
 
     ;if PADB_START of INPUT_PRESS, jump
     bit PADB_START, a
-    jr nz, jr_004_6853
+    jr nz, .jr_004_6853
     ;else
 
     ;if b > 0, loop
     dec b
-    jr nz, jr_004_682f
+    jr nz, .jr_004_682f
     ;else
 
     ;SHOW CURRENT STAGE
@@ -1351,40 +1343,37 @@ jr_004_682f:
     ;if c == $14, jump
     ld a, $14
     cp c
-    jr z, jr_004_6853
+    jr z, .jr_004_6853
     ;else
 
     ;loop
     call Call_004_6873
     ld b, $0f
-    jr jr_004_682f
+    jr .jr_004_682f
 
-jr_004_6853:
+    .jr_004_6853:
     ;finish blinking
 
     ;if sceneState == 2, jump
     ld a, [sceneState]
     cp 2
-    jr z, jr_004_685f
+    jr z, .jr_004_685f
     ;else
 
     ld a, $10
-    call Call_000_0a84
+    call Init_Mus_Fade
 
-jr_004_685f:
+    .jr_004_685f:
     ld a, PALFADE_NTL
-    ld d, %001
-    call Pal_Fade
+    ld d, PALFADE_CHOOSE_BG
+    call Init_Pal_Fade
 
-jr_004_6866:
+    .fade_out_loop:
     ;fade out
-    SWAP_AND_CALL Call_001_6ca6
-
-    ;if c, loop
+    SWAP_AND_CALL Do_Fadeproc_and_MenuRoll
     ld a, c
     or a
-    jr z, jr_004_6866
-    ;else
+    jr z, .fade_out_loop
 
     ret
 
@@ -1396,32 +1385,33 @@ Call_004_6873:
     push de
     push hl
 
-    ;if !c0, jump
+    ;if !c.0, jump
     bit 0, c
-    jr z, jr_004_6888
+    jr z, .zero
     ;else
 
-    ld hl, $c9b2
-    ld a, [$c9b0]
-    ld d, a
-    ld a, [$c9b1]
-    ld e, a
-    jr jr_004_6898
+    ld hl, unk_c9b2
 
-jr_004_6888:
-    ;set hl to $c9ae:$c9af
-    ld a, [$c9ae]
+    ld a, [unk_c9b0]
+    ld d, a
+    ld a, [unk_c9b0+1]
+    ld e, a
+    jr .end
+
+    .zero:
+    ;set hl to unk_c9af:unk_c9ae
+    ld a, [unk_c9ae]
     ld l, a
-    ld a, [$c9af]
+    ld a, [unk_c9af]
     ld h, a
 
-    ;set de to $c9b0:$c9b1
-    ld a, [$c9b0]
+    ;set de to unk_c9b0:unk_c9b0+1
+    ld a, [unk_c9b0]
     ld d, a
-    ld a, [$c9b1]
+    ld a, [unk_c9b0+1]
     ld e, a
 
-jr_004_6898:
+    .end:
     call Call_000_07f0
 
     ;unclean

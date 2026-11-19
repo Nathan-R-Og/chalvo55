@@ -1,77 +1,77 @@
 .segment1
-db $fe, $dc
-db $fd, $00
-db $fc, $00
-db $f3, $00
-db $fb, $0a
-db $fa, $24
-db $f9, $08
-db $f8, $00
-db $f2, $11
-db $f6, $0d
+music_cmd_tempo $DC
+music_cmd_p1sweep $00
+music_cmd_p1lenduty $00, $00
+music_cmd_fade $00, $00, $00
+music_cmd_unk $0A, $00
+music_cmd_unk2 $24
+music_cmd_unk3 $08
+music_cmd_detune $00
+music_cmd_pan $01, $01
+music_cmd_p1envvol $0D, $00, $00
 
-db $80, $0c, $0c
-db $f1, $01, $06
-db $39, $0c, $0c
-db $34, $0c, $0c
-db $31, $0c, $0c
-db $2d, $0c, $0c
-db $28, $0c, $0c
-db $24, $0c, $0c
-db $21, $0c, $0c
-db $1c, $0c, $0c
-db $1b, $60, $60
-db $81
+music_cmd_wait $0C, $0C
+music_cmd_attack $01, $06
+music_cmd_play $39, $0C, $0C
+music_cmd_play $34, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $2D, $0C, $0C
+music_cmd_play $28, $0C, $0C
+music_cmd_play $24, $0C, $0C
+music_cmd_play $21, $0C, $0C
+music_cmd_play $1C, $0C, $0C
+music_cmd_play $1B, $60, $60
+music_cmd_end
 .segment2:
-db $fc, $80
-db $f3, $00
-db $f6, $07
+music_cmd_p1lenduty $02, $00
+music_cmd_fade $00, $00, $00
+music_cmd_p1envvol $07, $00, $00
 
-db $f1, $01, $06
+music_cmd_attack $01, $06
 
-db $fb, $0a
-db $fa, $24
-db $f9, $08
-db $f8, $00
-db $f2, $22
+music_cmd_unk $0A, $00
+music_cmd_unk2 $24
+music_cmd_unk3 $08
+music_cmd_detune $00
+music_cmd_pan $02, $02
 
-db $80, $0c, $0c
-db $80, $0c, $0c
-db $39, $0c, $0c
-db $34, $0c, $0c
-db $31, $0c, $0c
-db $2d, $0c, $0c
-db $28, $0c, $0c
-db $24, $0c, $0c
-db $21, $0c, $0c
-db $12, $60, $60
-db $81
+music_cmd_wait $0C, $0C
+music_cmd_wait $0C, $0C
+music_cmd_play $39, $0C, $0C
+music_cmd_play $34, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $2D, $0C, $0C
+music_cmd_play $28, $0C, $0C
+music_cmd_play $24, $0C, $0C
+music_cmd_play $21, $0C, $0C
+music_cmd_play $12, $60, $60
+music_cmd_end
 .segment3:
 
-db $f5, $86, $22
+music_cmd_wsetwave Wavetable_5
 
-db $f7, $20
+music_cmd_wunk $20
 
-db $f1, $01, $06
+music_cmd_attack $01, $06
 
-db $fb, $0a
-db $fa, $1e
-db $f9, $08
-db $f8, $00
-db $f2, $44
+music_cmd_unk $0A, $00
+music_cmd_unk2 $1E
+music_cmd_unk3 $08
+music_cmd_detune $00
+music_cmd_pan $04, $04
 
-db $80, $0c, $0c
-db $34, $0c, $0c
-db $31, $0c, $0c
-db $2d, $0c, $0c
-db $28, $0c, $0c
-db $24, $0c, $0c
-db $21, $0c, $0c
-db $1c, $0c, $0c
-db $18, $0c, $0c
-db $17, $60, $60
-db $81
+music_cmd_wait $0C, $0C
+music_cmd_play $34, $0C, $0C
+music_cmd_play $31, $0C, $0C
+music_cmd_play $2D, $0C, $0C
+music_cmd_play $28, $0C, $0C
+music_cmd_play $24, $0C, $0C
+music_cmd_play $21, $0C, $0C
+music_cmd_play $1C, $0C, $0C
+music_cmd_play $18, $0C, $0C
+music_cmd_play $17, $60, $60
+music_cmd_end
 .segment4:
 
-db $81
+music_cmd_end
 

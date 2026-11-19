@@ -2,95 +2,77 @@ SECTION "ROM Bank $002", ROMX[$4000], BANK[$2]
 
     ret
 
+;iterate over actors?
 b2_root_2:
-    ld d, $1c
+    ld d, MAX_ACTORS
     ld bc, actors
 
 jr_002_4006:
-    ld hl, $0001
+    ld hl, ACTOR_actorType
     add hl, bc
     ld a, [hl]
     and a
     jr z, jr_002_404f
 
     push de
-    ld de, $404e
+    ld de, b2_jptable_common
     push de
     rst $00
-    ld e, l
-    ld b, b
-    ld e, l
-    ld b, b
-    ld e, [hl]
-    ld b, b
-    ld e, l
-    ld b, b
-    ret
-
-
-    ld [hl], l
-    ld e, l
-    ld b, b
-    ld [c], a
-    halt
-    ld e, l
-    ld b, b
-    ld e, l
-    ld b, b
-    ld e, l
-    ld b, b
-    ld e, l
-    ld b, b
-    ld hl, $4d5f
-    ld e, a
-    ld l, a
-    ld [hl], d
-    add a
-    ld [hl], e
-    ret nz
-
-    ld [hl], h
-    ld h, a
-    ld a, a
-    add $6e
-    and d
-    ld l, l
-    daa
-    ld l, e
-    ld e, l
-    ld b, b
-    sbc l
-    ld l, c
-    ld a, [hl+]
-    ld l, b
-    sub l
-    ld h, l
-    sbc $64
-    ld [hl], e
-    ld a, a
-    add $61
-    and c
-    ld a, a
-    ld h, c
-    ld h, c
+b2_jptable:
+    dw null_type ;0
+    dw null_type ;1
+    dw player_actor ;2
+    dw null_type ;3
+    dw jr_002_75c9 ;4
+    dw null_type ;5
+    dw Jump_002_75e2 ;6
+    dw null_type ;7
+    dw null_type ;8
+    dw null_type ;9
+    dw null_type ;$A
+    dw Jump_002_5f21 ;$B
+    dw jr_002_5f4d ;$C
+    dw Jump_002_726f ;$D
+    dw Jump_002_7387
+    dw jr_002_74c0
+    dw jr_002_7f67
+    dw Jump_002_6ec6
+    dw jr_002_6da2
+    dw jr_002_6b27
+    dw null_type
+    dw Jump_002_699d
+    dw Jump_002_682a
+    dw jr_002_6595
+    dw Jump_002_64de
+    dw jr_002_7f73
+    dw jr_002_61c6
+    dw jr_002_7fa1
+    dw jr_002_6161
+b2_jptable_common:
     pop de
-
 jr_002_404f:
-    ld hl, $0020
+    ;go to next entry?
+    ld hl, ACTOR_sizeof
     add hl, bc
     ld b, h
     ld c, l
+    ;i--
     dec d
+    ;if i > 0, keep iterating
     jr nz, jr_002_4006
 
+    ;$c81e++
     ld hl, $c81e
     inc [hl]
-    ret
-
 
     ret
 
+;null case
+null_type:
+    ret
 
+;is player actor
+player_actor:
     ld a, [playerState]
     bit 1, a
     jr nz, jr_002_40a0
@@ -98,9 +80,7 @@ jr_002_404f:
     bit 4, a
     jr nz, jr_002_40a0
 
-    ld hl, $001e
-    add hl, bc
-    ld a, [hl]
+    get_actor_value $1e
     and a
     jr z, jr_002_407a
 
@@ -109,67 +89,53 @@ jr_002_404f:
     call Call_002_41b0
 
 jr_002_407a:
-    ld hl, $001e
-    add hl, bc
-    ld a, [hl]
-    ld de, $40a0
+    get_actor_value $1e
+    ld de, jr_002_40a0
     push de
     rst $00
-    ld b, l
-    ld b, e
-    ld l, c
-    ld b, e
-    db $e4
-    ld b, e
-    ld e, l
-    ld b, b
-    ld l, h
-    ld b, h
-    ld b, d
-    ld b, l
-    adc l
-    ld b, l
-    ld e, l
-    ld b, b
-    sub l
-    ld b, [hl]
-    ld e, l
-    ld b, b
-    ld [$5d46], a
-    ld b, b
-    inc h
-    ld b, a
-    halt
-    ld b, a
-
+b2_jptable2:
+    dw jr_002_4345
+    dw player_state_normal
+    dw player_state_pushing
+    dw null_type
+    dw player_state_falling
+    dw player_state_jumpprep
+    dw player_state_ball
+    dw null_type
+    dw player_state_dead
+    dw null_type
+    dw player_state_deadfalling
+    dw null_type
+    dw Jump_002_4724
+    dw jr_002_4776
 jr_002_40a0:
     ret
 
 
 Call_002_40a1:
-    ld hl, $0013
-    add hl, bc
-    ld a, [hl]
+    get_actor_value $13
     and a
-    jp z, Jump_002_41af
+    jp z, .Jump_002_41af
 
-    cp $02
-    jr z, jr_002_4128
+    cp 2
+    jr z, .jr_002_4128
 
-    cp $03
-    jp z, Jump_002_4133
+    cp 3
+    jp z, .Jump_002_4133
 
     ld a, $10
-    call Call_000_0903
-    ld hl, $c983
+    call Play_Mus
+
+    ld hl, unk_c983
     res 1, [hl]
-    ld a, $08
-    ld hl, $001e
-    add hl, bc
-    ld [hl], a
-    ld hl, $0000
+
+    set_actor_value $1e, 8
+
+    ;val0.0 = 1
+    ld hl, 0
     add hl, bc
     set 0, [hl]
+
     xor a
     ld hl, $001f
     add hl, bc
@@ -197,7 +163,7 @@ Call_002_40a1:
     ld hl, $001c
     add hl, bc
     bit 2, [hl]
-    jr z, jr_002_4112
+    jr z, .jr_002_4112
 
     ld a, $05
     ld hl, $0002
@@ -210,10 +176,10 @@ Call_002_40a1:
     ld hl, $0005
     add hl, de
     ld [hl], a
-    jp Jump_002_41a9
+    jp .jr_002_41a9
 
 
-jr_002_4112:
+    .jr_002_4112:
     ld a, $07
     ld hl, $0002
     add hl, bc
@@ -225,23 +191,23 @@ jr_002_4112:
     ld hl, $0005
     add hl, de
     ld [hl], a
-    jp Jump_002_41a9
+    jp .jr_002_41a9
 
 
-jr_002_4128:
+    .jr_002_4128:
     ld hl, $000f
     add hl, bc
     ld [hl], $ce
     inc hl
     ld [hl], $f4
-    jr jr_002_41a9
+    jr .jr_002_41a9
 
-Jump_002_4133:
+    .Jump_002_4133:
     ld hl, $c982
     set 2, [hl]
     ld hl, $c2e0
     res 2, [hl]
-    ld hl, $c983
+    ld hl, unk_c983
     res 1, [hl]
     ld a, $0c
     ld hl, $001e
@@ -271,53 +237,52 @@ Jump_002_4133:
     ld hl, $001c
     add hl, bc
     bit 2, [hl]
-    jr z, jr_002_418f
+    jr z, .jr_002_418f
 
     ld hl, $0000
     add hl, bc
     bit 5, [hl]
-    jr nz, jr_002_4186
+    jr nz, .jr_002_4186
 
     ld a, $09
     ld hl, $000a
     add hl, bc
     ld [hl], a
-    jr jr_002_41a9
+    jr .jr_002_41a9
 
-jr_002_4186:
+    .jr_002_4186:
     ld a, $0a
     ld hl, $000a
     add hl, bc
     ld [hl], a
-    jr jr_002_41a9
+    jr .jr_002_41a9
 
-jr_002_418f:
+    .jr_002_418f:
     ld hl, $0000
     add hl, bc
     bit 5, [hl]
-    jr nz, jr_002_41a0
+    jr nz, .jr_002_41a0
 
     ld a, $07
     ld hl, $000a
     add hl, bc
     ld [hl], a
-    jr jr_002_41a9
+    jr .jr_002_41a9
 
-jr_002_41a0:
+    .jr_002_41a0:
     ld a, $08
     ld hl, $000a
     add hl, bc
     ld [hl], a
-    jr jr_002_41a9
+    jr .jr_002_41a9
 
-Jump_002_41a9:
-jr_002_41a9:
+    .jr_002_41a9:
     xor a
     ld hl, $0013
     add hl, bc
     ld [hl], a
 
-Jump_002_41af:
+    .Jump_002_41af:
     ret
 
 
@@ -325,7 +290,7 @@ Call_002_41b0:
     ld hl, $0000
     add hl, bc
     bit 0, [hl]
-    jp nz, Jump_002_4299
+    jp nz, .Jump_002_4299
 
     ld hl, $001c
     add hl, bc
@@ -336,23 +301,23 @@ Call_002_41b0:
     ld hl, $001c
     add hl, bc
     cp $06
-    jp nc, Jump_002_41d1
+    jp nc, .Jump_002_41d1
 
     res 2, [hl]
-    jr jr_002_41d3
+    jr .jr_002_41d3
 
-Jump_002_41d1:
+    .Jump_002_41d1:
     set 2, [hl]
 
-jr_002_41d3:
+    .jr_002_41d3:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
     cp $04
-    jp nc, Jump_002_423c
+    jp nc, .Jump_002_423c
 
     call Call_002_4a2a
-    jr nz, jr_002_420e
+    jr nz, .jr_002_420e
 
     ld a, $04
     ld hl, $001e
@@ -378,25 +343,25 @@ jr_002_41d3:
     ld hl, $000d
     add hl, bc
     ld [hl], a
-    jp Jump_002_4299
+    jp .Jump_002_4299
 
 
-jr_002_420e:
+    .jr_002_420e:
     ldh a, [INPUT_HOLD]
     bit PADB_B, a
-    jr z, jr_002_421e
+    jr z, .jr_002_421e
 
     ld a, $02
     ld hl, $001e
     add hl, bc
     ld [hl], a
-    jp Jump_002_4299
+    jp .Jump_002_4299
 
 
-jr_002_421e:
+    .jr_002_421e:
     ldh a, [INPUT_PRESS]
     bit PADB_A, a
-    jp z, Jump_002_4299
+    jp z, .Jump_002_4299
 
     ld a, $05
     ld hl, $001e
@@ -410,32 +375,32 @@ jr_002_421e:
     ld hl, $000d
     add hl, bc
     ld [hl], a
-    jr jr_002_4299
+    jr .Jump_002_4299
 
-Jump_002_423c:
+    .Jump_002_423c:
     cp $06
-    jp nz, Jump_002_4299
+    jp nz, .Jump_002_4299
 
     ld hl, $001c
     add hl, bc
     ld a, [hl]
     bit 0, a
-    jr nz, jr_002_4256
+    jr nz, .jr_002_4256
 
     ldh a, [INPUT_PRESS]
     bit PADB_A, a
-    jr z, jr_002_4299
+    jr z, .Jump_002_4299
 
     ld hl, $001c
     add hl, bc
     set 0, [hl]
 
-jr_002_4256:
+    .jr_002_4256:
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     cp $28
-    jp c, Jump_002_4289
+    jp c, .Jump_002_4289
 
     ld hl, $0002
     add hl, bc
@@ -463,9 +428,9 @@ jr_002_4256:
     add hl, bc
     set 2, [hl]
     pop af
-    jr nz, jr_002_4299
+    jr nz, .Jump_002_4299
 
-Jump_002_4289:
+    .Jump_002_4289:
     ld a, $04
     ld hl, $001e
     add hl, bc
@@ -474,112 +439,103 @@ Jump_002_4289:
     ld hl, $000a
     add hl, bc
     ld [hl], a
-    jr jr_002_4299
+    jr .Jump_002_4299
 
-Jump_002_4299:
-jr_002_4299:
+    .Jump_002_4299:
     ret
 
 
 Call_002_429a:
-    ld hl, $001b
-    add hl, bc
-    ld a, [hl]
+    get_actor_value $1b
     and a
-    jr z, jr_002_42bc
+    jr z, .jr_002_42bc
 
     dec a
     ld [hl], a
-    jr z, jr_002_42b4
+    jr z, .jr_002_42b4
 
-    and $03
-    jr nz, jr_002_42bc
+    and %00000011
+    jr nz, .jr_002_42bc
 
-    ld hl, $0000
-    add hl, bc
-    ld a, [hl]
-    xor $04
+    ;val0 ^= %00000100
+    get_actor_value 0
+    xor %00000100
     ld [hl], a
-    jr jr_002_42bc
+    jr .jr_002_42bc
 
-jr_002_42b4:
-    ld hl, $0000
+    .jr_002_42b4:
+    ;val0.1 = 0
+    ;val0.2 = 1
+    ld hl, 0
     add hl, bc
     res 1, [hl]
     set 2, [hl]
 
-jr_002_42bc:
-    ld hl, $0019
-    add hl, bc
-    ld a, [hl]
+    .jr_002_42bc:
+    get_actor_value $19
     and a
-    jr z, jr_002_4305
+    jr z, .jr_002_4305
 
-    ld hl, $0019
-    add hl, bc
-    ld a, [hl]
+    get_actor_value $19
     dec [hl]
-    jr nz, jr_002_42eb
+    jr nz, .jr_002_42eb
 
     dec hl
     dec [hl]
-    jr z, jr_002_42d5
+    jr z, .jr_002_42d5
 
     inc hl
     ld [hl], $3c
-    jr jr_002_42eb
+    jr .jr_002_42eb
 
-jr_002_42d5:
-    ld hl, $0000
+    .jr_002_42d5:
+    ;val0.4 = 0
+    ld hl, 0
     add hl, bc
     res 4, [hl]
-    ld hl, $c983
+
+    ld hl, unk_c983
     bit 2, [hl]
-    jr nz, jr_002_4305
+    jr nz, .jr_002_4305
 
     bit 0, [hl]
-    jr nz, jr_002_4305
+    jr nz, .jr_002_4305
 
-    call Call_000_27cc
-    jr jr_002_4305
+    call Load_Stage_Music
+    jr .jr_002_4305
 
-jr_002_42eb:
-    ld hl, $0018
-    add hl, bc
-    ld a, [hl]
-    cp $03
-    jr nc, jr_002_4305
+    .jr_002_42eb:
+    get_actor_value $18
+    cp 3
+    jr nc, .jr_002_4305
 
-    ld hl, $0019
-    add hl, bc
-    ld a, [hl]
-    and $03
-    jr nz, jr_002_4305
+    get_actor_value $19
+    and %00000011
+    jr nz, .jr_002_4305
 
-    ld hl, $0000
-    add hl, bc
-    ld a, [hl]
-    xor $10
+    ;val0 ^= %00010000
+    get_actor_value 0
+    xor %00010000
     ld [hl], a
 
-jr_002_4305:
-    ld hl, $0017
+    .jr_002_4305:
+    ld hl, $17
     add hl, bc
     bit 0, [hl]
-    jr z, jr_002_4319
+    jr z, .jr_002_4319
 
     res 0, [hl]
     ld hl, $0004
     add hl, bc
     inc [hl]
     call Call_002_4870
-    jr jr_002_432b
+    jr .jr_002_432b
 
-jr_002_4319:
+    .jr_002_4319:
     ld hl, $0017
     add hl, bc
     bit 1, [hl]
-    jr z, jr_002_432b
+    jr z, .jr_002_432b
 
     res 1, [hl]
     ld hl, $0004
@@ -587,40 +543,37 @@ jr_002_4319:
     dec [hl]
     call Call_002_494c
 
-jr_002_432b:
-    ld hl, $0016
-    add hl, bc
-    ld a, [hl]
+    .jr_002_432b:
+    get_actor_value $16
     and a
-    jr z, jr_002_4344
+    jr z, .jr_002_4344
 
-    ld hl, $0016
-    add hl, bc
-    ld a, [hl]
+    get_actor_value $16
     dec [hl]
-    jr nz, jr_002_4344
+    jr nz, .jr_002_4344
 
     dec hl
     dec [hl]
-    jr z, jr_002_4344
+    jr z, .jr_002_4344
 
     inc hl
     ld [hl], $3c
-    jr jr_002_4344
+    jr .jr_002_4344
 
-jr_002_4344:
+    .jr_002_4344:
     ret
 
 
+jr_002_4345:
     ld a, $00
     ld hl, $000a
     add hl, bc
     ld [hl], a
     ld a, $01
-    call Call_000_34c1
+    call Interpret_AnimSet
     ld a, [playerState]
     bit 0, a
-    jr z, jr_002_4368
+    jr z, .jr_002_4368
 
     ld a, $01
     ld hl, $001e
@@ -632,93 +585,86 @@ jr_002_4344:
     inc hl
     ld [hl], $00
 
-jr_002_4368:
+    .jr_002_4368:
     ret
 
-
+player_state_normal:
     ld hl, $c982
     res 2, [hl]
-    ld a, $04
-    ld hl, $0006
-    add hl, bc
-    ld [hl], a
+
+    set_actor_value 6, 4
+
     ldh a, [INPUT_HOLD]
     bit PADB_RIGHT, a
-    jr z, jr_002_4394
+    jr z, .no_right
 
-    ld a, $01
-    ld hl, $000a
-    add hl, bc
-    ld [hl], a
-    ld hl, $0000
+    set_actor_value $a, 1
+
+    ;val0.5 = 0
+    ld hl, 0
     add hl, bc
     res 5, [hl]
-    ld a, $08
-    ld hl, $0007
-    add hl, bc
-    ld [hl], a
+
+    set_actor_value 7, 8
+
     call Call_002_47a1
-    jr jr_002_43c2
+    jr .do_move
 
-jr_002_4394:
-    bit 5, a
-    jr z, jr_002_43b1
+    .no_right:
+    bit PADB_LEFT, a
+    jr z, .no_left
 
-    ld a, $01
-    ld hl, $000a
-    add hl, bc
-    ld [hl], a
-    ld hl, $0000
+    set_actor_value $a, 1
+    ;val0.5 = 1
+    ld hl, 0
     add hl, bc
     set 5, [hl]
-    ld a, $18
-    ld hl, $0007
-    add hl, bc
-    ld [hl], a
+
+    set_actor_value 7, $18
+
     call Call_002_47a1
-    jr jr_002_43c2
+    jr .do_move
 
-jr_002_43b1:
-    ld a, $00
-    ld hl, $000a
-    add hl, bc
-    ld [hl], a
+    .no_left:
+    set_actor_value $a, 0
     call Call_002_4bad
-    ld hl, $001f
+    ld hl, $1f
     add hl, bc
     ld [hl], a
-    jr jr_002_43de
+    jr .end
 
-jr_002_43c2:
-    SWAP_AND_CALL b1_root
+    .do_move:
+    ;move
+    SWAP_AND_CALL MOVE_ACTOR
 
     ldh a, [INPUT_HOLD]
     bit PADB_RIGHT, a
-    jr z, jr_002_43d5
+    jr z, .not_right_2
 
     call Call_002_4870
-    jr jr_002_43de
+    jr .end
 
-jr_002_43d5:
-    bit 5, a
-    jr z, jr_002_43de
+    .not_right_2:
+    bit PADB_LEFT, a
+    jr z, .end
 
     call Call_002_494c
-    jr jr_002_43de
+    jr .end
 
-jr_002_43de:
+    .end:
     ld a, $01
-    call Call_000_34c1
+    call Interpret_AnimSet
     ret
 
-
+player_state_pushing:
     ld a, $02
     ld hl, $0006
     add hl, bc
     ld [hl], a
+
     ldh a, [INPUT_HOLD]
     bit PADB_RIGHT, a
-    jr z, jr_002_4407
+    jr z, .not_right
 
     ld a, $08
     ld hl, $0007
@@ -731,11 +677,11 @@ jr_002_43de:
     ld hl, $000a
     add hl, bc
     ld [hl], a
-    jr jr_002_441f
+    jr .jr_002_441f
 
-jr_002_4407:
-    bit 5, a
-    jr z, jr_002_443b
+    .not_right:
+    bit PADB_LEFT, a
+    jr z, .not_left
 
     ld a, $18
     ld hl, $0007
@@ -749,24 +695,24 @@ jr_002_4407:
     add hl, bc
     ld [hl], a
 
-jr_002_441f:
-    SWAP_AND_CALL b1_root
+    .jr_002_441f:
+    SWAP_AND_CALL MOVE_ACTOR
 
     ldh a, [INPUT_HOLD]
     bit PADB_RIGHT, a
-    jr z, jr_002_4432
+    jr z, .not_hold_right
 
     call Call_002_5c66
-    jr jr_002_4453
+    jr .not_hold_left
 
-jr_002_4432:
-    bit 5, a
-    jr z, jr_002_4453
+    .not_hold_right:
+    bit PADB_LEFT, a
+    jr z, .not_hold_left
 
     call Call_002_5d50
-    jr jr_002_4453
+    jr .not_hold_left
 
-jr_002_443b:
+    .not_left:
     ld a, $06
     ld hl, $000a
     add hl, bc
@@ -781,12 +727,12 @@ jr_002_443b:
     add hl, de
     ld [hl], a
 
-jr_002_4453:
+    .not_hold_left:
     ld a, $01
-    call Call_000_34c1
+    call Interpret_AnimSet
     ldh a, [INPUT_HOLD]
     bit PADB_B, a
-    jr nz, jr_002_446b
+    jr nz, .hold_b
 
     ld a, $01
     ld hl, $001e
@@ -796,146 +742,129 @@ jr_002_4453:
     add hl, bc
     res 2, [hl]
 
-jr_002_446b:
+    .hold_b:
     ret
 
-
-    ld hl, $001d
+player_state_falling:
+    ;val1d++
+    ld hl, $1d
     add hl, bc
     inc [hl]
+
     ldh a, [INPUT_HOLD]
     bit PADB_RIGHT, a
-    jr z, jr_002_447f
+    jr z, .jr_002_447f
 
-    ld hl, $0000
+    ;val0.5 = 0
+    ld hl, 0
     add hl, bc
     res 5, [hl]
-    jr jr_002_448b
+    jr .jr_002_448b
 
-jr_002_447f:
+    .jr_002_447f:
     bit 5, a
-    jr z, jr_002_448b
+    jr z, .jr_002_448b
 
-    ld hl, $0000
+    ;val0.5 = 1
+    ld hl, 0
     add hl, bc
     set 5, [hl]
-    jr jr_002_448b
+    jr .jr_002_448b
 
-jr_002_448b:
-    ld hl, $001d
-    add hl, bc
-    ld a, [hl]
-    and $03
-    jp nz, Jump_002_44a9
+    .jr_002_448b:
+    get_actor_value $1d
+    and %00000011
+    jp nz, .Jump_002_44a9
 
-    ld hl, $000e
-    add hl, bc
-    ld a, [hl]
+    get_actor_value $e
     and a
-    jp z, Jump_002_44a9
+    jp z, .Jump_002_44a9
 
     bit 7, a
-    jp nz, Jump_002_44a7
+    jp nz, .Jump_002_44a7
 
     dec a
     ld [hl], a
-    jr jr_002_44a9
+    jr .Jump_002_44a9
 
-Jump_002_44a7:
+    .Jump_002_44a7:
     inc a
     ld [hl], a
 
-Jump_002_44a9:
-jr_002_44a9:
+    .Jump_002_44a9:
     call Call_002_4812
-    jp z, Jump_002_453c
+    jp z, .Jump_002_453c
 
+    ;play sfx
     push hl
     push af
-    ld hl, $2102
-    ld a, $04
+    ld hl, SFX_Unk15
+    ld a, 4
     call Play_SFX
     pop af
     pop hl
-    ld a, $01
-    ld hl, $001e
-    add hl, bc
-    ld [hl], a
+
+    set_actor_value $1e, 1
+
     ld de, $c2a0
     ld a, $02
     call Call_000_26c7
-    jp nz, Jump_002_453c
+    jp nz, .Jump_002_453c
 
-    ld a, $08
-    ld hl, $0000
+    set_actor_value_de 0, 8
+    set_actor_value_de 1, $b
+
+    ;val4 -= 6
+    ;to de
+    get_actor_value 4
+    sub 6
+    ld hl, 4
     add hl, de
     ld [hl], a
-    ld a, $0b
-    ld hl, $0001
+
+    ;val5
+    ;to de
+    get_actor_value 5
+    ld hl, 5
     add hl, de
     ld [hl], a
-    ld hl, $0004
-    add hl, bc
-    ld a, [hl]
-    sub $06
-    ld hl, $0004
-    add hl, de
-    ld [hl], a
-    ld hl, $0005
-    add hl, bc
-    ld a, [hl]
-    ld hl, $0005
-    add hl, de
-    ld [hl], a
-    ld a, $18
-    ld hl, $0007
-    add hl, de
-    ld [hl], a
-    ld a, $02
-    ld hl, $0006
-    add hl, de
-    ld [hl], a
+
+    set_actor_value_de 7, $18
+    set_actor_value_de 6, 2
+
     ld de, $c2a0
     ld a, $02
     call Call_000_26c7
-    jp nz, Jump_002_453c
+    jp nz, .Jump_002_453c
 
-    ld a, $28
-    ld hl, $0000
-    add hl, de
-    ld [hl], a
-    ld a, $0b
-    ld hl, $0001
-    add hl, de
-    ld [hl], a
-    ld hl, $0004
-    add hl, bc
-    ld a, [hl]
-    add $06
-    ld hl, $0004
-    add hl, de
-    ld [hl], a
-    ld hl, $0005
-    add hl, bc
-    ld a, [hl]
-    ld hl, $0005
-    add hl, de
-    ld [hl], a
-    ld a, $08
-    ld hl, $0007
-    add hl, de
-    ld [hl], a
-    ld a, $02
-    ld hl, $0006
+    set_actor_value_de 0, $28
+    set_actor_value_de 1, $b
+
+    ;val4 += 6
+    ;to de
+    get_actor_value 4
+    add 6
+    ld hl, 4
     add hl, de
     ld [hl], a
 
-Jump_002_453c:
+
+    ;val5
+    ;to de
+    get_actor_value 5
+    ld hl, 5
+    add hl, de
+    ld [hl], a
+
+    set_actor_value_de 7, $8
+    set_actor_value_de 6, 2
+
+    .Jump_002_453c:
     ld a, $01
-    call Call_000_34c1
+    call Interpret_AnimSet
     ret
 
-
+player_state_jumpprep:
     call Call_002_4a2a
     ld hl, $0005
     add hl, bc
@@ -950,22 +879,22 @@ Jump_002_453c:
     dec a
     ld [hl], a
     pop af
-    jr z, jr_002_4569
+    jr z, .jr_002_4569
 
     ld hl, $0001
     add hl, de
     ld a, [hl]
     cp $06
-    jr nz, jr_002_4569
+    jr nz, .jr_002_4569
 
     ld hl, $001c
     add hl, de
     set 2, [hl]
 
-jr_002_4569:
+    .jr_002_4569:
     ld a, $01
-    call Call_000_34c1
-    jr z, jr_002_458c
+    call Interpret_AnimSet
+    jr z, .jr_002_458c
 
     ld a, $06
     ld hl, $001e
@@ -984,10 +913,10 @@ jr_002_4569:
     add hl, bc
     res 0, [hl]
 
-jr_002_458c:
+    .jr_002_458c:
     ret
 
-
+player_state_ball:
     ld hl, $001c
     add hl, bc
     res 4, [hl]
@@ -996,17 +925,17 @@ jr_002_458c:
     inc [hl]
     ldh a, [INPUT_PRESS]
     and PADF_LEFT | PADF_RIGHT
-    jp z, Jump_002_45a5
+    jp z, .not_both
 
     xor a
     ld hl, $001d
     add hl, bc
     ld [hl], a
 
-Jump_002_45a5:
+    .not_both:
     ldh a, [INPUT_HOLD]
     bit PADB_RIGHT, a
-    jr z, jr_002_45c9
+    jr z, .not_right
 
     ld hl, $0000
     add hl, bc
@@ -1015,21 +944,21 @@ Jump_002_45a5:
     add hl, bc
     ld a, [hl]
     and $01
-    jp nz, Jump_002_4609
+    jp nz, .Jump_002_4609
 
     ld hl, $000e
     add hl, bc
     ld a, [hl]
     cp $06
-    jp z, Jump_002_4609
+    jp z, .Jump_002_4609
 
     inc a
     ld [hl], a
-    jr jr_002_4609
+    jr .Jump_002_4609
 
-jr_002_45c9:
-    bit 5, a
-    jr z, jr_002_45eb
+    .not_right:
+    bit PADB_LEFT, a
+    jr z, .not_left
 
     ld hl, $0000
     add hl, bc
@@ -1038,129 +967,132 @@ jr_002_45c9:
     add hl, bc
     ld a, [hl]
     and $01
-    jp nz, Jump_002_4609
+    jp nz, .Jump_002_4609
 
     ld hl, $000e
     add hl, bc
     ld a, [hl]
     cp $fa
-    jp z, Jump_002_4609
+    jp z, .Jump_002_4609
 
     dec a
     ld [hl], a
-    jr jr_002_4609
+    jr .Jump_002_4609
 
-jr_002_45eb:
+    .not_left:
     ld hl, $001d
     add hl, bc
     ld a, [hl]
     and $03
-    jp nz, Jump_002_4609
+    jp nz, .Jump_002_4609
 
     ld hl, $000e
     add hl, bc
     ld a, [hl]
     and a
-    jp z, Jump_002_4609
+    jp z, .Jump_002_4609
 
     bit 7, a
-    jp nz, Jump_002_4607
+    jp nz, .Jump_002_4607
 
     dec a
     ld [hl], a
-    jr jr_002_4609
+    jr .Jump_002_4609
 
-Jump_002_4607:
+    .Jump_002_4607:
     inc a
     ld [hl], a
 
-Jump_002_4609:
-jr_002_4609:
+    .Jump_002_4609:
     call Call_002_4c67
-    jr z, jr_002_465e
+    jr z, .jr_002_465e
 
     ld hl, $001c
     add hl, bc
     res 0, [hl]
     bit 4, [hl]
-    jr z, jr_002_4623
+    jr z, .jr_002_4623
 
     ld hl, $000f
     add hl, bc
     ld [hl], $00
     inc hl
     ld [hl], $ed
-    jr jr_002_465e
+    jr .jr_002_465e
 
-jr_002_4623:
+    .jr_002_4623:
     ld hl, $0016
     add hl, bc
     ld a, [hl]
     and a
-    jr z, jr_002_4642
+    jr z, .jr_002_4642
 
+    ;play sfx
     push hl
     push af
-    ld hl, $1db8
-    ld a, $01
+    ld hl, SFX_Unk5
+    ld a, 1
     call Play_SFX
     pop af
     pop hl
+
     ld hl, $000f
     add hl, bc
     ld [hl], $00
     inc hl
     ld [hl], $ed
-    jr jr_002_465e
+    jr .jr_002_465e
 
-jr_002_4642:
-    ld hl, $cb2e
+    .jr_002_4642:
+    ld hl, unk_cb2e
     bit 5, [hl]
-    jr nz, jr_002_4655
+    jr nz, .jr_002_4655
 
+    ;play sfx
     push hl
     push af
-    ld hl, $2102
-    ld a, $04
+    ld hl, SFX_Unk15
+    ld a, 4
     call Play_SFX
     pop af
     pop hl
 
-jr_002_4655:
+    .jr_002_4655:
     ld hl, $000f
     add hl, bc
     ld [hl], $ce
     inc hl
     ld [hl], $f4
 
-jr_002_465e:
+    .jr_002_465e:
     ld hl, $000f
     add hl, bc
     ld a, [hl+]
     bit 7, [hl]
-    jr z, jr_002_4672
+    jr z, .jr_002_4672
 
     ld hl, $0002
     add hl, bc
     ld [hl], $03
     inc hl
     ld [hl], $00
-    jr jr_002_467b
+    jr .jr_002_467b
 
-jr_002_4672:
+    .jr_002_4672:
     ld hl, $0002
     add hl, bc
     ld [hl], $04
     inc hl
     ld [hl], $00
 
-jr_002_467b:
+    .jr_002_467b:
     ret
 
-
+;not called????
+jr_002_467c:
     ld a, $01
-    call Call_000_34c1
-    jr z, jr_002_4694
+    call Interpret_AnimSet
+    jr z, .jr_002_4694
 
     ld hl, $001a
     add hl, bc
@@ -1173,17 +1105,17 @@ jr_002_467b:
     add hl, bc
     ld [hl], a
 
-jr_002_4694:
+    .jr_002_4694:
     ret
 
-
+player_state_dead:
     ld hl, $001f
     add hl, bc
     ld a, [hl]
     inc a
     ld [hl], a
     cp $08
-    jp nc, Jump_002_46c4
+    jp nc, .Jump_002_46c4
 
     ld hl, $0005
     add hl, bc
@@ -1194,27 +1126,26 @@ jr_002_4694:
     ld hl, $001c
     add hl, bc
     bit 2, [hl]
-    jr z, jr_002_46bd
+    jr z, .jr_002_46bd
 
     sub $10
     ld hl, $0005
     add hl, de
     ld [hl], a
-    jr jr_002_46c4
+    jr .Jump_002_46c4
 
-jr_002_46bd:
+    .jr_002_46bd:
     sub $18
     ld hl, $0005
     add hl, de
     ld [hl], a
 
-Jump_002_46c4:
-jr_002_46c4:
+    .Jump_002_46c4:
     ld hl, $001f
     add hl, bc
     ld a, [hl]
     cp $40
-    jp c, Jump_002_46e9
+    jp c, .Jump_002_46e9
 
     ld a, $0a
     ld hl, $001e
@@ -1233,10 +1164,10 @@ jr_002_46c4:
     add hl, bc
     ld [hl], a
 
-Jump_002_46e9:
+    .Jump_002_46e9:
     ret
 
-
+player_state_deadfalling:
     call Call_000_22e6
     ld hl, $0005
     add hl, bc
@@ -1245,26 +1176,26 @@ Jump_002_46e9:
     ld hl, $001c
     add hl, bc
     bit 2, [hl]
-    jr z, jr_002_4706
+    jr z, .jr_002_4706
 
     sub $10
     ld hl, $0005
     add hl, de
     ld [hl], a
-    jr jr_002_470d
+    jr .jr_002_470d
 
-jr_002_4706:
+    .jr_002_4706:
     sub $18
     ld hl, $0005
     add hl, de
     ld [hl], a
 
-jr_002_470d:
+    .jr_002_470d:
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     cp $c8
-    jp c, Jump_002_4723
+    jp c, .Jump_002_4723
 
     ld a, $09
     ld hl, $001e
@@ -1273,10 +1204,10 @@ jr_002_470d:
     ld hl, playerState
     set 3, [hl]
 
-Jump_002_4723:
+    .Jump_002_4723:
     ret
 
-
+Jump_002_4724:
     ld hl, $001f
     add hl, bc
     inc [hl]
@@ -1284,29 +1215,29 @@ Jump_002_4723:
     ld hl, $0004
     add hl, de
     ld a, [hl]
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, de
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
 
     SWAP_AND_CALL jr_001_5ff7
 
-    ld a, [$c821]
+    ld a, [unk_c821]
     cp $02
     jp c, Jump_002_475c
 
-    ld a, [$c81f]
+    ld a, [fade_speed]
     ld hl, $0007
     add hl, bc
     ld [hl], a
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
 
 Jump_002_475c:
     ld a, $01
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_4775
 
     ld a, $0d
@@ -1322,7 +1253,7 @@ Jump_002_475c:
 jr_002_4775:
     ret
 
-
+jr_002_4776:
     ld hl, $001f
     add hl, bc
     ld a, [hl]
@@ -1338,7 +1269,7 @@ jr_002_4775:
 
 jr_002_4787:
     ld a, $10
-    call Call_000_0903
+    call Play_Mus
     jr jr_002_47a0
 
 jr_002_478e:
@@ -1358,79 +1289,62 @@ jr_002_47a0:
 
 
 Call_002_47a1:
-    ld hl, $001f
-    add hl, bc
-    ld a, [hl]
+    get_actor_value $1f
     and a
-    jr nz, jr_002_4806
+    jr nz, .jr_002_4806
 
     ld de, $c2a0
     ld a, $02
     call Call_000_26c7
-    jp nz, Jump_002_4805
+    jp nz, .Jump_002_4805
 
-    ld a, $0b
-    ld hl, $0001
+    set_actor_value_de 1, $b
+
+    get_actor_value 5
+    ;val5
+    ;to de
+    ld hl, 5
     add hl, de
     ld [hl], a
-    ld hl, $0005
-    add hl, bc
-    ld a, [hl]
-    ld hl, $0005
-    add hl, de
-    ld [hl], a
-    ld a, $02
-    ld hl, $0006
-    add hl, de
-    ld [hl], a
-    ld hl, $0004
-    add hl, bc
-    ld a, [hl]
-    ld hl, $0000
+
+    set_actor_value_de 6, 2
+
+    get_actor_value 4
+
+    ld hl, 0
     add hl, bc
     bit 5, [hl]
-    jr nz, jr_002_47f0
+    jr nz, .jr_002_47f0
 
-    sub $06
-    ld hl, $0004
-    add hl, de
-    ld [hl], a
-    ld a, $18
-    ld hl, $0007
-    add hl, de
-    ld [hl], a
-    ld a, $08
-    ld hl, $0000
-    add hl, de
-    ld [hl], a
-    jr jr_002_4805
-
-jr_002_47f0:
-    add $06
-    ld hl, $0004
-    add hl, de
-    ld [hl], a
-    ld a, $28
-    ld hl, $0000
-    add hl, de
-    ld [hl], a
-    ld a, $08
-    ld hl, $0007
+    sub 6
+    ld hl, 4
     add hl, de
     ld [hl], a
 
-Jump_002_4805:
-jr_002_4805:
+    set_actor_value_de 7, $18
+    set_actor_value_de 0, 8
+    jr .Jump_002_4805
+
+    .jr_002_47f0:
+    add 6
+    ld hl, 4
+    add hl, de
+    ld [hl], a
+
+    set_actor_value_de 0, $28
+    set_actor_value_de 7, 8
+
+    .Jump_002_4805:
     xor a
 
-jr_002_4806:
+    .jr_002_4806:
     inc a
     cp $14
-    jr nz, jr_002_480c
+    jr nz, .jr_002_480c
 
     xor a
 
-jr_002_480c:
+    .jr_002_480c:
     ld hl, $001f
     add hl, bc
     ld [hl], a
@@ -1471,7 +1385,7 @@ jr_002_4829:
     cp $02
     jr z, jr_002_4850
 
-    ld a, [$c827]
+    ld a, [unk_c827]
     ld d, a
     ld hl, $0005
     add hl, bc
@@ -1517,7 +1431,7 @@ Call_002_4870:
     add hl, bc
     ld a, [hl]
     cp $a0
-    jp nc, Jump_002_494b
+    jp nc, .jr_002_494b
 
     ld hl, $001c
     add hl, bc
@@ -1526,75 +1440,75 @@ Call_002_4870:
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_5028
-    jp nz, Jump_002_4919
+    jp nz, .Jump_002_4919
 
     ld hl, $0004
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
-    jr nz, jr_002_4906
+    jr nz, .jr_002_4906
 
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     cp $20
-    jp c, Jump_002_4904
+    jp c, .Jump_002_4904
 
     ld hl, $0004
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
-    jr nz, jr_002_4906
+    jr nz, .jr_002_4906
 
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     cp $28
-    jp c, Jump_002_4904
+    jp c, .Jump_002_4904
 
     ld hl, $0004
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $18
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
-    jr nz, jr_002_4906
+    jr nz, .jr_002_4906
 
-Jump_002_4904:
-    jr jr_002_494b
+    .Jump_002_4904:
+    jr .jr_002_494b
 
-jr_002_4906:
-    ld a, [$c825]
+    .jr_002_4906:
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -1604,14 +1518,14 @@ jr_002_4906:
     ld hl, $000e
     add hl, bc
     ld [hl], $00
-    jr jr_002_494b
+    jr .jr_002_494b
 
-Jump_002_4919:
+    .Jump_002_4919:
     ld hl, $0001
     add hl, de
     ld a, [hl]
     cp $12
-    jp c, Jump_002_4939
+    jp c, .Jump_002_4939
 
     ld hl, $001a
     add hl, de
@@ -1626,9 +1540,9 @@ Jump_002_4919:
     ld hl, $0004
     add hl, bc
     ld [hl], a
-    jr jr_002_4945
+    jr .jr_002_4945
 
-Jump_002_4939:
+    .Jump_002_4939:
     ld hl, $0004
     add hl, de
     ld a, [hl]
@@ -1637,13 +1551,12 @@ Jump_002_4939:
     add hl, bc
     ld [hl], a
 
-jr_002_4945:
+    .jr_002_4945:
     ld hl, $000e
     add hl, bc
     ld [hl], $00
 
-Jump_002_494b:
-jr_002_494b:
+    .jr_002_494b:
     ret
 
 
@@ -1652,7 +1565,7 @@ Call_002_494c:
     add hl, bc
     ld a, [hl]
     cp $10
-    jp c, Jump_002_4a29
+    jp c, .jr_002_4a29
 
     ld hl, $001c
     add hl, bc
@@ -1661,75 +1574,75 @@ Call_002_494c:
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_5028
-    jp nz, Jump_002_49f7
+    jp nz, .Jump_002_49f7
 
     ld hl, $0004
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
-    jr nz, jr_002_49e2
+    jr nz, .jr_002_49e2
 
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     cp $20
-    jp c, Jump_002_49e0
+    jp c, .Jump_002_49e0
 
     ld hl, $0004
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
-    jr nz, jr_002_49e2
+    jr nz, .jr_002_49e2
 
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     cp $28
-    jp c, Jump_002_49e0
+    jp c, .Jump_002_49e0
 
     ld hl, $0004
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $18
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
-    jr nz, jr_002_49e2
+    jr nz, .jr_002_49e2
 
-Jump_002_49e0:
-    jr jr_002_4a29
+    .Jump_002_49e0:
+    jr .jr_002_4a29
 
-jr_002_49e2:
-    ld a, [$c825]
+    .jr_002_49e2:
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -1740,14 +1653,14 @@ jr_002_49e2:
     ld hl, $000e
     add hl, bc
     ld [hl], $00
-    jr jr_002_4a29
+    jr .jr_002_4a29
 
-Jump_002_49f7:
+    .Jump_002_49f7:
     ld hl, $0001
     add hl, de
     ld a, [hl]
     cp $12
-    jp c, Jump_002_4a17
+    jp c, .Jump_002_4a17
 
     ld hl, $001a
     add hl, de
@@ -1762,9 +1675,9 @@ Jump_002_49f7:
     ld hl, $0004
     add hl, bc
     ld [hl], a
-    jr jr_002_4a23
+    jr .jr_002_4a23
 
-Jump_002_4a17:
+    .Jump_002_4a17:
     ld hl, $0004
     add hl, de
     ld a, [hl]
@@ -1773,13 +1686,12 @@ Jump_002_4a17:
     add hl, bc
     ld [hl], a
 
-jr_002_4a23:
+    .jr_002_4a23:
     ld hl, $000e
     add hl, bc
     ld [hl], $00
 
-Jump_002_4a29:
-jr_002_4a29:
+    .jr_002_4a29:
     ret
 
 
@@ -1799,11 +1711,11 @@ Call_002_4a2a:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     ld hl, $0004
     add hl, bc
@@ -1815,11 +1727,11 @@ Call_002_4a2a:
     add hl, bc
     ld a, [hl]
     add $06
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4ac2
@@ -1832,11 +1744,11 @@ Jump_002_4a77:
     jp c, Jump_002_4abf
 
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4ac2
@@ -1873,7 +1785,7 @@ Jump_002_4abf:
     jr jr_002_4b18
 
 jr_002_4ac2:
-    ld a, [$c827]
+    ld a, [unk_c827]
     ld d, a
     ld hl, $0005
     add hl, bc
@@ -1953,12 +1865,12 @@ Call_002_4b1f:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
 
 Call_002_4b4a:
@@ -1972,12 +1884,12 @@ Call_002_4b4a:
     add hl, bc
     ld a, [hl]
     add $06
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $18
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4b9e
@@ -1993,12 +1905,12 @@ Jump_002_4b70:
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $18
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4b9e
@@ -2039,12 +1951,12 @@ Call_002_4bad:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     ld hl, $0004
     add hl, bc
@@ -2056,12 +1968,12 @@ Call_002_4bad:
     add hl, bc
     ld a, [hl]
     add $05
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $18
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4c5e
@@ -2070,12 +1982,12 @@ Call_002_4bad:
     add hl, bc
     ld a, [hl]
     add $05
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4c5e
@@ -2091,12 +2003,12 @@ Jump_002_4c14:
     add hl, bc
     ld a, [hl]
     sub $06
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $18
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4c5e
@@ -2105,12 +2017,12 @@ Jump_002_4c14:
     add hl, bc
     ld a, [hl]
     sub $06
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4c5e
@@ -2237,12 +2149,12 @@ Call_002_4cd5:
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_50a2
     jr nz, jr_002_4d5e
@@ -2257,12 +2169,12 @@ Call_002_4cd5:
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4d4f
@@ -2278,12 +2190,12 @@ Jump_002_4d26:
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4d4f
@@ -2293,7 +2205,7 @@ Jump_002_4d4c:
     jr jr_002_4d8c
 
 jr_002_4d4f:
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -2355,12 +2267,12 @@ Call_002_4d8d:
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_50a2
     jr nz, jr_002_4e18
@@ -2375,12 +2287,12 @@ Call_002_4d8d:
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4e07
@@ -2396,12 +2308,12 @@ Jump_002_4dde:
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4e07
@@ -2411,7 +2323,7 @@ Jump_002_4e04:
     jr jr_002_4e46
 
 jr_002_4e07:
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -2476,11 +2388,11 @@ Call_002_4e47:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     ld hl, $001c
     add hl, bc
@@ -2526,11 +2438,11 @@ jr_002_4ea2:
     add hl, bc
     ld a, [hl]
     add $06
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4ee9
@@ -2543,11 +2455,11 @@ Jump_002_4ec6:
     jp c, Jump_002_4ee5
 
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4ee9
@@ -2581,7 +2493,7 @@ jr_002_4ee9:
     pop hl
 
 jr_002_4f0e:
-    ld a, [$c827]
+    ld a, [unk_c827]
     ld d, a
     ld hl, $0005
     add hl, bc
@@ -2674,12 +2586,12 @@ Call_002_4f7f:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     ld hl, $0004
     add hl, bc
@@ -2688,12 +2600,12 @@ Call_002_4f7f:
     jp nc, Jump_002_4fcb
 
     add $06
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4ff4
@@ -2706,12 +2618,12 @@ Jump_002_4fcb:
     jp c, Jump_002_4ff1
 
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_4ff4
@@ -2724,7 +2636,7 @@ Jump_002_4ff1:
     jr jr_002_5021
 
 jr_002_4ff4:
-    ld a, [$c827]
+    ld a, [unk_c827]
     ld d, a
     ld hl, $0005
     add hl, bc
@@ -2763,26 +2675,25 @@ jr_002_5021:
 
 
 Call_002_5028:
-    ld a, [$c981]
+    ld a, [unk_c981]
     and a
     jr z, jr_002_504f
 
-    ld de, $c200
-    ld [$c81f], a
+    ld de, actors+(8*ACTOR_sizeof)
+    ld [fade_speed], a
 
 jr_002_5034:
     ld hl, $0001
     add hl, de
     ld a, [hl]
     and a
-    jr z, jr_002_5041
+    jr z, Call_002_5041
 
     call Call_002_5064
     jr nz, jr_002_5061
 
 Call_002_5041:
-jr_002_5041:
-    ld hl, $c81f
+    ld hl, fade_speed
     dec [hl]
     jr z, jr_002_504f
 
@@ -2793,12 +2704,12 @@ jr_002_5041:
     jr jr_002_5034
 
 jr_002_504f:
-    ld hl, $c983
+    ld hl, unk_c983
     bit 0, [hl]
     jr z, jr_002_505e
 
     ld de, $c140
-    call $3394
+    call Jump_000_3394
     jr nz, jr_002_5061
 
 jr_002_505e:
@@ -2869,12 +2780,12 @@ jr_002_50a1:
 
 
 Call_002_50a2:
-    ld a, [$c981]
+    ld a, [unk_c981]
     and a
     jr z, jr_002_50c9
 
-    ld de, $c200
-    ld [$c81f], a
+    ld de, actors+(8*ACTOR_sizeof)
+    ld [fade_speed], a
 
 jr_002_50ae:
     ld hl, $0001
@@ -2887,7 +2798,7 @@ jr_002_50ae:
     jr nz, jr_002_511d
 
 jr_002_50bb:
-    ld hl, $c81f
+    ld hl, fade_speed
     dec [hl]
     jr z, jr_002_50c9
 
@@ -2898,7 +2809,7 @@ jr_002_50bb:
     jr jr_002_50ae
 
 jr_002_50c9:
-    ld hl, $c983
+    ld hl, unk_c983
     bit 0, [hl]
     jr z, jr_002_511a
 
@@ -2922,7 +2833,7 @@ jr_002_50db:
     ld hl, $0002
     add hl, de
     ld [hl], a
-    call $3394
+    call Jump_000_3394
     jr z, jr_002_5108
 
     push hl
@@ -2947,7 +2858,7 @@ jr_002_5108:
 
 jr_002_5112:
     ld de, $c140
-    call $3394
+    call Jump_000_3394
     jr nz, jr_002_511d
 
 jr_002_511a:
@@ -3117,7 +3028,7 @@ Call_002_51b5:
     add hl, bc
     bit 2, [hl]
     pop hl
-    jp z, Jump_002_51dd
+    jp z, .Jump_002_51dd
 
     push hl
     ld hl, $0019
@@ -3127,18 +3038,18 @@ Call_002_51b5:
     and a
     jr nz, SwitchOnTileContact
 
-Jump_002_51dd:
+    .Jump_002_51dd:
     res 1, [hl]
 
-    SwitchOnTileContact:
+SwitchOnTileContact:
     pop hl
     pop af
     push af
     push hl
 
-; basically a switch case
-; the names speak for themselves
-
+    ; basically a switch case
+    ; the names speak for themselves
+    ;is there a reason this isnt a jumptable LMAO
     cp TILE_BLACKHOLE
     jp z, BlackHole
 
@@ -3243,73 +3154,70 @@ Jump_002_51dd:
 
 BlackHole:
     push hl
-    ld hl, $0000
-    add hl, bc
-    ld a, [hl]
+    get_actor_value 0
     bit 1, a
     pop hl
     jp nz, Jump_002_5b86
 
     push hl
-    ld hl, $0019
-    add hl, bc
-    ld a, [hl]
+    get_actor_value $19
     and a
     pop hl
     jp nz, Jump_002_5b86
 
     call Call_000_0a65
+
     push hl
     push af
-    ld hl, $1e6d
-    ld a, $01
+    ld hl, SFX_UnkB
+    ld a, 1
     call Play_SFX
     pop af
     pop hl
+
     call Call_000_2db9
+
     ld a, h
-    add $08
-    ld [$c821], a
+    add 8
+    ld [unk_c821], a
     ld a, l
     add $10
-    ld hl, $001c
+
+    ld hl, $1c
     add hl, bc
     bit 2, [hl]
-    jp nz, Jump_002_52c8
-
-    add $04
-
-Jump_002_52c8:
-    ld [$c823], a
+    jp nz, .Jump_002_52c8
+    add 4
+    .Jump_002_52c8:
+    ld [unk_c823], a
     ld de, $c2e0
-    ld a, $0a
-    ld hl, $0001
+
+    set_actor_value_de 1, $a
+    set_actor_value_de 0, 8
+
+    ;val4 = [unk_c821]
+    ld a, [unk_c821]
+    ld hl, 4
     add hl, de
     ld [hl], a
-    ld a, $08
-    ld hl, $0000
-    add hl, de
-    ld [hl], a
-    ld a, [$c821]
-    ld hl, $0004
-    add hl, de
-    ld [hl], a
-    ld a, [$c823]
-    ld hl, $0005
+
+    ;val5 = [unk_c823]
+    ld a, [unk_c823]
+    ld hl, 5
     add hl, de
     ld [hl], a
 
     SWAP_AND_CALL jr_001_5ff7
 
-    ld a, [$c81f]
-    ld hl, $0014
+    ;val14 = [fade_speed]
+    ld a, [fade_speed]
+    ld hl, $14
     add hl, bc
     ld [hl], a
+
     call Call_002_5f93
-    ld a, $03
-    ld hl, $0013
-    add hl, bc
-    ld [hl], a
+
+    set_actor_value $13, 3
     jp Jump_002_5b86
 
 
@@ -3388,16 +3296,16 @@ LastHitBreakable:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     jp Jump_002_5b8a
 
 
@@ -3416,16 +3324,16 @@ jr_002_5393:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     jp Jump_002_5b86
 
 
@@ -3458,16 +3366,16 @@ FirstHitBreakable:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     jp Jump_002_5b8a
 
 
@@ -3492,19 +3400,19 @@ jr_002_5406:
     ld a, $66
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     ld a, $67
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld a, $86
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     ld a, $87
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     jp Jump_002_5b86
 
 
@@ -3539,7 +3447,7 @@ InvisibleGlass:
     ld d, h
     ld e, l
     xor a
-    ld hl, $0736
+    ld hl, tile_anim_data.glass_hit
     call Call_000_0593
     push hl
     push af
@@ -3567,16 +3475,16 @@ InvincibilityPickup:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $0019
     add hl, bc
     ld a, [hl]
@@ -3584,7 +3492,7 @@ InvincibilityPickup:
     jp nz, Jump_002_54c6
 
     ld a, $11
-    call Call_000_0903
+    call Play_Mus
 
 Jump_002_54c6:
     ld hl, $0019
@@ -3612,16 +3520,16 @@ UpBouncePickup:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $0016
     add hl, bc
     ld [hl], $3c
@@ -3639,16 +3547,16 @@ DiamondPickup_SetFlag0:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelDiamondsBitFlag
     set 0, [hl]
     ld hl, diamonds
@@ -3683,16 +3591,16 @@ DiamondPickup_SetFlag1:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelDiamondsBitFlag
     set 1, [hl]
     ld hl, diamonds
@@ -3727,16 +3635,16 @@ DiamondPickup_SetFlag2:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelDiamondsBitFlag
     set 2, [hl]
     ld hl, diamonds
@@ -3771,16 +3679,16 @@ DiamondPickup_SetFlag3:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelDiamondsBitFlag
     set 3, [hl]
     ld hl, diamonds
@@ -3815,16 +3723,16 @@ DiamondPickup_SetFlag4:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelDiamondsBitFlag
     set 4, [hl]
     ld hl, diamonds
@@ -3865,18 +3773,18 @@ GoalCard:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     push bc
-    ld hl, $c874
+    ld hl, unk_c874
     ld b, $00
 
 jr_002_56df:
@@ -3898,16 +3806,16 @@ jr_002_56ea:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     pop bc
     pop hl
 
@@ -3934,18 +3842,18 @@ GoalCardDupe:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     push bc
-    ld hl, $c874
+    ld hl, unk_c874
     ld b, $00
 
 jr_002_5748:
@@ -3967,16 +3875,16 @@ jr_002_5753:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     pop bc
     pop hl
 
@@ -4003,18 +3911,18 @@ GoalWall:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     push bc
-    ld hl, $c874
+    ld hl, unk_c874
     ld b, $00
 
 jr_002_57b1:
@@ -4036,16 +3944,16 @@ jr_002_57bc:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     pop bc
     pop hl
 
@@ -4072,23 +3980,27 @@ BounceBall:
     call Play_SFX
     pop af
     pop hl
+
     push hl
     call Call_000_2ddb
     ld d, h
     ld e, l
     xor a
-    ld hl, $06b6
+
+    ;boing
+    ld hl, tile_anim_data.bumper
     call Call_000_0593
+
     pop hl
     call Call_000_2db9
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
-    ld a, [$c827]
+    ld a, [unk_c827]
     ld e, a
     push de
     ld a, h
     add $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld a, l
     add $10
     ld hl, $001c
@@ -4099,19 +4011,19 @@ BounceBall:
     add $04
 
 Jump_002_582a:
-    ld [$c823], a
+    ld [unk_c823], a
 
     SWAP_AND_CALL jr_001_5ff7
 
-    ld a, [$c81f]
+    ld a, [fade_speed]
     jr jr_002_5848
 
-    ld a, [$c81f]
+    ld a, [fade_speed]
     dec a
     and $1f
     jr jr_002_5848
 
-    ld a, [$c81f]
+    ld a, [fade_speed]
     inc a
     and $1f
 
@@ -4135,9 +4047,9 @@ jr_002_5848:
     ld [hl], a
     pop de
     ld a, e
-    ld [$c827], a
+    ld [unk_c827], a
     ld a, d
-    ld [$c825], a
+    ld [unk_c825], a
     jp Jump_002_5b86
 
 
@@ -4153,7 +4065,7 @@ ConveyorRight:
     ld hl, $0017
     add hl, bc
     set 0, [hl]
-    ld hl, $c81d
+    ld hl, unk_c81d
     bit 0, [hl]
     jp nz, Jump_002_5b86
 
@@ -4179,7 +4091,7 @@ ConveyorLeft:
     ld hl, $0017
     add hl, bc
     set 1, [hl]
-    ld hl, $c81d
+    ld hl, unk_c81d
     bit 0, [hl]
     jp nz, Jump_002_5b86
 
@@ -4200,16 +4112,16 @@ LifePickup_SetFlag0:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelLivesBitFlag
     set 0, [hl]
     push hl
@@ -4235,16 +4147,16 @@ LifePickup_SetFlag1:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelLivesBitFlag
     set 1, [hl]
     push hl
@@ -4270,16 +4182,16 @@ LifePickup_SetFlag2:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelLivesBitFlag
     set 2, [hl]
     push hl
@@ -4305,16 +4217,16 @@ LifePickup_SetFlag3:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelLivesBitFlag
     set 3, [hl]
     push hl
@@ -4340,16 +4252,16 @@ LifePickup_SetFlag4:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelLivesBitFlag
     set 4, [hl]
     push hl
@@ -4375,16 +4287,16 @@ LifePickup_SetFlag5:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelLivesBitFlag
     set 5, [hl]
     push hl
@@ -4410,16 +4322,16 @@ LifePickup_SetFlag6:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelLivesBitFlag
     set 6, [hl]
     push hl
@@ -4445,16 +4357,16 @@ LifePickup_SetFlag7:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, levelLivesBitFlag
     set 7, [hl]
     push hl
@@ -4481,7 +4393,7 @@ BossBlockTrigger:
     set 2, [hl]
     call Call_000_0a65
     push bc
-    ld hl, $c874
+    ld hl, unk_c874
     ld b, $00
 
 jr_002_5ace:
@@ -4500,19 +4412,19 @@ jr_002_5ad5:
     ld a, $a8
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     ld a, $a9
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld a, $c8
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     ld a, $c9
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     pop bc
     pop hl
 
@@ -4521,7 +4433,7 @@ jr_002_5afd:
     jr nz, jr_002_5ace
 
     pop bc
-    ld hl, $c874
+    ld hl, unk_c874
     ld d, $00
 
 jr_002_5b06:
@@ -4643,10 +4555,10 @@ Tile_DefaultCaseHandler:
     ld sp, hl
     db $f4
     ld a, [$fbf3]
-    ld a, [c]
+    ldh a, [c]
     db $fd
     ldh a, [rP1]
-    ld a, [c]
+    ldh a, [c]
     inc bc
     di
     dec b
@@ -4696,7 +4608,7 @@ Call_002_5bd7:
 
     call Call_000_2ddb
     ld de, $3e34
-    call Call_000_244a
+    call Draw_Tiles_At
     push hl
     push af
     ld hl, $2171
@@ -4730,7 +4642,7 @@ Call_002_5bd7:
     adc $00
     ld d, a
     push de
-    ld hl, $c874
+    ld hl, unk_c874
 
 jr_002_5c34:
     ld a, [hl+]
@@ -4740,10 +4652,10 @@ jr_002_5c34:
     dec hl
     call Call_000_2ddb
     pop de
-    call Call_000_244a
+    call Draw_Tiles_At
     ld a, $04
     ld de, rBGP
-    call Call_000_240e
+    call AddTileToQueue
     jr jr_002_5c65
 
 jr_002_5c4b:
@@ -4751,7 +4663,7 @@ jr_002_5c4b:
     ld [$c11f], a
     ld a, $04
     ld de, rBGP
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, playerState
     set 4, [hl]
     ld a, $02
@@ -4777,12 +4689,12 @@ Call_002_5c66:
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_5028
     jr nz, jr_002_5cf7
@@ -4791,12 +4703,12 @@ Call_002_5c66:
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_5ce7
@@ -4805,12 +4717,12 @@ Call_002_5c66:
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_5ce7
@@ -4819,12 +4731,12 @@ Call_002_5c66:
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $18
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_5ce7
@@ -4832,7 +4744,7 @@ Call_002_5c66:
     jr jr_002_5d4f
 
 jr_002_5ce7:
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -4921,12 +4833,12 @@ Call_002_5d50:
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_5028
     jp nz, Jump_002_5ec8
@@ -4935,12 +4847,12 @@ Call_002_5d50:
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_5dd3
@@ -4949,12 +4861,12 @@ Call_002_5d50:
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_5dd3
@@ -4963,12 +4875,12 @@ Call_002_5d50:
     add hl, bc
     ld a, [hl]
     sub $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $18
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_002_51b5
     call Call_002_518c
     jr nz, jr_002_5dd3
@@ -5057,7 +4969,7 @@ jr_002_5e48:
     ld hl, $0017
     add hl, bc
     bit 2, [hl]
-    jr nz, jr_002_5eb6
+    jr nz, Jump_002_5eb6
 
     set 2, [hl]
     ld de, $c140
@@ -5076,7 +4988,7 @@ jr_002_5e63:
     add hl, de
     ld a, [hl]
     cp $1f
-    jr z, jr_002_5eb6
+    jr z, Jump_002_5eb6
 
     inc a
     ld [hl], a
@@ -5092,10 +5004,10 @@ Jump_002_5e7a:
     ld hl, $0017
     add hl, bc
     bit 2, [hl]
-    jr nz, jr_002_5eb6
+    jr nz, Jump_002_5eb6
 
     set 2, [hl]
-    ld de, $c200
+    ld de, actors+(8*ACTOR_sizeof)
     ld hl, $001e
     add hl, de
     ld a, [hl]
@@ -5125,13 +5037,12 @@ jr_002_5ea1:
     add hl, de
     ld a, [hl]
     cp $1f
-    jr z, jr_002_5eb6
+    jr z, Jump_002_5eb6
 
     inc [hl]
 
 Jump_002_5eb6:
-jr_002_5eb6:
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -5140,10 +5051,9 @@ jr_002_5eb6:
     add $10
     ld [hl], a
     call Call_002_5fb0
-    jr jr_002_5f20
+    jr Jump_002_5f20
 
 Jump_002_5ec8:
-jr_002_5ec8:
     ld hl, $0001
     add hl, de
     ld a, [hl]
@@ -5164,10 +5074,10 @@ jr_002_5ec8:
     add hl, de
     ld [hl], a
     call Call_002_5041
-    jr nz, jr_002_5ec8
+    jr nz, Jump_002_5ec8
 
     call Call_002_5fb0
-    jr jr_002_5f20
+    jr Jump_002_5f20
 
 jr_002_5ef1:
     ld hl, $0001
@@ -5204,17 +5114,16 @@ jr_002_5f1d:
     call Call_002_5fb0
 
 Jump_002_5f20:
-jr_002_5f20:
     ret
 
-
+Jump_002_5f21:
     ld hl, $0000
     add hl, bc
     ld a, [hl]
     xor $04
     ld [hl], a
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld a, $10
     ld hl, $0002
@@ -5232,59 +5141,57 @@ jr_002_5f20:
 
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
 
 jr_002_5f4c:
     ret
 
-
+jr_002_5f4d:
     ld a, [$c13e]
     cp $02
-    jr nz, jr_002_5f8d
+    jr nz, .jr_002_5f8d
 
-    ld de, $c120
-    ld hl, $0000
-    add hl, de
-    ld a, [hl]
-    and $2c
-    ld hl, $0000
+    ld de, actors + (ACTOR_sizeof * 1)
+
+    ;val0 &= %00101100
+    get_actor_value_de 0
+    and %00101100
+    ld hl, 0
     add hl, bc
     ld [hl], a
-    ld hl, $0005
-    add hl, de
-    ld a, [hl]
+
+    ;val5 -= $18
+    get_actor_value_de 5
     sub $18
-    ld hl, $0005
+    ld hl, 5
     add hl, bc
     ld [hl], a
-    ld hl, $0004
-    add hl, de
-    ld a, [hl]
-    ld hl, $0000
+
+    ;val4 += 6 if val0.5 else -6
+    get_actor_value_de 4
+    ld hl, 0
     add hl, de
     bit 5, [hl]
-    jr z, jr_002_5f80
-
-    add $06
-    jr jr_002_5f82
-
-jr_002_5f80:
-    sub $06
-
-jr_002_5f82:
-    ld hl, $0004
+    jr z, .is_zero
+    add 6
+    jr .val4
+    .is_zero:
+    sub 6
+    .val4:
+    ld hl, 4
     add hl, bc
     ld [hl], a
-    xor a
-    call Call_000_34c1
-    jr jr_002_5f92
 
-jr_002_5f8d:
+    xor a
+    call Interpret_AnimSet
+    jr .jr_002_5f92
+
+    .jr_002_5f8d:
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
 
-jr_002_5f92:
+    .jr_002_5f92:
     ret
 
 
@@ -5344,9 +5251,9 @@ Call_002_5fce:
     push bc
     call Call_000_2db9
     ld a, h
-    ld [$c81f], a
+    ld [fade_speed], a
     ld a, l
-    ld [$c821], a
+    ld [unk_c821], a
     ld de, $3e66
     ld hl, $001c
     add hl, bc
@@ -5400,11 +5307,11 @@ jr_002_6019:
     ld hl, $0001
     add hl, de
     ld [hl], a
-    ld a, [$c81f]
+    ld a, [fade_speed]
     ld hl, $0004
     add hl, de
     ld [hl], a
-    ld a, [$c821]
+    ld a, [unk_c821]
     add $08
     ld hl, $0005
     add hl, de
@@ -5450,11 +5357,11 @@ jr_002_6019:
     ld hl, $0001
     add hl, de
     ld [hl], a
-    ld a, [$c81f]
+    ld a, [fade_speed]
     ld hl, $0004
     add hl, de
     ld [hl], a
-    ld a, [$c821]
+    ld a, [unk_c821]
     ld hl, $0005
     add hl, de
     ld [hl], a
@@ -5499,12 +5406,12 @@ jr_002_6019:
     ld hl, $0001
     add hl, de
     ld [hl], a
-    ld a, [$c81f]
+    ld a, [fade_speed]
     add $08
     ld hl, $0004
     add hl, de
     ld [hl], a
-    ld a, [$c821]
+    ld a, [unk_c821]
     ld hl, $0005
     add hl, de
     ld [hl], a
@@ -5549,12 +5456,12 @@ jr_002_6019:
     ld hl, $0001
     add hl, de
     ld [hl], a
-    ld a, [$c81f]
+    ld a, [fade_speed]
     add $08
     ld hl, $0004
     add hl, de
     ld [hl], a
-    ld a, [$c821]
+    ld a, [unk_c821]
     add $08
     ld hl, $0005
     add hl, de
@@ -5591,7 +5498,7 @@ jr_002_6019:
     pop hl
     ret
 
-
+jr_002_6161:
     ld hl, $001f
     add hl, bc
     ld a, [hl]
@@ -5662,34 +5569,32 @@ jr_002_61b1:
     inc [hl]
 
 jr_002_61b6:
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
     jr jr_002_61c5
 
 jr_002_61c0:
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
 
 jr_002_61c5:
     ret
 
-
+jr_002_61c6:
     call Call_002_7ef7
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $61dd
+    ld de, b2_jptable3_common
     push de
     rst $00
-    add sp, $61
-    rst $30
-    ld h, c
-    and c
-    ld h, d
-    jr z, jr_002_623f
-
-    ld a, [hl-]
-    ld h, h
+b2_jptable3:
+    dw b2_jptable3_1
+    dw b2_jptable3_2
+    dw b2_jptable3_3
+    dw b2_jptable3_4
+    dw b2_jptable3_5
+b2_jptable3_common:
     ld hl, $0002
     add hl, bc
     ld a, [hl]
@@ -5698,7 +5603,7 @@ jr_002_61c5:
     ld [hl], a
     ret
 
-
+b2_jptable3_1:
     ld hl, playerState
     bit 4, [hl]
     jr z, jr_002_61f6
@@ -5711,13 +5616,13 @@ jr_002_61c5:
 jr_002_61f6:
     ret
 
-
+b2_jptable3_2:
     xor a
     ld hl, $000a
     add hl, bc
     ld [hl], a
     ld a, $0b
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_627d
 
     call Call_000_27e7
@@ -5738,7 +5643,7 @@ jr_002_61f6:
     ld hl, $001f
     add hl, bc
     ld [hl], a
-    ld hl, $c874
+    ld hl, unk_c874
     ld d, $00
 
 jr_002_622a:
@@ -5755,7 +5660,7 @@ jr_002_6233:
     jr nz, jr_002_622a
 
     push bc
-    ld hl, $c874
+    ld hl, unk_c874
     ld b, $00
 
 jr_002_623c:
@@ -5776,19 +5681,19 @@ jr_002_6243:
     ld a, $a8
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     ld a, $a9
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld a, $c8
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     ld a, $c9
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     pop bc
     pop hl
 
@@ -5799,11 +5704,12 @@ jr_002_626b:
     pop bc
     push hl
     push af
-    ld hl, $2132
+    ld hl, SFX_Unk17
     ld a, $04
     call Play_SFX
     pop af
     pop hl
+
     jr jr_002_62a0
 
 jr_002_627d:
@@ -5825,7 +5731,7 @@ jr_002_627d:
 
     push hl
     push af
-    ld hl, $2120
+    ld hl, SFX_Unk16
     ld a, $04
     call Play_SFX
     pop af
@@ -5834,10 +5740,10 @@ jr_002_627d:
 jr_002_62a0:
     ret
 
-
+b2_jptable3_3:
     call Call_002_7f50
     ld a, $0b
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_62b3
 
     ld hl, $0000
@@ -5885,7 +5791,7 @@ jr_002_62df:
     add hl, bc
     ld [hl], a
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld hl, $0019
     add hl, bc
@@ -6021,12 +5927,12 @@ jr_002_63b7:
     dec [hl]
     call Call_002_494c
     pop bc
-    jr jr_002_6421
+    jr Jump_002_6421
 
 jr_002_63c6:
     ld de, $c120
-    call $3394
-    jr z, jr_002_6421
+    call Jump_000_3394
+    jr z, Jump_002_6421
 
     ld hl, $0007
     add hl, bc
@@ -6077,8 +5983,8 @@ jr_002_640c:
 
 jr_002_640f:
     ld de, $c120
-    call $3394
-    jr z, jr_002_6421
+    call Jump_000_3394
+    jr z, Jump_002_6421
 
     ld hl, $0019
     add hl, bc
@@ -6088,16 +5994,15 @@ jr_002_640f:
     ld [hl], a
 
 Jump_002_6421:
-jr_002_6421:
     ld hl, $001c
     add hl, bc
     res 2, [hl]
     ret
 
-
+b2_jptable3_4:
     call Call_002_7f50
     ld a, $0b
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_6439
 
     ld a, $04
@@ -6108,7 +6013,7 @@ jr_002_6421:
 jr_002_6439:
     ret
 
-
+b2_jptable3_5:
     ld hl, $0000
     add hl, bc
     ld a, [hl]
@@ -6134,12 +6039,12 @@ jr_002_6439:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
-    ld [$c81f], a
+    ld [fade_speed], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c820], a
+    ld [unk_c820], a
     push bc
     ld a, $0c
     ld hl, $0000
@@ -6165,7 +6070,7 @@ jr_002_6492:
     add a
     add a
     ld h, a
-    ld a, [$c81f]
+    ld a, [fade_speed]
     add h
     ld hl, $0004
     add hl, de
@@ -6186,7 +6091,7 @@ jr_002_64af:
     add a
     add a
     ld h, a
-    ld a, [$c820]
+    ld a, [unk_c820]
     add h
     ld hl, $0005
     add hl, de
@@ -6207,26 +6112,25 @@ jr_002_64af:
     add hl, bc
     ld a, [hl]
     and a
-    jr nz, jr_002_64dd
+    jr nz, Jump_002_64dd
 
     ld hl, playerState
     set 6, [hl]
 
 Jump_002_64dd:
-jr_002_64dd:
     ret
 
-
+Jump_002_64de:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $64ec
+    ld de, b2_jptable4_common
     push de
     rst $00
-    rst $30
-    ld h, h
-    dec b
-    ld h, l
+b2_jptable4:
+    dw b2_jptable4_1
+    dw b2_jptable4_5
+b2_jptable4_common:
     ld hl, $0002
     add hl, bc
     ld a, [hl]
@@ -6235,7 +6139,7 @@ jr_002_64dd:
     ld [hl], a
     ret
 
-
+b2_jptable4_1:
     ld a, [$c15d]
     and a
     jr z, jr_002_6504
@@ -6248,7 +6152,7 @@ jr_002_64dd:
 jr_002_6504:
     ret
 
-
+b2_jptable4_5:
     ld a, [playerState]
     bit 4, a
     jr z, jr_002_651b
@@ -6280,7 +6184,7 @@ jr_002_651b:
     ld de, $c160
     ld a, $05
     call Call_000_26c7
-    jp nz, Jump_002_6594
+    jp nz, jr_002_6594
 
     ld a, $0c
     ld hl, $0000
@@ -6340,27 +6244,24 @@ jr_002_6588:
     add hl, bc
     ld [hl], a
 
-Jump_002_6594:
 jr_002_6594:
     ret
 
-
+jr_002_6595:
     call Call_002_7ef7
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $65ac
+    ld de, b2_jptable5_common
     push de
     rst $00
-    or a
-    ld h, l
-    add $65
-    ld [hl-], a
-    ld h, [hl]
-    ld [hl], h
-    ld h, a
-    add [hl]
-    ld h, a
+b2_jptable5:
+    dw b2_jptable5_1
+    dw b2_jptable5_2
+    dw b2_jptable5_3
+    dw b2_jptable5_4
+    dw b2_jptable5_5
+b2_jptable5_common:
     ld hl, $0002
     add hl, bc
     ld a, [hl]
@@ -6369,7 +6270,7 @@ jr_002_6594:
     ld [hl], a
     ret
 
-
+b2_jptable5_1:
     ld hl, playerState
     bit 4, [hl]
     jr z, jr_002_65c5
@@ -6382,13 +6283,13 @@ jr_002_6594:
 jr_002_65c5:
     ret
 
-
+b2_jptable5_2:
     xor a
     ld hl, $000a
     add hl, bc
     ld [hl], a
     ld a, $09
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_660e
 
     call Call_000_27e7
@@ -6413,7 +6314,7 @@ jr_002_65c5:
     ld hl, $000a
     add hl, bc
     ld [hl], a
-    ld hl, $c874
+    ld hl, unk_c874
     ld d, $00
 
 jr_002_6600:
@@ -6459,10 +6360,10 @@ jr_002_660e:
 jr_002_6631:
     ret
 
-
+b2_jptable5_3:
     call Call_002_7f50
     ld a, $09
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_664b
 
     ld a, $03
@@ -6514,7 +6415,7 @@ jr_002_6677:
     add hl, bc
     ld [hl], a
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld hl, $0019
     add hl, bc
@@ -6560,7 +6461,7 @@ jr_002_66be:
     add hl, bc
     ld [hl], a
     ld de, $c120
-    call $3394
+    call Jump_000_3394
     ld hl, $0017
     add hl, bc
     ld a, [hl]
@@ -6604,12 +6505,12 @@ jr_002_6703:
     dec [hl]
     call Call_002_494c
     pop bc
-    jr jr_002_676d
+    jr Jump_002_676d
 
 jr_002_6712:
     ld de, $c120
-    call $3394
-    jr z, jr_002_676d
+    call Jump_000_3394
+    jr z, Jump_002_676d
 
     ld hl, $0007
     add hl, bc
@@ -6660,8 +6561,8 @@ jr_002_6758:
 
 jr_002_675b:
     ld de, $c120
-    call $3394
-    jr z, jr_002_676d
+    call Jump_000_3394
+    jr z, Jump_002_676d
 
     ld hl, $0019
     add hl, bc
@@ -6671,16 +6572,15 @@ jr_002_675b:
     ld [hl], a
 
 Jump_002_676d:
-jr_002_676d:
     ld hl, $001c
     add hl, bc
     res 2, [hl]
     ret
 
-
+b2_jptable5_4:
     call Call_002_7f50
     ld a, $09
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_6785
 
     ld a, $04
@@ -6691,7 +6591,7 @@ jr_002_676d:
 jr_002_6785:
     ret
 
-
+b2_jptable5_5:
     ld hl, $0000
     add hl, bc
     ld a, [hl]
@@ -6717,12 +6617,12 @@ jr_002_6785:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
-    ld [$c81f], a
+    ld [fade_speed], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c820], a
+    ld [unk_c820], a
     push bc
     ld a, $0c
     ld hl, $0000
@@ -6748,7 +6648,7 @@ jr_002_67de:
     add a
     add a
     ld h, a
-    ld a, [$c81f]
+    ld a, [fade_speed]
     add h
     ld hl, $0004
     add hl, de
@@ -6769,7 +6669,7 @@ jr_002_67fb:
     add a
     add a
     ld h, a
-    ld a, [$c820]
+    ld a, [unk_c820]
     add h
     ld hl, $0005
     add hl, de
@@ -6790,16 +6690,15 @@ jr_002_67fb:
     add hl, bc
     ld a, [hl]
     and a
-    jr nz, jr_002_6829
+    jr nz, Jump_002_6829
 
     ld hl, playerState
     set 6, [hl]
 
 Jump_002_6829:
-jr_002_6829:
     ret
 
-
+Jump_002_682a:
     ld a, [playerState]
     bit 4, a
     jr nz, jr_002_683f
@@ -6807,32 +6706,30 @@ jr_002_6829:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $683f
+    ld de, jr_002_683f
     push de
     rst $00
-    ld b, b
-    ld l, b
-    ld c, h
-    ld l, b
-
+b2_jptable6:
+    dw b2_jptable6_1
+    dw b2_jptable6_2
 jr_002_683f:
     ret
 
-
+b2_jptable6_1:
     xor a
     ld hl, $000a
     add hl, bc
     ld [hl], a
     ld a, $08
-    call Call_000_34c1
+    call Interpret_AnimSet
     ret
 
-
+b2_jptable6_2:
     ld hl, $000a
     add hl, bc
     ld [hl], $01
     ld a, $08
-    call Call_000_34c1
+    call Interpret_AnimSet
     ld hl, $0002
     add hl, bc
     ld a, [hl]
@@ -6851,18 +6748,17 @@ jr_002_683f:
 
     ld a, [$c81e]
     and $1f
-    jr nz, jr_002_6878
+    jr nz, Jump_002_6878
 
     inc [hl]
 
 Jump_002_6878:
-jr_002_6878:
     ld hl, $001c
     add hl, bc
     bit 2, [hl]
     jr nz, jr_002_68a7
 
-    ld a, [$c803]
+    ld a, [unk_c803]
     ld e, a
     ld a, [$c124]
     add e
@@ -6914,7 +6810,7 @@ jr_002_68be:
     add hl, bc
     ld [hl], a
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld hl, $0019
     add hl, bc
@@ -6980,12 +6876,12 @@ jr_002_6927:
     ld bc, $c120
     call Call_002_494c
     pop bc
-    jr jr_002_6996
+    jr Jump_002_6996
 
 jr_002_6931:
     ld de, $c120
-    call $3394
-    jr z, jr_002_6996
+    call Jump_000_3394
+    jr z, Jump_002_6996
 
     ld hl, $0019
     add hl, bc
@@ -7042,8 +6938,8 @@ jr_002_6981:
 
 jr_002_6984:
     ld de, $c120
-    call $3394
-    jr z, jr_002_6996
+    call Jump_000_3394
+    jr z, Jump_002_6996
 
     ld hl, $0019
     add hl, bc
@@ -7053,32 +6949,27 @@ jr_002_6984:
     ld [hl], a
 
 Jump_002_6996:
-jr_002_6996:
     ld hl, $001c
     add hl, bc
     res 2, [hl]
     ret
 
-
+Jump_002_699d:
     call Call_002_7ef7
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $69b6
+    ld de, b2_jptable7_common
     push de
     rst $00
-    pop bc
-    ld l, c
-    ret nc
-
-    ld l, c
-    jr nc, @+$6c
-
-    ld d, h
-    ld l, d
-    ld l, h
-    ld l, d
-    ld b, $6b
+b2_jptable7:
+    dw b2_jptable7_1
+    dw b2_jptable7_2
+    dw b2_jptable7_3
+    dw b2_jptable7_4
+    dw b2_jptable7_5
+    dw b2_jptable7_6
+b2_jptable7_common:
     ld hl, $0002
     add hl, bc
     ld a, [hl]
@@ -7088,6 +6979,7 @@ jr_002_6996:
     ret
 
 
+b2_jptable7_1:
     ld hl, playerState
     bit 4, [hl]
     jr z, jr_002_69cf
@@ -7100,13 +6992,13 @@ jr_002_6996:
 jr_002_69cf:
     ret
 
-
+b2_jptable7_2:
     xor a
     ld hl, $000a
     add hl, bc
     ld [hl], a
     ld a, $07
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_6a18
 
     ld a, $04
@@ -7131,7 +7023,7 @@ jr_002_69cf:
     ld hl, $001f
     add hl, bc
     ld [hl], a
-    ld hl, $c874
+    ld hl, unk_c874
     ld d, $00
 
 jr_002_6a0a:
@@ -7169,10 +7061,10 @@ jr_002_6a18:
 jr_002_6a2f:
     ret
 
-
+b2_jptable7_3:
     call Call_002_7f50
     ld a, $07
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_6a53
 
     ld hl, $0000
@@ -7194,10 +7086,10 @@ jr_002_6a2f:
 jr_002_6a53:
     ret
 
-
+b2_jptable7_4:
     call Call_002_7f50
     ld a, $07
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_6a6b
 
     ld a, $04
@@ -7211,7 +7103,7 @@ jr_002_6a53:
 jr_002_6a6b:
     ret
 
-
+b2_jptable7_5:
     ld hl, $0019
     add hl, bc
     ld a, [hl]
@@ -7231,12 +7123,12 @@ jr_002_6a6b:
     add hl, bc
     ld a, [hl]
     sub $18
-    ld [$c81f], a
+    ld [fade_speed], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     add $10
-    ld [$c820], a
+    ld [unk_c820], a
     push bc
     ld a, $0c
     ld hl, $0000
@@ -7262,7 +7154,7 @@ jr_002_6aba:
     add a
     add a
     ld h, a
-    ld a, [$c81f]
+    ld a, [fade_speed]
     add h
     ld hl, $0004
     add hl, de
@@ -7283,7 +7175,7 @@ jr_002_6ad7:
     add a
     add a
     ld h, a
-    ld a, [$c820]
+    ld a, [unk_c820]
     add h
     ld hl, $0005
     add hl, de
@@ -7304,16 +7196,15 @@ jr_002_6ad7:
     add hl, bc
     ld a, [hl]
     and a
-    jr nz, jr_002_6b05
+    jr nz, Jump_002_6b05
 
     ld hl, playerState
     set 6, [hl]
 
 Jump_002_6b05:
-jr_002_6b05:
     ret
 
-
+b2_jptable7_6:
     ld hl, $0000
     add hl, bc
     ld a, [hl]
@@ -7333,30 +7224,27 @@ jr_002_6b05:
 
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
 
 jr_002_6b26:
     ret
 
-
+jr_002_6b27:
     call Call_002_7ef7
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $6b40
+    ld de, b2_jptable8_common
     push de
     rst $00
-    ld c, e
-    ld l, e
-    ld e, d
-    ld l, e
-    cp a
-    ld l, e
-    bit 5, h
-    db $dd
-    ld l, h
-    add c
-    ld l, l
+b2_jptable8:
+    dw b2_jptable8_1
+    dw b2_jptable8_2
+    dw b2_jptable8_3
+    dw b2_jptable8_4
+    dw b2_jptable8_5
+    dw b2_jptable8_6
+b2_jptable8_common:
     ld hl, $0002
     add hl, bc
     ld a, [hl]
@@ -7365,7 +7253,7 @@ jr_002_6b26:
     ld [hl], a
     ret
 
-
+b2_jptable8_1:
     ld hl, playerState
     bit 4, [hl]
     jr z, jr_002_6b59
@@ -7378,13 +7266,13 @@ jr_002_6b26:
 jr_002_6b59:
     ret
 
-
+b2_jptable8_2:
     xor a
     ld hl, $000a
     add hl, bc
     ld [hl], a
     ld a, $06
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_6b9b
 
     call Call_000_27e7
@@ -7405,7 +7293,7 @@ jr_002_6b59:
     ld hl, $001f
     add hl, bc
     ld [hl], a
-    ld hl, $c874
+    ld hl, unk_c874
     ld d, $00
 
 jr_002_6b8d:
@@ -7451,10 +7339,10 @@ jr_002_6b9b:
 jr_002_6bbe:
     ret
 
-
+b2_jptable8_3:
     call Call_002_7f50
     ld a, $06
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_6bd1
 
     ld hl, $0000
@@ -7496,7 +7384,7 @@ jr_002_6bf3:
     add hl, bc
     ld [hl], a
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld hl, $0019
     add hl, bc
@@ -7567,7 +7455,7 @@ jr_002_6c5a:
 
 jr_002_6c69:
     ld de, $c120
-    call $3394
+    call Jump_000_3394
     jr z, jr_002_6cc4
 
     ld hl, $0007
@@ -7619,7 +7507,7 @@ jr_002_6caf:
 
 jr_002_6cb2:
     ld de, $c120
-    call $3394
+    call Jump_000_3394
     jr z, jr_002_6cc4
 
     ld hl, $0019
@@ -7636,10 +7524,10 @@ jr_002_6cc4:
     res 2, [hl]
     ret
 
-
+b2_jptable8_4:
     call Call_002_7f50
     ld a, $06
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_6cdc
 
     ld a, $04
@@ -7650,7 +7538,7 @@ jr_002_6cc4:
 jr_002_6cdc:
     ret
 
-
+b2_jptable8_5:
     ld hl, $0000
     add hl, bc
     ld a, [hl]
@@ -7676,12 +7564,12 @@ jr_002_6cdc:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
-    ld [$c81f], a
+    ld [fade_speed], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c820], a
+    ld [unk_c820], a
     push bc
     ld a, $0c
     ld hl, $0000
@@ -7707,7 +7595,7 @@ jr_002_6d35:
     add a
     add a
     ld h, a
-    ld a, [$c81f]
+    ld a, [fade_speed]
     add h
     ld hl, $0004
     add hl, de
@@ -7728,7 +7616,7 @@ jr_002_6d52:
     add a
     add a
     ld h, a
-    ld a, [$c820]
+    ld a, [unk_c820]
     add h
     ld hl, $0005
     add hl, de
@@ -7749,16 +7637,15 @@ jr_002_6d52:
     add hl, bc
     ld a, [hl]
     and a
-    jr nz, jr_002_6d80
+    jr nz, Jump_002_6d80
 
     ld hl, playerState
     set 6, [hl]
 
 Jump_002_6d80:
-jr_002_6d80:
     ret
 
-
+b2_jptable8_6:
     ld hl, $0000
     add hl, bc
     ld a, [hl]
@@ -7778,12 +7665,12 @@ jr_002_6d80:
 
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
 
 jr_002_6da1:
     ret
 
-
+jr_002_6da2:
     ld a, [playerState]
     bit 4, a
     jr nz, jr_002_6db7
@@ -7791,21 +7678,19 @@ jr_002_6da1:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $6db7
+    ld de,jr_002_6db7
     push de
     rst $00
-    cp b
-    ld l, l
-    cp c
-    ld l, l
-
+b2_jptable9:
+    dw b2_jptable9_1
+    dw b2_jptable9_2
 jr_002_6db7:
     ret
 
-
+b2_jptable9_1:
     ret
 
-
+b2_jptable9_2:
     ld hl, $0006
     add hl, bc
     ld a, [hl]
@@ -7814,12 +7699,11 @@ jr_002_6db7:
 
     ld a, [$c81e]
     and $1f
-    jr nz, jr_002_6dcb
+    jr nz, Jump_002_6dcb
 
     inc [hl]
 
 Jump_002_6dcb:
-jr_002_6dcb:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
@@ -7827,7 +7711,7 @@ jr_002_6dcb:
     add hl, bc
     ld [hl], a
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld hl, $0019
     add hl, bc
@@ -7909,12 +7793,12 @@ jr_002_6e50:
     ld bc, $c120
     call Call_002_494c
     pop bc
-    jr jr_002_6ebf
+    jr Jump_002_6ebf
 
 jr_002_6e5a:
     ld de, $c120
-    call $3394
-    jr z, jr_002_6ebf
+    call Jump_000_3394
+    jr z, Jump_002_6ebf
 
     ld hl, $0019
     add hl, bc
@@ -7971,8 +7855,8 @@ jr_002_6eaa:
 
 jr_002_6ead:
     ld de, $c120
-    call $3394
-    jr z, jr_002_6ebf
+    call Jump_000_3394
+    jr z, Jump_002_6ebf
 
     ld hl, $0019
     add hl, bc
@@ -7982,42 +7866,34 @@ jr_002_6ead:
     ld [hl], a
 
 Jump_002_6ebf:
-jr_002_6ebf:
     ld hl, $001c
     add hl, bc
     res 2, [hl]
     ret
 
-
+Jump_002_6ec6:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $6ee2
+    ld de, b2_jptable10_common
     push de
     rst $00
-    db $e3
-    ld l, [hl]
-    and d
-    ld l, a
-    xor a
-    ld l, a
-    rst $00
-    ld l, a
-    ld [de], a
-    ld [hl], b
-    add hl, sp
-    ld [hl], b
-    adc c
-    ld [hl], b
-    cp c
-    ld [hl], c
-    ld a, [bc]
-    ld [hl], d
+b2_jptable10:
+    dw b2_jptable10_1
+    dw b2_jptable10_2
+    dw b2_jptable10_3
+    dw b2_jptable10_4
+    dw b2_jptable10_5
+    dw b2_jptable10_6
+    dw b2_jptable10_7
+    dw b2_jptable10_8
+    dw b2_jptable10_9
+b2_jptable10_common:
     ret
 
-
+b2_jptable10_1:
     ld a, $05
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_6f48
 
     ld hl, $000a
@@ -8041,7 +7917,7 @@ jr_002_6ebf:
     pop af
     pop hl
     push bc
-    ld hl, $c874
+    ld hl, unk_c874
     ld b, $00
 
 jr_002_6f14:
@@ -8060,16 +7936,16 @@ jr_002_6f1b:
     ld a, $ff
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     ld hl, $001f
     add hl, de
     ld d, h
     ld e, l
-    call Call_000_240e
+    call AddTileToQueue
     inc de
-    call Call_000_240e
+    call AddTileToQueue
     pop bc
     pop hl
 
@@ -8124,14 +8000,14 @@ jr_002_6f48:
 
     ld hl, $c88f
     call Call_000_2ddb
-    ld de, $6f90
-    call Call_000_244a
+    ld de, not_code
+    call Draw_Tiles_At
 
 Jump_002_6f8f:
 jr_002_6f8f:
     ret
 
-
+not_code:
     inc b
     inc b
     ld b, b
@@ -8150,6 +8026,7 @@ jr_002_6f8f:
     and c
     and d
     and e
+b2_jptable10_2:
     call Call_002_7eb8
     jr z, jr_002_6fae
 
@@ -8161,9 +8038,9 @@ jr_002_6f8f:
 jr_002_6fae:
     ret
 
-
+b2_jptable10_3:
     call Call_002_7eb8
-    ld a, [$c803]
+    ld a, [unk_c803]
     ld hl, $001a
     add hl, bc
     ld [hl], a
@@ -8175,17 +8052,17 @@ jr_002_6fae:
     set 5, [hl]
     ret
 
-
+b2_jptable10_4:
     call Call_002_7eb8
-    ld a, [$c803]
+    ld a, [unk_c803]
     cp $60
     jr z, jr_002_7003
 
     inc a
-    ld [$c803], a
+    ld [unk_c803], a
     push bc
     ld a, $1c
-    ld [$c82d], a
+    ld [unk_c82d], a
     ld bc, actors
 
 jr_002_6fde:
@@ -8210,7 +8087,7 @@ jr_002_6ff4:
     add hl, bc
     ld b, h
     ld c, l
-    ld hl, $c82d
+    ld hl, unk_c82d
     dec [hl]
     jr nz, jr_002_6fde
 
@@ -8230,10 +8107,10 @@ jr_002_7003:
 jr_002_7011:
     ret
 
-
+b2_jptable10_5:
     call Call_002_7eb8
     ld a, $05
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_7038
 
     ld a, $05
@@ -8256,7 +8133,7 @@ jr_002_7011:
 jr_002_7038:
     ret
 
-
+b2_jptable10_6:
     call Call_002_7eb8
     ld hl, $0004
     add hl, bc
@@ -8264,13 +8141,13 @@ jr_002_7038:
     cp $b4
     jp nc, Jump_002_705b
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld hl, $0000
     add hl, bc
     res 5, [hl]
     ld a, $05
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr jr_002_7088
 
 Jump_002_705b:
@@ -8278,7 +8155,7 @@ Jump_002_705b:
     ld hl, $0000
     add hl, bc
     ld [hl], a
-    ld hl, $c874
+    ld hl, unk_c874
 
 jr_002_7064:
     ld a, [hl+]
@@ -8308,7 +8185,7 @@ jr_002_7064:
 jr_002_7088:
     ret
 
-
+b2_jptable10_7:
     ld hl, $001d
     add hl, bc
     ld a, [hl]
@@ -8327,11 +8204,11 @@ jr_002_7088:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
-    ld [$c81f], a
+    ld [fade_speed], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c820], a
+    ld [unk_c820], a
     push bc
     ld a, $0c
     ld hl, $0000
@@ -8357,7 +8234,7 @@ jr_002_70d3:
     add a
     add a
     ld h, a
-    ld a, [$c81f]
+    ld a, [fade_speed]
     add h
     ld hl, $0004
     add hl, de
@@ -8366,7 +8243,7 @@ jr_002_70d3:
     and $07
     sub $04
     ld h, a
-    ld a, [$c820]
+    ld a, [unk_c820]
     add h
     ld hl, $0005
     add hl, de
@@ -8389,7 +8266,7 @@ jr_002_70d3:
     and a
     jr nz, jr_002_717e
 
-    ld hl, $c874
+    ld hl, unk_c874
 
 jr_002_7110:
     ld a, [hl+]
@@ -8403,7 +8280,7 @@ jr_002_7110:
     dec hl
     call Call_000_2ddb
     ld de, $3e3e
-    call Call_000_244a
+    call Draw_Tiles_At
     ld a, [currentStage]
     cp $02
     jr z, jr_002_7130
@@ -8414,7 +8291,7 @@ jr_002_7110:
     jr jr_002_7177
 
 jr_002_7130:
-    ld hl, $c874
+    ld hl, unk_c874
 
 jr_002_7133:
     ld a, [hl+]
@@ -8438,7 +8315,7 @@ jr_002_7133:
     pop hl
     call Call_000_2ddb
     ld de, $717f
-    call Call_000_244a
+    call Draw_Tiles_At
     jr jr_002_7177
 
 jr_002_7153:
@@ -8453,11 +8330,11 @@ jr_002_7153:
     ld hl, $c890
     call Call_000_2ddb
     ld de, $71a1
-    call Call_000_244a
+    call Draw_Tiles_At
     ld hl, $c8a1
     call Call_000_2ddb
     ld de, $71af
-    call Call_000_244a
+    call Draw_Tiles_At
 
 jr_002_7177:
     ld a, $07
@@ -8469,7 +8346,7 @@ Jump_002_717e:
 jr_002_717e:
     ret
 
-
+not_code2:
     ld [$ff04], sp
     rst $38
     rst $38
@@ -8525,19 +8402,20 @@ jr_002_717e:
     rst $38
     rst $38
     rst $38
+b2_jptable10_8:
     ld hl, $001a
     add hl, bc
     ld a, [hl]
     ld d, a
-    ld a, [$c803]
+    ld a, [unk_c803]
     cp d
     jr z, jr_002_71f7
 
     dec a
-    ld [$c803], a
+    ld [unk_c803], a
     push bc
     ld a, $1c
-    ld [$c82d], a
+    ld [unk_c82d], a
     ld bc, actors
 
 jr_002_71d2:
@@ -8562,7 +8440,7 @@ jr_002_71e8:
     add hl, bc
     ld b, h
     ld c, l
-    ld hl, $c82d
+    ld hl, unk_c82d
     dec [hl]
     jr nz, jr_002_71d2
 
@@ -8584,7 +8462,7 @@ jr_002_71f7:
 jr_002_7209:
     ret
 
-
+b2_jptable10_9:
     ld hl, $001f
     add hl, bc
     ld a, [hl]
@@ -8592,7 +8470,7 @@ jr_002_7209:
     jr nz, jr_002_7245
 
     push bc
-    ld hl, $c874
+    ld hl, unk_c874
     ld b, $00
     ld c, b
 
@@ -8607,7 +8485,7 @@ jr_002_7219:
     ld [hl], $03
     call Call_000_2ddb
     ld de, $7269
-    call Call_000_244a
+    call Draw_Tiles_At
     pop hl
 
 jr_002_722e:
@@ -8641,7 +8519,7 @@ jr_002_7245:
     jr nz, jr_002_7268
 
 jr_002_7250:
-    ld hl, $c983
+    ld hl, unk_c983
     set 1, [hl]
     ld hl, playerState
     res 4, [hl]
@@ -8651,7 +8529,7 @@ jr_002_7250:
     ld [$c146], a
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
 
 jr_002_7268:
     ret
@@ -8665,158 +8543,158 @@ jr_002_7268:
 
     ret
 
-
+;moving enemy proc
+Jump_002_726f:
     call Call_002_7a73
-    ld hl, $001e
-    add hl, bc
-    ld a, [hl]
-    ld de, $7284
+
+    get_actor_value $1e
+    ld de, b2_jptable_11_common
     push de
     rst $00
-    rst $08
-    ld [hl], d
-    ei
-    ld [hl], d
-    ld a, [hl-]
-    ld [hl], e
-    ld h, h
-    ld [hl], e
+b2_jptable_11:
+    dw moving_enemy_init ;0
+    dw moving_enemy_normal ;1 normal
+    dw b2_jptable_11_3 ;2
+    dw moving_enemy_die ;3 dead
+b2_jptable_11_common:
     call Call_002_7c25
-    jr z, jr_002_72ce
+    jr z, .end
 
-    ld hl, $0019
-    add hl, de
-    ld a, [hl]
+    get_actor_value_de $19
     and a
-    jr nz, jr_002_72a0
+    jr nz, .jr_002_72a0
 
-    ld hl, $001c
+    ld hl, $1c
     add hl, de
     bit 2, [hl]
-    jr z, jr_002_72c2
+    jr z, .jr_002_72c2
 
-    ld a, $02
-    ld hl, $0013
-    add hl, de
-    ld [hl], a
+    set_actor_value_de $13, 2
 
-jr_002_72a0:
+    .jr_002_72a0:
+    ;dead
     push hl
     push af
-    ld hl, $1d7b
-    ld a, $01
+
+    ;play sfx die
+    ld hl, SFX_Unk3
+    ld a, 1
     call Play_SFX
+
     pop af
     pop hl
-    ld a, $13
-    ld hl, $0002
-    add hl, bc
-    ld [hl], a
-    ld a, $03
-    ld hl, $001e
-    add hl, bc
-    ld [hl], a
+
+    set_actor_value 2, $13
+    ;state = 3
+    set_actor_value $1e, 3
+
+    ;$1f, 0
     xor a
-    ld hl, $001f
+    ld hl, $1f
     add hl, bc
     ld [hl], a
-    jr jr_002_72ce
 
-jr_002_72c2:
-    ld a, $01
-    ld hl, $0013
-    add hl, de
-    ld [hl], a
+    jr .end
+
+    .jr_002_72c2:
+    set_actor_value_de $13, 1
     call SetCheckpointOnTouch
-    jr jr_002_72ce
+    jr .end
 
-jr_002_72ce:
+    .end:
     ret
 
-
+moving_enemy_init:
     ld a, [playerState]
     bit 0, a
-    jr z, jr_002_72fa
+    jr z, .end
 
-    ld a, $01
-    ld hl, $001e
-    add hl, bc
-    ld [hl], a
+    ;state++
+    set_actor_value $1e, 1
+
+    ;$11, $50
     ld hl, $0011
     add hl, bc
     ld [hl], $50
+
+    ;$12, 0
     inc hl
     ld [hl], $00
+
+    ;$e, 0
     xor a
     ld hl, $000e
     add hl, bc
     ld [hl], a
-    ld a, $01
-    ld hl, $0006
-    add hl, bc
-    ld [hl], a
-    ld a, $08
-    ld hl, $0007
-    add hl, bc
-    ld [hl], a
 
-jr_002_72fa:
+    set_actor_value 6, 1
+
+    set_actor_value 7, 8
+
+    .end:
     ret
 
+moving_enemy_normal:
+    ;move???
+    SWAP_AND_CALL MOVE_ACTOR
 
-    SWAP_AND_CALL b1_root
-
-    ld hl, $0007
-    add hl, bc
-    ld a, [hl]
-    cp $08
-    jr nz, jr_002_7313
+    get_actor_value 7
+    cp 8
+    jr nz, .jr_002_7313
 
     call Call_002_7a9d
-    jr z, jr_002_732e
+    jr z, .jr_002_732e
 
-    jr jr_002_7318
+    jr .jr_002_7318
 
-jr_002_7313:
+    .jr_002_7313:
     call Call_002_7b21
-    jr z, jr_002_732e
+    jr z, .jr_002_732e
 
-jr_002_7318:
-    ld hl, $0007
-    add hl, bc
-    ld a, [hl]
+    .jr_002_7318:
+    ;val7 = (val7 + $10) & %00011111
+    ;this is effectively val7 ^= %00010000
+    get_actor_value 7
     add $10
-    and $1f
-    ld hl, $0007
+    and %00011111
+    ld hl, 7
     add hl, bc
-    ld [hl], a
-    ld hl, $0000
-    add hl, bc
-    ld a, [hl]
-    xor $20
     ld [hl], a
 
-jr_002_732e:
+    ;val0 ^= %00100000
+    get_actor_value 0
+    xor %00100000
+    ld [hl], a
+
+    .jr_002_732e:
+    ;valA = 0
     xor a
-    ld hl, $000a
+    ld hl, $a
     add hl, bc
     ld [hl], a
-    ld a, $02
-    call Call_000_34c1
+
+    ld a, 2
+    call Interpret_AnimSet
+
     ret
 
-
-    ld hl, $0007
+;this is a jump?????????
+b2_jptable_11_3:
+    ;put ACTOR_direction:ACTOR_speed into de
+    ld hl, ACTOR_direction
     add hl, bc
     ld a, [hl]
     ld d, a
-    ld hl, $0006
+
+    ld hl, ACTOR_speed
     add hl, bc
     ld a, [hl]
     ld e, a
+
     push de
     call Call_000_22e6
     pop de
+
     ld a, d
     ld hl, $0007
     add hl, bc
@@ -8836,49 +8714,57 @@ jr_002_732e:
 jr_002_7363:
     ret
 
-
-    ld hl, $001f
+moving_enemy_die:
+    ;this+ACTOR_unk1f++
+    ld hl, ACTOR_unk1f
     add hl, bc
     ld a, [hl]
     inc a
     ld [hl], a
-    cp $3c
-    jp c, Jump_002_7386
 
-    ld hl, $0000
+    ;if ACTOR_unk1f < 60, end immediately
+    ;would this be better as a ret c?
+    cp 60
+    jp c, Jump_002_7386
+    ;else, toggle flash
+
+    ;this+ACTOR_unk0 ^= %00000100
+    ld hl, ACTOR_unk0
     add hl, bc
     ld a, [hl]
-    xor $04
+    xor %00000100
     ld [hl], a
-    ld hl, $001f
+
+    ;check timer again
+    ;if ACTOR_unk1f < 120, end immediately
+    ld hl, ACTOR_unk1f
     add hl, bc
     ld a, [hl]
-    cp $78
-    jr nz, jr_002_7386
+    cp 120
+    jr nz, Jump_002_7386
+    ;else, delete
 
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
 
 Jump_002_7386:
-jr_002_7386:
     ret
 
-
+Jump_002_7387:
     call Call_002_7a73
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $739c
+    ld de, b2_jptable12_common
     push de
     rst $00
-    or $73
-    ld [hl+], a
-    ld [hl], h
-    ld h, c
-    ld [hl], h
-    adc e
-    ld [hl], h
+b2_jptable12:
+    dw b2_jptable12_1
+    dw b2_jptable12_2
+    dw b2_jptable12_3
+    dw b2_jptable12_4
+b2_jptable12_common:
     call Call_002_7c25
     jr z, jr_002_73f5
 
@@ -8943,7 +8829,7 @@ jr_002_73e9:
 jr_002_73f5:
     ret
 
-
+b2_jptable12_1:
     ld a, [playerState]
     bit 0, a
     jr z, jr_002_7421
@@ -8973,8 +8859,8 @@ jr_002_73f5:
 jr_002_7421:
     ret
 
-
-    SWAP_AND_CALL b1_root
+b2_jptable12_2:
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld hl, $0007
     add hl, bc
@@ -9012,10 +8898,10 @@ jr_002_7455:
     add hl, bc
     ld [hl], a
     ld a, $03
-    call Call_000_34c1
+    call Interpret_AnimSet
     ret
 
-
+b2_jptable12_3:
     ld hl, $0007
     add hl, bc
     ld a, [hl]
@@ -9046,14 +8932,14 @@ jr_002_7455:
 jr_002_748a:
     ret
 
-
+b2_jptable12_4:
     ld hl, $001f
     add hl, bc
     ld a, [hl]
     inc a
     ld [hl], a
     cp $3c
-    jp c, Jump_002_74bf
+    jp c, jr_002_74bf
 
     ld hl, $001d
     add hl, bc
@@ -9082,26 +8968,25 @@ jr_002_74a9:
 
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
 
-Jump_002_74bf:
 jr_002_74bf:
     ret
 
-
+jr_002_74c0:
     call Call_002_7a73
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $74d5
+    ld de, b2_jptable13_common
     push de
     rst $00
-    ld de, $3d75
-    ld [hl], l
-    ld a, h
-    ld [hl], l
-    and [hl]
-    ld [hl], l
+b2_jptable13:
+    dw b2_jptable13_1
+    dw b2_jptable13_2
+    dw b2_jptable13_3
+    dw b2_jptable13_4
+b2_jptable13_common:
     call Call_002_7c25
     jr z, jr_002_7510
 
@@ -9143,7 +9028,7 @@ jr_002_7504:
 jr_002_7510:
     ret
 
-
+b2_jptable13_1:
     ld a, [playerState]
     bit 0, a
     jr z, jr_002_753c
@@ -9173,8 +9058,8 @@ jr_002_7510:
 jr_002_753c:
     ret
 
-
-    SWAP_AND_CALL b1_root
+b2_jptable13_2:
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld hl, $0007
     add hl, bc
@@ -9212,10 +9097,10 @@ jr_002_7570:
     add hl, bc
     ld [hl], a
     ld a, $04
-    call Call_000_34c1
+    call Interpret_AnimSet
     ret
 
-
+b2_jptable13_3:
     ld hl, $0007
     add hl, bc
     ld a, [hl]
@@ -9246,7 +9131,7 @@ jr_002_7570:
 jr_002_75a5:
     ret
 
-
+b2_jptable13_4:
     ld hl, $001f
     add hl, bc
     ld a, [hl]
@@ -9264,17 +9149,16 @@ jr_002_75a5:
     add hl, bc
     ld a, [hl]
     cp $78
-    jr nz, jr_002_75c8
+    jr nz, Jump_002_75c8
 
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
 
 Jump_002_75c8:
-jr_002_75c8:
     ret
 
-
+jr_002_75c9:
     ld hl, $001c
     add hl, bc
     res 1, [hl]
@@ -9282,22 +9166,18 @@ jr_002_75c8:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $75e4
+    ld de, b2_jptable14_common
     push de
     rst $00
-    push hl
-    ld [hl], l
-    inc bc
-    halt
-    xor [hl]
-    halt
+b2_jptable14:
+    dw b2_jptable14_1
+    dw b2_jptable14_2
+    dw b2_jptable14_3
+    dw b2_jptable14_4
+b2_jptable14_common:
     ret
 
-
-    halt
-    ret
-
-
+b2_jptable14_1:
     ld a, [playerState]
     bit 0, a
     jr z, jr_002_7602
@@ -9319,7 +9199,7 @@ jr_002_75c8:
 jr_002_7602:
     ret
 
-
+b2_jptable14_2:
     ld hl, $001f
     add hl, bc
     ld a, [hl]
@@ -9436,7 +9316,7 @@ jr_002_76a7:
     ld [hl], a
     ret
 
-
+b2_jptable14_3:
     ld hl, $001c
     add hl, bc
     set 0, [hl]
@@ -9455,7 +9335,7 @@ jr_002_76a7:
 jr_002_76c8:
     ret
 
-
+b2_jptable14_4:
     ld hl, $0000
     add hl, bc
     ld a, [hl]
@@ -9471,27 +9351,26 @@ jr_002_76c8:
 
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
 
 jr_002_76e1:
     ret
 
-
+Jump_002_75e2:
     ld hl, $001e
     add hl, bc
     ld a, [hl]
-    ld de, $76f2
+    ld de, b2_jptable15_common
     push de
     rst $00
-    di
-    halt
-    add hl, bc
-    ld [hl], a
-    db $dd
-    ld [hl], a
+b2_jptable15:
+    dw b2_jptable15_1
+    dw b2_jptable15_2
+    dw b2_jptable15_3
+b2_jptable15_common:
     ret
 
-
+b2_jptable15_1:
     ld a, [playerState]
     bit 0, a
     jr z, jr_002_7708
@@ -9508,7 +9387,7 @@ jr_002_76e1:
 jr_002_7708:
     ret
 
-
+b2_jptable15_2:
     ld hl, $0004
     add hl, bc
     ld d, [hl]
@@ -9517,7 +9396,7 @@ jr_002_7708:
     ld e, [hl]
     push de
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     pop de
     ld hl, $0004
@@ -9658,7 +9537,7 @@ jr_002_77d6:
     res 2, [hl]
     ret
 
-
+b2_jptable15_3:
     ld a, [$c15d]
     and a
     jp z, Jump_002_78c7
@@ -9670,7 +9549,7 @@ jr_002_77d6:
     add hl, bc
     ld [hl], a
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     ld hl, $0019
     add hl, bc
@@ -9862,12 +9741,12 @@ Call_002_78f2:
     add hl, bc
     ld a, [hl]
     add $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7939
@@ -9876,12 +9755,12 @@ Call_002_78f2:
     add hl, bc
     ld a, [hl]
     add $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7939
@@ -9894,7 +9773,7 @@ Jump_002_7936:
     jr jr_002_7956
 
 jr_002_7939:
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -9929,12 +9808,12 @@ Call_002_7957:
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_799e
@@ -9943,12 +9822,12 @@ Call_002_7957:
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_799e
@@ -9961,7 +9840,7 @@ Jump_002_799b:
     jr jr_002_79bd
 
 jr_002_799e:
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -9991,11 +9870,11 @@ Call_002_79be:
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7a18
@@ -10004,11 +9883,11 @@ Call_002_79be:
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7a18
@@ -10057,7 +9936,7 @@ jr_002_7a18:
     jr jr_002_7a72
 
 jr_002_7a2b:
-    ld a, [$c827]
+    ld a, [unk_c827]
     ld d, a
     ld hl, $0005
     add hl, bc
@@ -10145,7 +10024,7 @@ Call_002_7a9d:
     add hl, bc
     ld a, [hl]
     ld d, a
-    ld a, [$c803]
+    ld a, [unk_c803]
     add d
     sub $10
     and $0f
@@ -10155,11 +10034,11 @@ Call_002_7a9d:
     add hl, bc
     ld a, [hl]
     add $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr z, jr_002_7b03
@@ -10169,12 +10048,12 @@ jr_002_7ac6:
     add hl, bc
     ld a, [hl]
     add $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7b03
@@ -10183,12 +10062,12 @@ jr_002_7ac6:
     add hl, bc
     ld a, [hl]
     add $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7b03
@@ -10200,7 +10079,7 @@ jr_002_7ac6:
     jr jr_002_7b20
 
 jr_002_7b03:
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -10229,7 +10108,7 @@ Call_002_7b21:
     add hl, bc
     ld a, [hl]
     ld d, a
-    ld a, [$c803]
+    ld a, [unk_c803]
     add d
     sub $10
     and $0f
@@ -10239,11 +10118,11 @@ Call_002_7b21:
     add hl, bc
     ld a, [hl]
     sub $09
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr z, jr_002_7b87
@@ -10253,12 +10132,12 @@ jr_002_7b4a:
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7b87
@@ -10267,12 +10146,12 @@ jr_002_7b4a:
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7b87
@@ -10284,7 +10163,7 @@ jr_002_7b4a:
     jr jr_002_7ba6
 
 jr_002_7b87:
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -10311,19 +10190,19 @@ jr_002_7ba6:
 
 Call_002_7ba7:
     xor a
-    ld [$c820], a
+    ld [unk_c820], a
     ld hl, $0005
     add hl, bc
-    ld a, [$c804]
+    ld a, [unk_c804]
     add [hl]
     sub $10
-    ld [$c81f], a
-    ld a, [$c81f]
+    ld [fade_speed], a
+    ld a, [fade_speed]
     sub $ff
-    ld [$c81f], a
-    ld a, [$c820]
+    ld [fade_speed], a
+    ld a, [unk_c820]
     sbc $00
-    ld [$c820], a
+    ld [unk_c820], a
     bit 7, a
     jp z, Jump_002_7c04
 
@@ -10331,11 +10210,11 @@ Call_002_7ba7:
     add hl, bc
     ld a, [hl]
     add $07
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7c07
@@ -10344,11 +10223,11 @@ Call_002_7ba7:
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7c07
@@ -10361,7 +10240,7 @@ Jump_002_7c04:
     jr jr_002_7c24
 
 jr_002_7c07:
-    ld a, [$c827]
+    ld a, [unk_c827]
     ld d, a
     ld hl, $0005
     add hl, bc
@@ -10417,12 +10296,12 @@ jr_002_7c49:
 
 
 Call_002_7c4a:
-    ld a, [$c980]
+    ld a, [unk_c980]
     and a
     jr z, jr_002_7c7b
 
     ld de, $c160
-    ld [$c81f], a
+    ld [fade_speed], a
 
 jr_002_7c56:
     ld hl, $0001
@@ -10446,7 +10325,7 @@ jr_002_7c68:
     jr nz, jr_002_7caf
 
 jr_002_7c6d:
-    ld hl, $c81f
+    ld hl, fade_speed
     dec [hl]
     jr z, jr_002_7c7b
 
@@ -10458,12 +10337,12 @@ jr_002_7c6d:
 
 Call_002_7c7b:
 jr_002_7c7b:
-    ld a, [$c981]
+    ld a, [unk_c981]
     and a
     jr z, jr_002_7cac
 
-    ld de, $c200
-    ld [$c81f], a
+    ld de, actors+(8*ACTOR_sizeof)
+    ld [fade_speed], a
 
 jr_002_7c87:
     ld hl, $0001
@@ -10487,7 +10366,7 @@ jr_002_7c99:
     jr nz, jr_002_7caf
 
 jr_002_7c9e:
-    ld hl, $c81f
+    ld hl, fade_speed
     dec [hl]
     jr z, jr_002_7cac
 
@@ -10509,15 +10388,15 @@ jr_002_7cb1:
 
 
 Call_002_7cb2:
-    ld a, [$c981]
+    ld a, [unk_c981]
     and a
     jr z, jr_002_7d07
 
     ld hl, $0005
     add hl, bc
     dec [hl]
-    ld de, $c200
-    ld [$c81f], a
+    ld de, actors+(8*ACTOR_sizeof)
+    ld [fade_speed], a
 
 jr_002_7cc3:
     ld hl, $0001
@@ -10558,7 +10437,7 @@ jr_002_7cd5:
     ld [hl], a
 
 jr_002_7cf4:
-    ld hl, $c81f
+    ld hl, fade_speed
     dec [hl]
     jr z, jr_002_7d02
 
@@ -10579,19 +10458,19 @@ jr_002_7d07:
 
 Call_002_7d08:
     xor a
-    ld [$c820], a
+    ld [unk_c820], a
     ld hl, $0004
     add hl, bc
-    ld a, [$c803]
+    ld a, [unk_c803]
     add [hl]
     sub $08
-    ld [$c81f], a
-    ld a, [$c81f]
+    ld [fade_speed], a
+    ld a, [fade_speed]
     sub $f8
-    ld [$c81f], a
-    ld a, [$c820]
+    ld [fade_speed], a
+    ld a, [unk_c820]
     sbc $00
-    ld [$c820], a
+    ld [unk_c820], a
     bit 7, a
     jp z, Jump_002_7d30
 
@@ -10617,26 +10496,26 @@ Jump_002_7d30:
 jr_002_7d45:
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
     or $01
     ret
 
 
 Call_002_7d4d:
     xor a
-    ld [$c820], a
+    ld [unk_c820], a
     ld hl, $0004
     add hl, bc
-    ld a, [$c803]
+    ld a, [unk_c803]
     add [hl]
     sub $08
-    ld [$c81f], a
-    ld a, [$c81f]
+    ld [fade_speed], a
+    ld a, [fade_speed]
     sub $08
-    ld [$c81f], a
-    ld a, [$c820]
+    ld [fade_speed], a
+    ld a, [unk_c820]
     sbc $00
-    ld [$c820], a
+    ld [unk_c820], a
     bit 7, a
     jp nz, Jump_002_7d75
 
@@ -10662,26 +10541,26 @@ Jump_002_7d75:
 jr_002_7d8a:
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
     or $01
     ret
 
 
 Call_002_7d92:
     xor a
-    ld [$c820], a
+    ld [unk_c820], a
     ld hl, $0005
     add hl, bc
-    ld a, [$c804]
+    ld a, [unk_c804]
     add [hl]
     sub $10
-    ld [$c81f], a
-    ld a, [$c81f]
+    ld [fade_speed], a
+    ld a, [fade_speed]
     sub $ff
-    ld [$c81f], a
-    ld a, [$c820]
+    ld [fade_speed], a
+    ld a, [unk_c820]
     sbc $00
-    ld [$c820], a
+    ld [unk_c820], a
     bit 7, a
     jp z, Jump_002_7dba
 
@@ -10692,7 +10571,7 @@ Call_002_7d92:
 Jump_002_7dba:
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
     or $01
     ret
 
@@ -10702,7 +10581,7 @@ Call_002_7dc2:
     add hl, de
     ld a, [hl]
     bit 0, a
-    jp nz, Jump_002_7e14
+    jp nz, jr_002_7e14
 
     ld hl, $001c
     add hl, de
@@ -10762,7 +10641,6 @@ jr_002_7e0c:
     or $01
     jr jr_002_7e15
 
-Jump_002_7e14:
 jr_002_7e14:
     xor a
 
@@ -10778,12 +10656,12 @@ Call_002_7e16:
     add hl, bc
     ld a, [hl]
     add d
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7e56
@@ -10795,12 +10673,12 @@ Call_002_7e16:
     add hl, bc
     ld a, [hl]
     add d
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7e56
@@ -10809,7 +10687,7 @@ Call_002_7e16:
     jr jr_002_7e65
 
 jr_002_7e56:
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -10831,12 +10709,12 @@ Call_002_7e66:
     add hl, bc
     ld a, [hl]
     sub d
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     dec a
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7ea6
@@ -10848,12 +10726,12 @@ Call_002_7e66:
     add hl, bc
     ld a, [hl]
     sub d
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $10
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr nz, jr_002_7ea6
@@ -10862,7 +10740,7 @@ Call_002_7e66:
     jr jr_002_7eb7
 
 jr_002_7ea6:
-    ld a, [$c825]
+    ld a, [unk_c825]
     ld d, a
     ld hl, $0004
     add hl, bc
@@ -10887,7 +10765,7 @@ Call_002_7eb8:
     dec [hl]
     jr nz, jr_002_7ed9
 
-    ld hl, $c874
+    ld hl, unk_c874
 
 jr_002_7ec6:
     ld a, [hl+]
@@ -10896,8 +10774,10 @@ jr_002_7ec6:
 
     dec hl
     call Call_000_2ddb
-    ld de, $7eed
-    call Call_000_244a
+
+    ld de, l002_7eed
+    call Draw_Tiles_At
+
     or $01
     jr jr_002_7eec
 
@@ -10908,9 +10788,9 @@ jr_002_7ed9:
     cp $74
     jr nz, jr_002_7eeb
 
-    ld a, [$c80d]
+    ld a, [rBGP_store]
     ld de, rBGP
-    call Call_000_240e
+    call AddTileToQueue
 
 jr_002_7eeb:
     xor a
@@ -10919,15 +10799,10 @@ jr_002_7eec:
     ret
 
 
-    inc b
-    ld [bc], a
-    ld l, [hl]
-    ld l, a
-    xor [hl]
-    xor a
-    adc [hl]
-    adc a
-    adc $cf
+l002_7eed:
+db 4, 2
+db $6E,$6F,$AE,$AF
+db $8E,$8F,$CE,$CF
 
 Call_002_7ef7:
     ld hl, $0013
@@ -11007,24 +10882,24 @@ Call_002_7f50:
 jr_002_7f66:
     ret
 
-
+jr_002_7f67:
     xor a
-    call Call_000_34c1
+    call Interpret_AnimSet
     jr z, jr_002_7f72
 
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
 
 jr_002_7f72:
     ret
 
-
+jr_002_7f73:
     ld a, [playerState]
     bit 4, a
     jr nz, jr_002_7f87
 
-    SWAP_AND_CALL b1_root
+    SWAP_AND_CALL MOVE_ACTOR
 
     call Call_002_7fc3
     jr z, jr_002_7f8e
@@ -11032,12 +10907,12 @@ jr_002_7f72:
 jr_002_7f87:
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
     jr jr_002_7fa0
 
 jr_002_7f8e:
     ld de, $c120
-    call $3394
+    call Jump_000_3394
     jr z, jr_002_7f9b
 
     ld a, $01
@@ -11045,24 +10920,24 @@ jr_002_7f8e:
 
 jr_002_7f9b:
     ld a, $0a
-    call Call_000_34c1
+    call Interpret_AnimSet
 
 jr_002_7fa0:
     ret
 
-
+jr_002_7fa1:
     call Call_000_22e6
     call Call_002_7fc3
     jr z, jr_002_7fb0
 
     ld h, b
     ld l, c
-    call Call_000_26e3
+    call FreeActor
     jr jr_002_7fc2
 
 jr_002_7fb0:
     ld de, $c120
-    call $3394
+    call Jump_000_3394
     jr z, jr_002_7fbd
 
     ld a, $01
@@ -11070,7 +10945,7 @@ jr_002_7fb0:
 
 jr_002_7fbd:
     ld a, $0a
-    call Call_000_34c1
+    call Interpret_AnimSet
 
 jr_002_7fc2:
     ret
@@ -11080,12 +10955,12 @@ Call_002_7fc3:
     ld hl, $0004
     add hl, bc
     ld a, [hl]
-    ld [$c821], a
+    ld [unk_c821], a
     ld hl, $0005
     add hl, bc
     ld a, [hl]
     sub $08
-    ld [$c823], a
+    ld [unk_c823], a
     call Call_000_2692
     cp $00
     jr z, jr_002_7fe4
@@ -11101,31 +10976,3 @@ jr_002_7fe4:
 
 jr_002_7fe5:
     ret
-
-
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop

@@ -1,31 +1,31 @@
 SECTION "Images 1", ROMX[$4000], BANK[$12]
-bank_img_stage1: INCBIN "disassembly/gfx/bank_img_stage1.2bpp"
-bank_img_stage2: INCBIN "disassembly/gfx/bank_img_stage2.2bpp"
-bank_img_stage3: INCBIN "disassembly/gfx/bank_img_stage3.2bpp"
-bank_img_stage4: INCBIN "disassembly/gfx/bank_img_stage4.2bpp"
+bank_img_stage1: INCBIN "gfx/stage1.2bpp"
+bank_img_stage2: INCBIN "gfx/stage2.2bpp"
+bank_img_stage3: INCBIN "gfx/stage3.2bpp"
+bank_img_stage4: INCBIN "gfx/stage4.2bpp"
 SECTION "Images 2", ROMX[$4000], BANK[$13]
-bank_img_stage5: INCBIN "disassembly/gfx/bank_img_stage5.2bpp"
-bank_img_stage6: INCBIN "disassembly/gfx/bank_img_stage6.2bpp"
-bank_img_stage7: INCBIN "disassembly/gfx/bank_img_stage7.2bpp"
-bank_img_stage8: INCBIN "disassembly/gfx/bank_img_stage8.2bpp"
+bank_img_stage5: INCBIN "gfx/stage5.2bpp"
+bank_img_stage6: INCBIN "gfx/stage6.2bpp"
+bank_img_stage7: INCBIN "gfx/stage7.2bpp"
+bank_img_stage8: INCBIN "gfx/stage8.2bpp"
 SECTION "Images 3", ROMX[$4000], BANK[$14]
-bank_img_stage1_boss: INCBIN "disassembly/gfx/bank_img_stage1_boss.2bpp"
-bank_img_stage2_boss: INCBIN "disassembly/gfx/bank_img_stage2_boss.2bpp"
-bank_img_stage3_boss: INCBIN "disassembly/gfx/bank_img_stage3_boss.2bpp"
-bank_img_stage4_boss: INCBIN "disassembly/gfx/bank_img_stage4_boss.2bpp"
+bank_img_stage1_boss: INCBIN "gfx/stage1_boss.2bpp"
+bank_img_stage2_boss: INCBIN "gfx/stage2_boss.2bpp"
+bank_img_stage3_boss: INCBIN "gfx/stage3_boss.2bpp"
+bank_img_stage4_boss: INCBIN "gfx/stage4_boss.2bpp"
 SECTION "Images 4", ROMX[$4000], BANK[$15]
-bank_img_stage5_boss: INCBIN "disassembly/gfx/bank_img_stage5_boss.2bpp"
-bank_img_stage6_boss: INCBIN "disassembly/gfx/bank_img_stage6_boss.2bpp"
-bank_img_stage7_boss: INCBIN "disassembly/gfx/bank_img_stage7_boss.2bpp"
-bank_img_stage8_boss: INCBIN "disassembly/gfx/bank_img_stage8_boss.2bpp"
+bank_img_stage5_boss: INCBIN "gfx/stage5_boss.2bpp"
+bank_img_stage6_boss: INCBIN "gfx/stage6_boss.2bpp"
+bank_img_stage7_boss: INCBIN "gfx/stage7_boss.2bpp"
+bank_img_stage8_boss: INCBIN "gfx/stage8_boss.2bpp"
 SECTION "Images 5", ROMX[$4000], BANK[$16]
-bank_img_title: INCBIN "disassembly/gfx/bank_img_title.2bpp"
-bank_img_password: INCBIN "disassembly/gfx/bank_img_password.2bpp"
-bank_img_stageTransition: INCBIN "disassembly/gfx/bank_img_stageTransition.2bpp"
-bank_img_font: INCBIN "disassembly/gfx/bank_img_font.2bpp"
+bank_img_title: INCBIN "gfx/title.2bpp"
+bank_img_password: INCBIN "gfx/password.2bpp"
+bank_img_stageTransition: INCBIN "gfx/stageTransition.2bpp"
+bank_img_font: INCBIN "gfx/font.2bpp"
 SECTION "Images 6", ROMX[$4000], BANK[$17]
-bank_img_levelMap: INCBIN "disassembly/gfx/bank_img_levelMap.2bpp"
-bank_img_unusedLevelMap: INCBIN "disassembly/gfx/bank_img_unusedLevelMap.2bpp"
+bank_img_levelMap: INCBIN "gfx/levelMap.2bpp"
+bank_img_unusedLevelMap: INCBIN "gfx/unusedLevelMap.2bpp"
 
 levelmap_bgTiles:
     db 20, 18
@@ -287,7 +287,7 @@ unusedLevelMapPointers:
 
 SECTION "Empty 5", ROMX[$4000], BANK[$18]
 SECTION "Images 7", ROMX[$4000], BANK[$19]
-bank_img_intro1: INCBIN "disassembly/gfx/bank_img_intro1.2bpp"
-bank_img_intro2: INCBIN "disassembly/gfx/bank_img_intro2.2bpp"
-bank_img_ending: INCBIN "disassembly/gfx/bank_img_ending.2bpp"
-bank_img_jss: INCBIN "disassembly/gfx/bank_img_jss.2bpp"
+bank_img_intro1: INCBIN "gfx/intro1.2bpp"
+bank_img_intro2: INCBIN "gfx/intro2.2bpp"
+bank_img_ending: INCBIN "gfx/ending.2bpp"
+bank_img_jss: INCBIN "gfx/jss.2bpp"

@@ -1,36 +1,3 @@
-;music commands are 2 bytes long. first is the command, next is the arg.
-;exceptions to this are $f1, $ff, and $f5, which all take 3.
-def MUSIC_CMD_PAN EQU $f2 ; bit flag. bit 0 == right, bit 4 == left. both == centered. two bools half half???
-def MUSIC_CMD_FADE EQU $f3 ; fade mode, in, out, etc
-def MUSIC_CMD_VOLUME EQU $f6 ; volume for each part, split between each half(?)
-def MUSIC_CMD_DETUNE EQU $f8 ; very literal. unsigned, in cents(?). only can go up though
-def MUSIC_CMD_UNK3 EQU $f9 ; ??
-def MUSIC_CMD_UNK2 EQU $fa ; ??
-def MUSIC_CMD_UNK EQU $fb ; ??
-def MUSIC_CMD_WIDTH EQU $fc ; width of pulse
-def MUSIC_CMD_LIMIT EQU $fd ; note limit???? needs more research
-def MUSIC_CMD_TEMPO EQU $fe ; tempo is defined as higher numbers == more cycles per frame
-
-def MUSIC_CMD_JUMPTO EQU $ff ; real bank address to jump to. used for looping. dw.
-MACRO music_jumpto
-    db MUSIC_CMD_JUMPTO
-    dw \1
-ENDM
-
-;notes are 3 bytes long. defined as note/command, arg, arg2
-;PLAY == note == pitch, arg == length/time, arg2 == hold,
-;pitch is indexed from c0 == 0xc
-;from here, each note (step?) is += 1
-; so c#0 == 0xd, c1 == 0x18, etc
-; if arg2 is <= 0, it will perform a full hold. in other words, arg2 will == arg
-
-def MUSIC_NOTE_LOOP EQU $FF ; arg == offset from ?, arg2 == ?
-;could it just be one arg as a dw pointer?
-
-;0x81 usually denotes a section/instrument end.
-
-;TODO: cleanup asm's and get a player/editor working
-
 SECTION "Music 1", ROMX[$4000], BANK[$1a]
 MUSIC_stage1: INCLUDE "src/music/stage1.asm" ;song 0
 MUSIC_boss: INCLUDE "src/music/boss.asm" ;song 8 (goes till 14)
